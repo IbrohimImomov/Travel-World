@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel World — Ro'yxatdan o'tish</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 30px 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #07152e, #176b87);
+      color: #172b4d;
+    }
+
+    .logo {
+      margin-bottom: 24px;
+      color: white;
+      font-size: 30px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .logo span { color: #68b5ff; }
+
+    .card {
+      width: 100%;
+      max-width: 430px;
+      padding: 30px;
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 15px 40px #0003;
+    }
+
+    h1 { text-align: center; }
+
+    .description {
+      color: #64748b;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      margin: 16px 0 7px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 22px;
+      padding: 14px;
+      border: 0;
+      border-radius: 9px;
+      background: #087e8b;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled { opacity: 0.6; }
+
+    #message {
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .links {
+      margin-top: 20px;
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    a { color: #087e8b; }
+
+    .logo { color: white; }
+    .logo span { color: #68b5ff; }
+
+    @media (max-width: 450px) {
+      .card { padding: 22px; }
+    }
+  </style>
+
+  <style>
+    .tw-logo-nav {
+      display: block;
+      width: 185px;
+      max-width: 42vw;
+      height: auto;
+    }
+
+    .tw-logo-welcome {
+      display: block;
+      width: 310px;
+      max-width: 82vw;
+      height: auto;
+      filter: drop-shadow(0 8px 22px rgba(45, 145, 255, .22));
+      animation: globeFloat 3s ease-in-out infinite;
+    }
+
+    .tw-logo-auth {
+      display: block;
+      width: 240px;
+      max-width: 75vw;
+      height: auto;
+    }
+
+    .tw-logo-qr {
+      display: block;
+      width: 300px;
+      max-width: 75vw;
+      height: auto;
+    }
+  </style>
+
+</head>
+<body>
+  <a class="logo" href="login.html"><img class="tw-logo-auth" src="images/travel-world-logo.svg" alt="Travel World"></a>
+
+  <main class="card">
+    <h1>Hisob yaratish</h1>
+    <p class="description">
+      Travel World sayohat xizmatlaridan foydalanish uchun ro'yxatdan o'ting.
+    </p>
+
+    <form id="registerForm">
+      <label for="name">Ismingiz</label>
+      <input
+        id="name"
+        name="name"
+        type="text"
+        autocomplete="name"
+        minlength="2"
+        maxlength="100"
+        required
+      >
+
+      <label for="email">Email manzilingiz</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        autocomplete="email"
+        placeholder="email@example.com"
+        required
+      >
+
+      <label for="password">Parol</label>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        autocomplete="new-password"
+        minlength="8"
+        maxlength="72"
+        placeholder="Kamida 8 ta belgi"
+        required
+      >
+
+      <button id="registerButton" type="submit">
+        Ro'yxatdan o'tish
+      </button>
+
+      <p id="message" role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="links">
+      Hisobingiz bormi? <a href="login.html">Tizimga kiring</a>
+    </div>
+  </main>
+
+  <script src="js/register.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+.bookings-main {
+  width: min(100% - 32px, 1000px);
+  margin: 0 auto;
+  min-height: 65vh;
+  padding: 55px 0 75px;
+}
+
+.bookings-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.bookings-heading h1 {
+  color: #172033;
+  font-size: clamp(30px, 5vw, 42px);
+  margin-bottom: 10px;
+}
+
+.bookings-heading > p:last-child,
+.form-description,
+.muted-text {
+  color: #657084;
+}
+
+.login-card {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 30px;
+  border: 1px solid #e4eaf2;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 10px 35px rgba(23, 32, 51, .08);
+}
+
+.login-card h2 {
+  margin-bottom: 8px;
+}
+
+.form-description {
+  margin-bottom: 24px;
+}
+
+#loginForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#loginForm label {
+  font-weight: 700;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+#loginForm input {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid #d6deea;
+  border-radius: 8px;
+  padding: 12px;
+  font: inherit;
+}
+
+#loginForm .btn {
+  border: 0;
+  cursor: pointer;
+  margin-top: 14px;
+  font: inherit;
+}
+
+#loginForm .btn:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
+.message {
+  margin-top: 15px;
+  overflow-wrap: anywhere;
+}
+
+.message.error {
+  color: #b42318;
+}
+
+.message.success {
+  color: #137547;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.account-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 22px;
+  margin-bottom: 25px;
+  background: #f4f8fc;
+  border-radius: 14px;
+}
+
+.account-bar h2 {
+  overflow-wrap: anywhere;
+}
+
+.btn-outline {
+  color: #1688e8;
+  background: #fff;
+  border: 1px solid #1688e8;
+  cursor: pointer;
+}
+
+.booking-list {
+  display: grid;
+  gap: 18px;
+}
+
+.booking-card {
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 6px 22px rgba(23, 32, 51, .05);
+}
+
+.booking-card h3 {
+  font-size: 21px;
+  margin-bottom: 8px;
+}
+
+.booking-card p {
+  margin-top: 7px;
+  color: #526075;
+}
+
+.booking-price {
+  color: #1688e8 !important;
+  font-size: 22px;
+  font-weight: 800;
+  margin-top: 16px !important;
+}
+
+.booking-status {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  background: #fff2cc;
+  color: #8a5a00;
+}
+
+.booking-status.confirmed {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.booking-status.cancelled {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.back-link {
+  text-align: center;
+  margin-top: 35px;
+  color: #1688e8;
+  font-weight: 700;
+}
+
+@media (max-width: 650px) {
+  .bookings-main {
+    padding-top: 35px;
+  }
+
+  .login-card {
+    padding: 22px;
+  }
+
+  .account-bar {
+    align-items: flex-start;
+    padding: 17px;
+  }
+
+  .booking-card {
+    padding: 19px;
+  }
+}

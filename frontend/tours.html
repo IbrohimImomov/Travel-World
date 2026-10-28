@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Travel World sayohat turlari: Samarqand, Istanbul, Dubai va Paris.">
+  <title>Sayohat turlari — Travel World</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .tours-hero {
+      padding: 80px 24px;
+      text-align: center;
+    }
+
+    .tours-hero-content {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .tours-hero-content h1 {
+      margin: 14px 0;
+      line-height: 1.2;
+    }
+
+    .tours-hero-content span {
+      display: block;
+      line-height: 1.7;
+    }
+
+    .tours-page {
+      width: min(1200px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 40px 0 70px;
+    }
+
+    /* Sarlavhalarni markazga joylashtirish */
+    .tours-page .section-header {
+      display: flex;
+      justify-content: center;
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .tours-page .section-header > div {
+      width: 100%;
+      text-align: center;
+    }
+
+    .tours-page .section-small,
+    .tours-page .section-header h2 {
+      text-align: center;
+    }
+
+    /* Tur kartalari */
+    .tours-page .tour-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-items: stretch;
+      gap: 24px;
+    }
+
+    .tours-page .tour-card {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-radius: 16px;
+      background: #fff;
+      border: 1px solid #e8eaf0;
+      box-shadow: 0 5px 20px rgba(20, 35, 60, 0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .tours-page .tour-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 28px rgba(20, 35, 60, 0.14);
+    }
+
+    .tours-page .tour-image {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      flex-shrink: 0;
+      overflow: hidden;
+      background: #edf0f5;
+    }
+
+    .tours-page .tour-image img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .tours-page .tour-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 7px 12px;
+      border-radius: 20px;
+      background: #fff;
+      color: #183b70;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .tours-page .tour-info {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 20px;
+    }
+
+    .tours-page .tour-country {
+      margin: 0 0 9px;
+      color: #63718a;
+      font-size: 13px;
+    }
+
+    .tours-page .tour-info h3 {
+      width: 100%;
+      min-height: 54px;
+      margin: 0 0 12px;
+      color: #18263e;
+      font-size: 19px;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    .tours-page .tour-description {
+      width: 100%;
+      min-height: 84px;
+      margin: 0 0 20px;
+      color: #606b7c;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .tours-page .tour-bottom {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid #edf0f4;
+    }
+
+    .tours-page .tour-price {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .tours-page .tour-price small {
+      color: #737e90;
+      font-size: 12px;
+    }
+
+    .tours-page .tour-price strong {
+      color: #153c78;
+      font-size: 17px;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    .tours-page .explore-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 10px 16px;
+      border-radius: 9px;
+      background: #174a91;
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.2s ease;
+    }
+
+    .tours-page .explore-btn:hover {
+      background: #10366c;
+    }
+
+    /* Footer yozuvlarini markazga joylashtirish */
+    body > footer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+      padding: 30px 20px;
+    }
+
+    body > footer .footer-logo,
+    body > footer p {
+      width: 100%;
+      margin: 0;
+      text-align: center;
+    }
+
+    @media (max-width: 1050px) {
+      .tours-page .tour-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .tours-page .tour-image {
+        height: 240px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .tours-hero {
+        padding: 55px 20px;
+      }
+
+      .tours-hero-content h1 {
+        font-size: 30px;
+      }
+
+      .tours-page {
+        width: calc(100% - 28px);
+        padding-top: 25px;
+      }
+
+      .tours-page .tour-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .tours-page .tour-image {
+        height: 230px;
+      }
+
+      .tours-page .tour-info h3,
+      .tours-page .tour-description {
+        min-height: 0;
+      }
+
+      .tours-page .tour-bottom {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+    }
+
+    /* Navbar menyusidagi yozuvlar oralig'i */
+    .navbar nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+    }
+
+    .navbar nav a {
+      white-space: nowrap;
+    }
+
+    @media (max-width: 900px) {
+      .navbar nav {
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .navbar nav {
+        gap: 12px;
+      }
+    }
+
+  </style>
+    <script src="js/i18n.js" defer></script>
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">Travel<span>World</span></div>
+
+    <nav>
+      <a href="index.html">Bosh sahifa</a>
+      <a href="destinations.html">Yo'nalishlar</a>
+      <a href="tours.html">Turlar</a>
+      <a href="hotels.html">Mehmonxonalar</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="language-btn" type="button">UZ</button>
+      <button class="login-btn" type="button">Kirish</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="tours-hero">
+    <div class="tours-hero-content">
+      <p>TRAVEL WORLD</p>
+      <h1>Orzuingizdagi sayohatni tanlang</h1>
+      <span>
+        Eng qiziqarli yo'nalishlar uchun maxsus sayohat
+        turlarini kashf eting.
+      </span>
+    </div>
+  </section>
+
+  <!-- SAYOHAT TURLARI -->
+  <main class="tours-page">
+    <div class="section-header">
+      <div>
+        <p class="section-small">SAYOHAT TURLARI</p>
+        <h2>Mashhur turlar</h2>
+      </div>
+    </div>
+
+    <div class="tour-grid">
+
+      <!-- SAMARQAND -->
+      <article class="tour-card">
+        <div class="tour-image">
+          <img
+            src="images/hotel-samarkand.jpg"
+            alt="Samarqand tarixiy obidalari"
+            loading="lazy"
+          >
+          <span class="tour-badge">Mashhur</span>
+        </div>
+
+        <div class="tour-info">
+          <p class="tour-country">O'zbekiston</p>
+          <h3>Samarqand tarixiy sayohati</h3>
+          <p class="tour-description">
+            Registon maydoni, qadimiy madrasalar va
+            Samarqandning tarixiy obidalarini kashf eting.
+          </p>
+
+          <div class="tour-bottom">
+            <div class="tour-price">
+              <small>Boshlang'ich narx</small>
+              <strong>1 500 000 so'm</strong>
+            </div>
+            <a href="destination.html?id=2" class="explore-btn">
+              Batafsil →
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ISTANBUL -->
+      <article class="tour-card">
+        <div class="tour-image">
+          <img
+            src="images/hotel-istanbul.jpg"
+            alt="Istanbul shahri va Bosfor bo'g'ozi"
+            loading="lazy"
+          >
+          <span class="tour-badge">Top</span>
+        </div>
+
+        <div class="tour-info">
+          <p class="tour-country">Turkiya</p>
+          <h3>Istanbul sayohati</h3>
+          <p class="tour-description">
+            Tarixiy masjidlar, Bosfor bo'g'ozi va
+            Istanbulning mashhur maskanlarini tomosha qiling.
+          </p>
+
+          <div class="tour-bottom">
+            <div class="tour-price">
+              <small>Boshlang'ich narx</small>
+              <strong>4 200 000 so'm</strong>
+            </div>
+            <a href="destination.html?id=4" class="explore-btn">
+              Batafsil →
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- DUBAI -->
+      <article class="tour-card">
+        <div class="tour-image">
+          <img
+            src="images/hotel-dubai.jpg"
+            alt="Dubai zamonaviy binolari"
+            loading="lazy"
+          >
+          <span class="tour-badge">Premium</span>
+        </div>
+
+        <div class="tour-info">
+          <p class="tour-country">Birlashgan Arab Amirliklari</p>
+          <h3>Dubai premium sayohati</h3>
+          <p class="tour-description">
+            Zamonaviy arxitektura, mashhur diqqatga sazovor
+            joylar va unutilmas dam olish.
+          </p>
+
+          <div class="tour-bottom">
+            <div class="tour-price">
+              <small>Boshlang'ich narx</small>
+              <strong>6 500 000 so'm</strong>
+            </div>
+            <a href="destination.html?id=5" class="explore-btn">
+              Batafsil →
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- PARIS -->
+      <article class="tour-card">
+        <div class="tour-image">
+          <img
+            src="images/paris.jpg"
+            alt="Paris shahri va Eyfel minorasi"
+            loading="lazy"
+          >
+          <span class="tour-badge">Yangi</span>
+        </div>
+
+        <div class="tour-info">
+          <p class="tour-country">Fransiya</p>
+          <h3>Paris madaniy sayohati</h3>
+          <p class="tour-description">
+            Eyfel minorasi, mashhur muzeylar va
+            Parijning go'zal ko'chalarini kashf eting.
+          </p>
+
+          <div class="tour-bottom">
+            <div class="tour-price">
+              <small>Boshlang'ich narx</small>
+              <strong>8 900 000 so'm</strong>
+            </div>
+            <a href="destination.html?id=6" class="explore-btn">
+              Batafsil →
+            </a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">TravelWorld</div>
+    <p>© 2026 Travel World. Barcha huquqlar himoyalangan.</p>
+  </footer>
+</body>
+</html>

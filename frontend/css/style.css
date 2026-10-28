@@ -1,0 +1,740 @@
+/* =========================
+   UMUMIY SOZLAMALAR
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #172033;
+  background: #ffffff;
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+  width: 100%;
+  min-height: 80px;
+  padding: 18px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  background: #ffffff;
+  box-shadow: 0 3px 18px rgba(0, 0, 0, 0.06);
+  position: relative;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  color: #172033;
+  white-space: nowrap;
+}
+
+.logo span {
+  color: #1688e8;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 28px;
+}
+
+.nav-links a {
+  font-size: 15px;
+  font-weight: 600;
+  color: #424b5c;
+  transition: color 0.25s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #1688e8;
+}
+
+/* =========================
+   HERO - MARKAZIY MATNLAR
+========================= */
+
+.hero {
+  min-height: 650px;
+  padding: 100px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    linear-gradient(
+      rgba(9, 25, 48, 0.62),
+      rgba(9, 25, 48, 0.62)
+    ),
+    url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2000&q=85")
+    center / cover no-repeat;
+}
+
+.hero-content {
+  width: 100%;
+  max-width: 950px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.hero-label {
+  margin-bottom: 18px;
+  color: #8ed0ff;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+
+.hero-content h1 {
+  max-width: 900px;
+  margin: 0 auto 22px;
+  color: #ffffff;
+  font-size: clamp(36px, 5vw, 62px);
+  line-height: 1.15;
+  font-weight: 800;
+  text-align: center;
+}
+
+.hero-content h1 span {
+  display: block;
+  color: #8ed0ff;
+}
+
+.hero-description {
+  max-width: 680px;
+  margin: 0 auto;
+  color: #f1f5f9;
+  font-size: 18px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  width: 100%;
+  margin-top: 32px;
+}
+
+/* =========================
+   TUGMALAR
+========================= */
+
+.btn {
+  min-height: 50px;
+  padding: 13px 25px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+.btn-primary {
+  color: #ffffff;
+  background: #1688e8;
+}
+
+.btn-primary:hover {
+  background: #0874ce;
+}
+
+.btn-secondary {
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  background: transparent;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* =========================
+   YO'NALISHLAR
+========================= */
+
+.destinations-section {
+  max-width: 1250px;
+  width: calc(100% - 48px);
+  margin: 0 auto;
+  padding: 85px 0;
+}
+
+.section-heading {
+  margin-bottom: 38px;
+  text-align: center;
+}
+
+.section-label {
+  margin-bottom: 10px;
+  color: #1688e8;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.section-heading h2 {
+  margin-bottom: 12px;
+  color: #172033;
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.25;
+}
+
+.section-heading > p:last-child {
+  color: #657084;
+  font-size: 16px;
+}
+
+.destination-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.destination-card {
+  position: relative;
+  display: block;
+  min-width: 0;
+  height: 320px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #e7edf4;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.09);
+}
+
+.destination-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.45s ease;
+}
+
+.destination-card:hover img {
+  transform: scale(1.07);
+}
+
+.destination-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 24px;
+  color: #ffffff;
+  background: linear-gradient(
+    transparent 25%,
+    rgba(0, 0, 0, 0.78) 100%
+  );
+}
+
+.destination-overlay h3 {
+  font-size: 25px;
+  line-height: 1.3;
+}
+
+.destination-overlay p {
+  margin-top: 5px;
+  color: #e4eaf2;
+  font-size: 14px;
+}
+
+.all-destinations {
+  margin-top: 35px;
+  display: flex;
+  justify-content: center;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+  padding: 38px 20px;
+  text-align: center;
+  background: #101c30;
+  color: #dce5f1;
+}
+
+.footer .logo {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #ffffff;
+}
+
+.footer > p {
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.footer .copyright {
+  margin-top: 20px;
+  color: #a9b5c6;
+  font-size: 12px;
+}
+
+/* =========================
+   PLANSHEТ VA KICHIK EKRANLAR
+========================= */
+
+@media (max-width: 1000px) {
+  .navbar {
+    padding-left: 4%;
+    padding-right: 4%;
+  }
+
+  .nav-links {
+    gap: 16px;
+  }
+
+  .destination-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .destination-card {
+    height: 300px;
+  }
+}
+
+@media (max-width: 650px) {
+  .navbar {
+    flex-direction: column;
+    padding: 18px 16px;
+    gap: 15px;
+  }
+
+  .nav-links {
+    gap: 12px 18px;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+  }
+
+  .hero {
+    min-height: 570px;
+    padding: 75px 20px;
+  }
+
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+  }
+
+  .hero-content h1 {
+    font-size: 36px;
+  }
+
+  .hero-description {
+    font-size: 16px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .hero-buttons .btn {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .destinations-section {
+    width: calc(100% - 32px);
+    padding: 55px 0;
+  }
+
+  .destination-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .destination-card {
+    height: 300px;
+  }
+}
+/* Travel World logotipini yaxshilash */
+.navbar .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #172033;
+  font-size: 25px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.navbar .logo::before {
+  content: "✈";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #1769e0, #38bdf8);
+  font-size: 22px;
+  box-shadow: 0 4px 12px rgba(23, 105, 224, 0.25);
+}
+
+.navbar .logo span {
+  color: #1688e8;
+}
+
+.footer .logo::before {
+  display: none;
+}
+
+
+/* TRAVEL WORLD DESTINATION DETAIL DESIGN */
+.destination-detail {
+  width: min(1120px, calc(100% - 36px));
+  margin: 36px auto 72px;
+}
+
+.destination-back {
+  margin-bottom: 22px;
+}
+
+.destination-back a {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.destination-detail-container {
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e5eaf1;
+  border-radius: 24px;
+  box-shadow: 0 18px 55px rgba(15, 23, 42, 0.10);
+}
+
+.destination-detail-image {
+  position: relative;
+  height: clamp(280px, 48vw, 540px);
+  overflow: hidden;
+  background: linear-gradient(135deg, #1d4ed8, #0f172a);
+}
+
+.destination-detail-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.destination-image-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: clamp(24px, 5vw, 56px);
+  color: #fff;
+  background: linear-gradient(
+    0deg,
+    rgba(2, 6, 23, 0.82) 0%,
+    rgba(2, 6, 23, 0.24) 55%,
+    rgba(2, 6, 23, 0.02) 100%
+  );
+}
+
+.destination-image-label {
+  margin-bottom: 12px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.destination-image-overlay h1 {
+  margin: 0 0 8px;
+  color: #fff;
+  font-size: clamp(34px, 6vw, 64px);
+  line-height: 1.08;
+}
+
+.destination-image-overlay p {
+  margin: 0;
+  color: #f1f5f9;
+  font-size: 17px;
+}
+
+.destination-detail-content {
+  padding: clamp(24px, 5vw, 48px);
+}
+
+.destination-country {
+  margin: 0 0 10px;
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.destination-detail-content h2 {
+  margin: 0 0 16px;
+  color: #0f172a;
+  font-size: clamp(25px, 4vw, 38px);
+  line-height: 1.2;
+}
+
+.destination-description {
+  max-width: 760px;
+  margin: 0;
+  color: #475569;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.destination-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.destination-actions .primary-btn,
+.destination-actions .secondary-btn,
+.destination-not-found .secondary-btn {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .2s ease, background .2s ease;
+}
+
+.destination-actions .primary-btn {
+  background: #2563eb;
+  color: #fff;
+}
+
+.destination-actions .primary-btn:hover {
+  transform: translateY(-2px);
+  background: #1d4ed8;
+}
+
+.destination-actions .secondary-btn,
+.destination-not-found .secondary-btn {
+  border: 1px solid #dbe3ee;
+  background: #f8fafc;
+  color: #1e293b;
+}
+
+.destination-actions .secondary-btn:hover,
+.destination-not-found .secondary-btn:hover {
+  background: #eef2ff;
+}
+
+.destination-not-found {
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.destination-not-found h1 {
+  color: #0f172a;
+}
+
+.destination-not-found p {
+  margin-bottom: 24px;
+  color: #64748b;
+}
+
+.destination-image-unavailable {
+  min-height: 280px;
+}
+
+.destination-image-unavailable .destination-image-overlay {
+  background: linear-gradient(135deg, #1e3a8a, #0f172a);
+}
+
+@media (max-width: 600px) {
+  .destination-detail {
+    width: calc(100% - 24px);
+    margin: 22px auto 44px;
+  }
+
+  .destination-detail-container {
+    border-radius: 16px;
+  }
+
+  .destination-detail-image {
+    height: 310px;
+  }
+
+  .destination-detail-content {
+    padding: 24px 20px;
+  }
+
+  .destination-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .destination-actions a {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+
+/* DESTINATION CENTER ALIGNMENT */
+.destination-back {
+  text-align: center;
+}
+
+.destination-detail-image img {
+  object-position: center;
+}
+
+.destination-image-overlay {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.destination-image-overlay h1 {
+  text-align: center;
+}
+
+.destination-image-overlay p {
+  text-align: center;
+}
+
+.destination-detail-content {
+  text-align: center;
+}
+
+.destination-country {
+  text-align: center;
+}
+
+.destination-detail-content h2 {
+  text-align: center;
+}
+
+.destination-description {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.destination-actions {
+  justify-content: center;
+}
+
+.destination-not-found {
+  text-align: center;
+}
+
+
+/* DESTINATION FOOTER CENTER */
+footer {
+  text-align: center;
+}
+
+footer p,
+footer .logo {
+  text-align: center;
+}
+
+footer .logo {
+  justify-content: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+
+/* DESTINATION TITLE BELOW IMAGE */
+.destination-detail-image {
+  height: auto;
+  background: #f1f5f9;
+}
+
+.destination-detail-image img {
+  display: block;
+  width: 100%;
+  height: clamp(260px, 45vw, 500px);
+  object-fit: cover;
+}
+
+.destination-detail-content .destination-image-label {
+  display: block;
+  margin: 0 auto 12px;
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.destination-detail-content .destination-main-title {
+  margin: 0 0 8px;
+  color: #0f172a;
+  font-size: clamp(34px, 5vw, 52px);
+  line-height: 1.15;
+  text-align: center;
+}
+
+.destination-detail-content .destination-main-country {
+  margin: 0 0 28px;
+  color: #64748b;
+  font-size: 18px;
+  text-align: center;
+}

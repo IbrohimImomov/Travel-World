@@ -1,0 +1,406 @@
+const express = require("express");
+const { PrismaClient } = require("@prisma/client");
+const { PrismaPg } = require("@prisma/adapter-pg");
+const authenticateToken = require("../middleware/auth.middleware");
+
+const router = express.Router();
+
+const adapter = new PrismaPg({
+  connectionString: process.env.DATABASE_URL
+});
+
+const prisma = new PrismaClient({ adapter });
+
+class BookingError extends Error {
+  constructor(status, message) {
+    super(message);
+    this.status = status;
+  }
+}
+
+// YYYY-MM-DD sanasini tekshirish
+function parseDate(dateString) {
+  if (
+    typeof dateString !== "string" ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(dateString)
+  ) {
+    return null;
+  }
+
+  const date = new Date(`${dateString}T00:00:00.000Z`);
+
+  if (
+    Number.isNaN(date.getTime()) ||
+    date.toISOString().slice(0, 10) !== dateString
+  ) {
+    return null;
+  }
+
+  return date;
+}
+
+// Tranzaksiyani serializable rejimida bajarish va
+// PostgreSQL/Prisma to'qnashuvlarida uch martagacha urinish
+async function runSerializable(operation) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      return await prisma.$transaction(operation, {
+        isolationLevel: "Serializable"
+      });
+    } catch (error) {
+      if (error.code === "P2034" && attempt < 2) {
+        continue;
+      }
+
+      throw error;
+    }
+  }
+}
+
+// GET /api/bookings/my
+// Foydalanuvchining bronlarini olish
+router.get("/my", authenticateToken, async (req, res) => {
+  try {
+    const bookings = await prisma.booking.findMany({
+      where: {
+        userId: req.user.userId
+      },
+      include: {
+        hotel: true,
+        tour: true
+      },
+      orderBy: {
+        createdAt: "desc"
+      }
+    });
+
+    return res.status(200).json({
+      count: bookings.length,
+      bookings
+    });
+  } catch (error) {
+    console.error("Bronlarni olish xatosi:", error);
+
+    return res.status(500).json({
+      message: "Bronlarni olishda server xatoligi."
+    });
+  }
+});
+
+// POST /api/bookings
+// Yangi tur yoki mehmonxona broni yaratish
+router.post("/", authenticateToken, async (req, res) => {
+  try {
+    const { tourId, hotelId, people, startDate, endDate } = req.body;
+
+    const userId = req.user.userId;
+    const parsedPeople = Number(people);
+
+    const parsedTourId =
+      tourId == null || tourId === "" ? null : Number(tourId);
+
+    const parsedHotelId =
+      hotelId == null || hotelId === "" ? null : Number(hotelId);
+
+    if (
+      !Number.isInteger(parsedPeople) ||
+      parsedPeople < 1 ||
+      parsedPeople > 20
+    ) {
+      return res.status(400).json({
+        message: "Mehmonlar soni 1 dan 20 gacha bo'lishi kerak."
+      });
+    }
+
+    if ((parsedTourId === null) === (parsedHotelId === null)) {
+      return res.status(400).json({
+        message: "Tur yoki mehmonxonadan bittasini tanlang."
+      });
+    }
+
+    const start = parseDate(startDate);
+
+    if (!start) {
+      return res.status(400).json({
+        message: "Kelish sanasi noto'g'ri. YYYY-MM-DD formatidan foydalaning."
+      });
+    }
+
+    const today = new Date();
+    today.setUTCHours(0, 0, 0, 0);
+
+    if (start < today) {
+      return res.status(400).json({
+        message: "O'tgan sanaga bron qilib bo'lmaydi."
+      });
+    }
+
+    const user = await prisma.user.findUnique({
+      where: { id: userId },
+      select: { id: true }
+    });
+
+    if (!user) {
+      return res.status(401).json({
+        message: "Foydalanuvchi topilmadi. Qayta tizimga kiring."
+      });
+    }
+
+    let bookingData;
+
+    // TUR BRONI
+    if (parsedTourId !== null) {
+      if (!Number.isInteger(parsedTourId) || parsedTourId < 1) {
+        return res.status(400).json({
+          message: "Tur ID raqami noto'g'ri."
+        });
+      }
+
+      const tour = await prisma.tour.findUnique({
+        where: { id: parsedTourId }
+      });
+
+      if (!tour) {
+        return res.status(404).json({
+          message: "Tur topilmadi."
+        });
+      }
+
+      const totalPrice = Number(tour.price) * parsedPeople;
+
+      if (!Number.isFinite(totalPrice) || totalPrice <= 0) {
+        return res.status(400).json({
+          message: "Tur narxi noto'g'ri sozlangan."
+        });
+      }
+
+      // Joylar PENDING vaqtida kamaytirilmaydi.
+      // Joylar faqat administrator tasdiqlaganda band qilinadi.
+      bookingData = {
+        userId,
+        tourId: tour.id,
+        people: parsedPeople,
+        totalPrice,
+        startDate: start,
+        status: "PENDING"
+      };
+
+      const booking = await prisma.booking.create({
+        data: bookingData,
+        include: {
+          hotel: true,
+          tour: true
+        }
+      });
+
+      return res.status(201).json({
+        message: "Bron muvaffaqiyatli yaratildi.",
+        booking
+      });
+    }
+
+    // MEHMONXONA BRONI
+    if (!Number.isInteger(parsedHotelId) || parsedHotelId < 1) {
+      return res.status(400).json({
+        message: "Mehmonxona ID raqami noto'g'ri."
+      });
+    }
+
+    const end = parseDate(endDate);
+
+    if (!end || end <= start) {
+      return res.status(400).json({
+        message: "Chiqish sanasi kelish sanasidan keyin bo'lishi kerak."
+      });
+    }
+
+    const millisecondsPerDay = 24 * 60 * 60 * 1000;
+    const nights =
+      (end.getTime() - start.getTime()) / millisecondsPerDay;
+
+    if (!Number.isInteger(nights) || nights < 1 || nights > 90) {
+      return res.status(400).json({
+        message: "Mehmonxonani 1 dan 90 kechagacha bron qilish mumkin."
+      });
+    }
+
+    const hotel = await prisma.hotel.findUnique({
+      where: { id: parsedHotelId }
+    });
+
+    if (!hotel) {
+      return res.status(404).json({
+        message: "Mehmonxona topilmadi."
+      });
+    }
+
+    const pricePerNight = Number(hotel.pricePerNight);
+
+    if (!Number.isFinite(pricePerNight) || pricePerNight <= 0) {
+      return res.status(400).json({
+        message: "Mehmonxona narxi noto'g'ri sozlangan."
+      });
+    }
+
+    // Narx bir xona uchun bir kechalik hisoblanadi.
+    const totalPrice = pricePerNight * nights;
+
+    bookingData = {
+      userId,
+      hotelId: hotel.id,
+      people: parsedPeople,
+      totalPrice,
+      startDate: start,
+      endDate: end,
+      status: "PENDING"
+    };
+
+    // Sanalar to'qnashuvini tekshirish va bron yaratish
+    // bitta serializable tranzaksiyada bajariladi.
+    const booking = await runSerializable(async (tx) => {
+      const conflict = await tx.booking.findFirst({
+        where: {
+          hotelId: hotel.id,
+          status: { in: ["PENDING", "CONFIRMED"] },
+          startDate: { lt: end },
+          endDate: { gt: start }
+        },
+        select: { id: true }
+      });
+
+      if (conflict) {
+        throw new BookingError(
+          409,
+          "Bu mehmonxona tanlangan sanalarda band. Boshqa sanalarni tanlang."
+        );
+      }
+
+      return tx.booking.create({
+        data: bookingData,
+        include: {
+          hotel: true,
+          tour: true
+        }
+      });
+    });
+
+    return res.status(201).json({
+      message: "Bron muvaffaqiyatli yaratildi.",
+      booking
+    });
+  } catch (error) {
+    if (error instanceof BookingError) {
+      return res.status(error.status).json({
+        message: error.message
+      });
+    }
+
+    console.error("Bron yaratish xatosi:", error);
+
+    return res.status(500).json({
+      message:
+        error.code === "P2034"
+          ? "Bron bir vaqtda boshqa so'rov bilan to'qnashdi. Qayta urinib ko'ring."
+          : "Bron yaratishda server xatoligi."
+    });
+  }
+});
+
+// PATCH /api/bookings/:id/cancel
+// Faqat foydalanuvchining o'z bronini bekor qilish
+router.patch("/:id/cancel", authenticateToken, async (req, res) => {
+  try {
+    const bookingId = Number(req.params.id);
+
+    if (!Number.isInteger(bookingId) || bookingId < 1) {
+      return res.status(400).json({
+        message: "Bron ID raqami noto'g'ri."
+      });
+    }
+
+    const updatedBooking = await runSerializable(async (tx) => {
+      const booking = await tx.booking.findUnique({
+        where: { id: bookingId }
+      });
+
+      if (!booking) {
+        throw new BookingError(404, "Bron topilmadi.");
+      }
+
+      if (booking.userId !== req.user.userId) {
+        throw new BookingError(
+          403,
+          "Faqat o'zingizning broningizni bekor qilishingiz mumkin."
+        );
+      }
+
+      if (!["PENDING", "CONFIRMED"].includes(booking.status)) {
+        throw new BookingError(
+          409,
+          "Faqat kutilayotgan yoki tasdiqlangan bronni bekor qilish mumkin."
+        );
+      }
+
+      // Tasdiqlangan tur bronida joylarni qaytarish.
+      // Bu o'zgarish bron bekor qilinishi bilan bir tranzaksiyada bajariladi.
+      if (booking.status === "CONFIRMED" && booking.tourId) {
+        await tx.tour.update({
+          where: { id: booking.tourId },
+          data: {
+            availableSeats: {
+              increment: booking.people
+            }
+          }
+        });
+      }
+
+      const result = await tx.booking.updateMany({
+        where: {
+          id: bookingId,
+          userId: req.user.userId,
+          status: booking.status
+        },
+        data: {
+          status: "CANCELLED"
+        }
+      });
+
+      if (result.count !== 1) {
+        throw new BookingError(
+          409,
+          "Bron holati o'zgargan. Sahifani yangilab qayta urinib ko'ring."
+        );
+      }
+
+      return tx.booking.findUnique({
+        where: { id: bookingId },
+        include: {
+          hotel: true,
+          tour: true
+        }
+      });
+    });
+
+    return res.status(200).json({
+      message: "Bron muvaffaqiyatli bekor qilindi.",
+      booking: updatedBooking
+    });
+  } catch (error) {
+    if (error instanceof BookingError) {
+      return res.status(error.status).json({
+        message: error.message
+      });
+    }
+
+    console.error("Bronni bekor qilish xatosi:", error);
+
+    return res.status(500).json({
+      message:
+        error.code === "P2034"
+          ? "Bron bir vaqtda boshqa so'rov bilan to'qnashdi. Qayta urinib ko'ring."
+          : "Bronni bekor qilishda server xatoligi."
+    });
+  }
+});
+
+module.exports = router;

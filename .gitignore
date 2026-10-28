@@ -1,0 +1,41 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Logs and system files
+*.log
+.DS_Store
+
+# Database backups
+*.sql
+*.dump
+*.backup
+
+# Local backups
+*.before-cloud
+*.backup
+
+# Editor and temporary backup files
+*.before-*
+*.backup
+*.backup*
+*.logo-backup
+*.i18n-backup
+*.repair-backup
+
+# Generated tool folders
+backend/.agents/
+backend/.claude/
+backend/.cursor/
+backend/.devin/
+
+/backend/check-admin.js
+/backend/reset-admin-password.js

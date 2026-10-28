@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Travel World orqali Toshkent, Samarqand, Buxoro, Istanbul, Dubai va Paris mehmonxonalarini kashf eting.">
+
+    <title>Travel World — Mehmonxonalar</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #123456;
+            --secondary: #1769aa;
+            --background: #f3f6fa;
+            --text: #243044;
+            --muted: #64748b;
+            --white: #ffffff;
+            --green: #087f5b;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* NAVIGATSIYA */
+
+        .navbar {
+            background: var(--primary);
+            padding: 16px 24px;
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            color: var(--white);
+            font-size: 25px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #8ed8ff;
+        }
+
+        /* SAHIFA SARLAVHASI */
+
+        .page-header {
+            position: relative;
+            padding: 75px 20px;
+            text-align: center;
+            color: var(--white);
+            background:
+                linear-gradient(
+                    rgba(10, 35, 60, 0.76),
+                    rgba(10, 35, 60, 0.76)
+                ),
+                url("images/destination.jpg") center / cover no-repeat;
+        }
+
+        .page-header h1 {
+            font-size: clamp(30px, 5vw, 46px);
+            margin-bottom: 12px;
+        }
+
+        .page-header p {
+            max-width: 650px;
+            margin: 0 auto;
+            font-size: 17px;
+        }
+
+        /* SHAHARLAR NAVIGATSIYASI */
+
+        .city-navigation {
+            max-width: 1100px;
+            margin: 25px auto 0;
+            padding: 0 18px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .city-navigation a {
+            padding: 9px 16px;
+            border: 1px solid #d6e1ec;
+            border-radius: 30px;
+            background: var(--white);
+            color: var(--primary);
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .city-navigation a:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        /* ASOSIY KONTEYNER */
+
+        .container {
+            width: calc(100% - 36px);
+            max-width: 1150px;
+            margin: 0 auto;
+        }
+
+        .intro {
+            text-align: center;
+            padding: 35px 10px 10px;
+        }
+
+        .intro h2 {
+            color: var(--primary);
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .intro p {
+            color: var(--muted);
+        }
+
+        /* SHAHAR BO'LIMI */
+
+        .city-section {
+            padding-top: 45px;
+            scroll-margin-top: 20px;
+        }
+
+        .city-heading {
+            margin-bottom: 22px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #dce5ef;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .city-heading h2 {
+            color: var(--primary);
+            font-size: 27px;
+        }
+
+        .country-label {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* MEHMONXONALAR GRID */
+
+        .hotel-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .hotel-card {
+            min-width: 0;
+            overflow: hidden;
+            background: var(--white);
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(18, 52, 86, 0.09);
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+
+        .hotel-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(18, 52, 86, 0.15);
+        }
+
+        .hotel-image {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            background: #e4eaf0;
+        }
+
+        .hotel-image img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.35s ease;
+        }
+
+        .hotel-card:hover .hotel-image img {
+            transform: scale(1.04);
+        }
+
+        .hotel-info {
+            padding: 21px;
+        }
+
+        .hotel-info h3 {
+            margin-bottom: 8px;
+            color: var(--primary);
+            font-size: 21px;
+            line-height: 1.4;
+        }
+
+        .hotel-location {
+            margin-bottom: 12px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .hotel-description {
+            min-height: 48px;
+            margin-bottom: 18px;
+            color: #475569;
+            font-size: 14px;
+        }
+
+        .hotel-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .hotel-price {
+            color: var(--green);
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .hotel-button {
+            display: inline-block;
+            padding: 10px 17px;
+            border-radius: 7px;
+            background: var(--secondary);
+            color: var(--white);
+            font-size: 14px;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .hotel-button:hover {
+            background: #0d4f85;
+        }
+
+        /* YUQORIGA QAYTISH */
+
+        .back-top {
+            display: block;
+            width: fit-content;
+            margin: 45px auto;
+            padding: 11px 20px;
+            border: 1px solid #d6e1ec;
+            border-radius: 8px;
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        .back-top:hover {
+            background: #e7eef6;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            margin-top: 45px;
+            padding: 28px 18px;
+            background: var(--primary);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .footer p {
+            font-size: 14px;
+        }
+
+        .footer a {
+            display: inline-block;
+            margin-top: 10px;
+            color: #8ed8ff;
+        }
+
+        /* PLANSHA VA TELEFON */
+
+        @media (max-width: 760px) {
+            .nav-content {
+                flex-direction: column;
+            }
+
+            .nav-links {
+                gap: 14px;
+            }
+
+            .hotel-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .hotel-image {
+                height: 240px;
+            }
+
+            .page-header {
+                padding: 55px 18px;
+            }
+
+            .city-heading h2 {
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .navbar {
+                padding: 15px 12px;
+            }
+
+            .logo {
+                font-size: 23px;
+            }
+
+            .nav-links {
+                gap: 11px;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+            .container {
+                width: calc(100% - 24px);
+            }
+
+            .hotel-info {
+                padding: 16px;
+            }
+
+            .hotel-info h3 {
+                font-size: 19px;
+            }
+
+            .hotel-image {
+                height: 210px;
+            }
+        }
+    </style>
+
+  <style>
+    /* Travel World umumiy navbar dizayni */
+    .navbar nav,
+    .navbar .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+    }
+
+    .navbar nav a,
+    .navbar .nav-links a {
+      white-space: nowrap;
+    }
+
+    @media (max-width: 1100px) {
+      .navbar nav,
+      .navbar .nav-links {
+        gap: 20px;
+      }
+    }
+  </style>
+
+    <script src="js/i18n.js" defer></script>
+</head>
+
+<body id="top">
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+        <div class="nav-content">
+            <a class="logo" href="index.html">Travel World</a>
+
+            <nav class="nav-links" aria-label="Asosiy navigatsiya">
+                <a href="index.html">Bosh sahifa</a>
+                <a href="destinations.html">Yo‘nalishlar</a>
+                <a href="hotels.html">Mehmonxonalar</a>
+                <a href="index.html#contact">Aloqa</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- SAHIFA SARLAVHASI -->
+
+    <main>
+        <section class="page-header">
+            <h1 data-i18n="hotelPageTitle">Orzuyingizdagi mehmonxonani toping</h1>
+            <p>
+                <span data-i18n="hotelPageDescription">Travel World bilan dunyoning go‘zal shaharlarini kashf eting
+                va sayohatingiz uchun mos mehmonxonani tanlang.</span>
+            </p>
+        </section>
+
+        <!-- SHAHARLARGA TEZ O'TISH -->
+
+        <nav class="city-navigation" aria-label="Shaharlarni tanlash" data-i18n-aria-label="chooseCity">
+            <a href="#toshkent">Toshkent</a>
+            <a href="#samarqand">Samarqand</a>
+            <a href="#buxoro">Buxoro</a>
+            <a href="#istanbul">Istanbul</a>
+            <a href="#dubai">Dubai</a>
+            <a href="#paris">Paris</a>
+        </nav>
+
+        <div class="container">
+
+            <section class="intro">
+                <h2 data-i18n="hotelCatalog">Mehmonxonalar katalogi</h2>
+                <p>
+                    <span data-i18n="hotelCatalogDescription">Shaharingizni tanlang va mehmonxona haqida batafsil ma’lumot oling.</span>
+                </p>
+            </section>
+
+            <!-- TOSHKENT -->
+
+            <section class="city-section" id="toshkent">
+                <div class="city-heading">
+                    <h2>Toshkent</h2>
+                    <span class="country-label">O‘zbekiston</span>
+                </div>
+
+                <div class="hotel-grid">
+
+                    <article class="hotel-card">
+                        <div class="hotel-image">
+                            <img
+                                src="images/hotel-tashkent.jpg"
+                                alt="Toshkentdagi mehmonxona"
+                                loading="lazy"
+                                onerror="this.onerror=null;this.src='images/destination.jpg';">
+                        </div>
+
+                        <div class="hotel-info">
+                            <h3>Hilton Tashkent City</h3>
+                            <p class="hotel-location">📍 Toshkent, O‘zbekiston</p>
+                            <p class="hotel-description">
+                                Zamonaviy qulayliklar va shinam dam olish muhiti.
+                            </p>
+
+                            <div class="hotel-bottom">
+                                <span class="hotel-price">Narxni tekshiring</span>
+                                <a
+                                    class="hotel-button"
+                                    href="https://www.booking.com/searchresults.html?ss=Hilton%20Tashkent%20City"
+                                    target="_blank"
+                                    rel="noopener noreferrer">
+                                    Batafsil
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="hotel-card">
+                        <div class="hotel-image">
+                            <img
+                                src="images/international.hotel.jpg"
+                                alt="Toshkentdagi mehmonxona"
+                                loading="lazy"
+                                onerror="this.onerror=null;this.src='images/hotel-tashkent.jpg';">
+                        </div>
+
+                        <div class="hotel-info">
+                            <h3>Hyatt Regency Tashkent</h3>
+                            <p class="hotel-location">📍 Toshkent, O‘zbekiston</p>
+                            <p class="hotel-description">
+                                Shahar markazidagi qulay joylashuv va zamonaviy xizmatlar.
+                            </p>
+
+                            <div class="hotel-bottom">
+                                <span class="hotel-price">Narxni tekshiring</span>
+                                <a
+                                    class="hotel-button"
+                                    href="https://www.booking.com/searchresults.html?ss=Hyatt%20Regency%20Tashkent"
+                                    target="_blank"
+                                    rel="noopener noreferrer">
+                                    Batafsil
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- SAMARQAND -->
+
+            <section class="city-section" id="samarqand">
+                <div class="city-heading">
+                    <h2>Samarqand</h2>
+                    <span class="country-label">O‘zbekiston</span>
+                </div>
+
+                <div class="hotel-grid">
+
+                    <article class="hotel-card">
+                        <div class="hotel-image">
+                            <img
+                                src="images/hotel-samarkand.jpg"
+                                alt="Samarqanddagi mehmonxona"
+                                loading="lazy"
+                                onerror="this.onerror=null;this.src='images/destination.jpg';">
+                        </div>
+
+                        <div class="hotel-info">
+                            <h3>Samarkand Regency Amir Temur</h3>
+                            <p class="hotel-location">📍 Samarqand, O‘zbekiston</p>
+                            <p class="hotel-description">
+                                Samarqandga sayohat qiluvchilar uchun qulay dam olish maskani.
+                            </p>
+
+                            <div class="hotel-bottom">
+                                <span class="hotel-price">Narxni tekshiring</span>
+                                <a
+                                    class="hotel-button"
+                                    href="https://www.booking.com/searchresults.html?ss=Samarkand%20Regency%20Amir%20Temur"
+                                    target="_blank"
+                                    rel="noopener noreferrer">
+                                    Batafsil
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="hotel-card">
+                        <div class="hotel-image">
+                            <img
+                                src="images/samanci.hotels.jpg"
+                                alt="Samarqanddagi mehmonxona"
+                                loading="lazy"
+                                onerror="this.onerror=null;this.src='images/hotel-samarkand.jpg';">
+                        </div>
+
+                        <div class="hotel-info">
+                            <h3>Hilton Samarkand Regency</h3>
+                            <p class="hotel-location">📍 Samarqand, O‘zbekiston</p>
+                            <p class="hotel-description">
+                                Sayohat va hordiq chiqarish uchun zamonaviy sharoitlar.
+                            </p>
+
+                            <div class="hotel-bottom">
+                                <span class="hotel-price">Narxni tekshiring</span>
+                                <a
+                                    class="hotel-button"
+                                    href="https://www.booking.com/searchresults.html?ss=Hilton%20Samarkand%20Regency"
+                                    target="_blank"
+                                    rel="noopener noreferrer">
+                                    Batafsil
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- BUXORO -->
+
+            <section class="city-section" id="buxoro">
+                <div class="city-heading">
+                    <h2>Buxoro</h2>
+                    <span class="country-label">O‘zbekiston</span>
+                </div>
+
+                <div class="hotel-grid">
+
+                    <article class="hotel-card">
+                        <div class="hotel-image">
+                            <img
+                                src="images/bukhara.jpg"
+                                alt="Buxoro shahri va mehmonxona manzarasi"
+                                loading="lazy"
+                                onerror="this.onerror=null;this.src='images/destination.jpg';">
+                        </div>
+
+                        <div class="hotel-info">
+                            <h3>Mercure Bukhara Old Town</h3>
+                            <p class="hotel-location">📍 Buxoro, O‘zbekiston</p>
+                            <p class="hotel-description">
+                                Qadimiy shahar muhitini kashf etish uchun qulay joylashuv.
+                            </p>
+
+                            <div class="hotel-bottom">
+                                <span class="hotel-price">Narxni tekshiring</span>
+                                <a
+                                    class="hotel-button"
+                                    href="https://www.booking.com/searchresults.html?ss=Mercure%20Bukhara%20Old%20Town"
+                                    target="_blank"
+                                    rel="noopener noreferrer">
+                                    Batafsil
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="hotel-card">
+                        <div class="hotel-image">
+                            <img
+                                src="images/amir.plaza.jpg"
+                                alt="Buxorodagi mehmonxona"
+                                loading="lazy"
+                                onerror="this.onerror=null;this.src='images/bukhara.jpg';">
+                        </div>
+
+                        <div class="hotel-info">
+                            <h3>Hotel Malika Bukhara</h3>
+                            <p class="hotel-location">📍 Buxoro, O‘zbekiston</p>
+                            <p class="hotel-description">
+                                Buxoroning tarixiy obidalari bilan tanishish uchun qulay tanlov.
+                            </p>
+
+                            <div class="hotel-bottom">
+                                <span class="hotel-price">Narxni tekshiring</span>
+                                <a
+                                    class="hotel-button"
+                                    href="https://www.booking.com/searchresults.html?ss=Hotel%20Malika%20Bukhara"
+                                    target="_blank"
+                                    rel="noopener noreferrer">
+                                    Batafsil
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- ISTANBUL -->
+
+            <section class="city-section" id="istanbul">
+                <div class="city-heading">
+                    <h2>Istanbul</h2>
+                    <span class="country-label">Turkiya</span>
+                </div>
+
+                <div class="hotel-grid">
+
+                    <article class="hotel-card">
+                        <div class="hotel-image">
+                            <img
+                                src="images/hotel-istanbul.jpg"
+                                alt="Istanbuldagi mehmonxona"
+                                loading="lazy"
+                                onerror="this.onerror=null;this.src='images/destination.jpg';">
+                        </div>
+
+                        <div class="hotel-info">
+                            <h3>Swissôtel The Bosphorus</h3>
+                            <p class="hotel-location">📍 Istanbul, Turkiya</p>
+                            <p class="hotel-description">
+                                Bosfor bo‘g‘ozi manzaralari va shaharda qulay dam olish.
+                            </p>
+
+                            <div class="hotel-bottom">
+                                <span class="hotel-price">Narxni tekshiring</span>
+                                <a
+                                    class="hotel-button"
+                                    href="https://www.booking.com/searchresults.html?ss=Swissotel%20The%20Bosphorus%20Istanbul"
+                                    target="_blank"
+                                    rel="noopener noreferrer">
+                                    Batafsil
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="hotel-card">
+                        <div class="hotel-image">
+                            <img
+                                src="images/one.stay.two.hotels.jpg"
+                                alt="Istanbuldagi mehmonxona"
+                                loading="lazy"
+                                onerror="this.onerror=null;this.src='images/hotel-istanbul.jpg';">
+                        </div>
+
+                        <div class="hotel-info">
+                            <h3>Four Seasons Hotel Istanbul</h3>
+                            <p class="hotel-location">📍 Istanbul, Turkiya</p>
+                            <p class="hotel-description">
+                                Tarixiy diqqatga sazovor joylar yaqinidagi hashamatli dam olish.
+                            </p>
+
+                            <div class="hotel-bottom">
+                                <span class="hotel-price">Narxni tekshiring</span>
+                                <a
+                                    class="hotel-button"
+                                    href="https://www.booking.com/searchresults.html?ss=Four%20Seasons%20Hotel%20Istanbul"
+                                    target="_blank"
+                                    rel="noopener noreferrer">
+                                    Batafsil
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- DUBAI -->
+
+            <section class="city-section" id="dubai">
+                <div class="city-heading">
+                    <h2>Dubai</h2>
+                    <span class="country-label">Birlashgan Arab Amirliklari</span>
+                </div>
+
+                <div class="hotel-grid">
+
+                    <article class="hotel-card">
+                        <div class="hotel-image">
+                            <img
+                                src="images/hotel-dubai.jpg"
+                                alt="Dubaydagi mehmonxona"
+                                loading="lazy"
+                                onerror="this.onerror=null;this.src='images/destination.jpg';">
+                        </div>
+
+                        <div class="hotel-info">
+                            <h3>Atlantis The Palm</h3>
+                            <p class="hotel-location">📍 Dubai, BAA</p>
+                            <p class="hotel-description">
+                                Dengiz bo‘yidagi mashhur dam olish maskani.
+                            </p>
+
+                            <div class="hotel-bottom">
+                                <span class="hotel-price">Narxni tekshiring</span>
+                                <a
+                                    class="hotel-button"
+                                    href="https://www.booking.com/searchresults.html?ss=Atlantis%20The%20Palm%20Dubai"
+                                    target="_blank"
+                                    rel="noopener noreferrer">
+                                    Batafsil
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="hotel-card">
+                        <div class="hotel-image">
+                            <img
+                                src="images/hotel-dubai.jpg"
+                                alt="Dubaydagi sohil mehmonxonasi"
+                                loading="lazy"
+                                onerror="this.onerror=null;this.src='images/destination.jpg';">
+                        </div>
+
+                        <div class="hotel-info">
+                            <h3>Jumeirah Beach Hotel</h3>
+                            <p class="hotel-location">📍 Dubai, BAA</p>
+                            <p class="hotel-description">
+                                Sohil bo‘yida hordiq chiqarish va shaharning diqqatga sazovor joylariga borish uchun qulay joy.
+                            </p>
+
+                            <div class="hotel-bottom">
+                                <span class="hotel-price">Narxni tekshiring</span>
+                                <a
+                                    class="hotel-button"
+                                    href="https://www.booking.com/searchresults.html?ss=Jumeirah%20Beach%20Hotel%20Dubai"
+                                    target="_blank"
+                                    rel="noopener noreferrer">
+                                    Batafsil
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- PARIS -->
+
+            <section class="city-section" id="paris">
+                <div class="city-heading">
+                    <h2>Paris</h2>
+                    <span class="country-label">Fransiya</span>
+                </div>
+
+                <div class="hotel-grid">
+
+                    <article class="hotel-card">
+                        <div class="hotel-image">
+                            <img
+                                src="images/paris.jpg"
+                                alt="Paris shahri manzarasi"
+                                loading="lazy"
+                                onerror="this.onerror=null;this.src='images/destination.jpg';">
+                        </div>
+
+                        <div class="hotel-info">
+                            <h3>Pullman Paris Tour Eiffel</h3>
+                            <p class="hotel-location">📍 Paris, Fransiya</p>
+                            <p class="hotel-description">
+                                Eyfel minorasi yaqinida joylashgan mehmonxona.
+                            </p>
+
+                            <div class="hotel-bottom">
+                                <span class="hotel-price">Narxni tekshiring</span>
+                                <a
+                                    class="hotel-button"
+                                    href="https://www.booking.com/searchresults.html?ss=Pullman%20Paris%20Tour%20Eiffel"
+                                    target="_blank"
+                                    rel="noopener noreferrer">
+                                    Batafsil
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="hotel-card">
+                        <div class="hotel-image">
+                            <img
+                                src="images/destinations-page.jpg"
+                                alt="Parisga sayohat manzarasi"
+                                loading="lazy"
+                                onerror="this.onerror=null;this.src='images/paris.jpg';">
+                        </div>
+
+                        <div class="hotel-info">
+                            <h3>Novotel Paris Centre Tour Eiffel</h3>
+                            <p class="hotel-location">📍 Paris, Fransiya</p>
+                            <p class="hotel-description">
+                                Parisning diqqatga sazovor joylarini o‘rganish uchun qulay joylashuv.
+                            </p>
+
+                            <div class="hotel-bottom">
+                                <span class="hotel-price">Narxni tekshiring</span>
+                                <a
+                                    class="hotel-button"
+                                    href="https://www.booking.com/searchresults.html?ss=Novotel%20Paris%20Centre%20Tour%20Eiffel"
+                                    target="_blank"
+                                    rel="noopener noreferrer">
+                                    Batafsil
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+
+            <a class="back-top" href="#top" data-i18n="backToTop">↑ Sahifa boshiga qaytish</a>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+        <p data-i18n="footerCopyright">© 2026 Travel World. Barcha huquqlar himoyalangan.</p>
+        <a href="destinations.html" data-i18n="backToDestinations">Sayohat yo‘nalishlariga qaytish</a>
+    </footer>
+
+    <script src="js/hotels.js"></script>
+</body>
+</html>

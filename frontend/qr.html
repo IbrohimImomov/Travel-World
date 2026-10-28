@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#12345a">
+  <meta name="description" content="Travel World saytini QR-kod orqali telefoningizda oching.">
+  <title>Travel World — QR-kod</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      color: #172033;
+      background:
+        radial-gradient(circle at top left, #d8ecff, transparent 45%),
+        linear-gradient(135deg, #eef6ff, #ffffff);
+    }
+
+    .qr-page {
+      width: 100%;
+      max-width: 560px;
+      padding: 36px 28px;
+      text-align: center;
+      background: #ffffff;
+      border: 1px solid #dce8f5;
+      border-radius: 28px;
+      box-shadow: 0 20px 60px rgba(18, 52, 90, 0.12);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 28px;
+      color: #12345a;
+      text-decoration: none;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .brand-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      color: white;
+      background: linear-gradient(135deg, #1769e0, #38bdf8);
+      font-size: 25px;
+    }
+
+    .brand-world {
+      color: #1688e8;
+    }
+
+    .eyebrow {
+      margin-bottom: 12px;
+      color: #1688e8;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 3px;
+    }
+
+    h1 {
+      margin-bottom: 14px;
+      font-size: clamp(27px, 5vw, 38px);
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+
+    .description {
+      max-width: 420px;
+      margin: 0 auto 25px;
+      color: #596579;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .qr-card {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      max-width: 100%;
+      margin-bottom: 22px;
+      padding: 18px;
+      background: #ffffff;
+      border: 1px solid #dce8f5;
+      border-radius: 22px;
+      box-shadow: 0 10px 28px rgba(23, 64, 110, 0.08);
+    }
+
+    .qr-card img {
+      display: block;
+      width: 260px;
+      max-width: 65vw;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+    }
+
+    .qr-caption {
+      color: #172033;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+    }
+
+    .site-address {
+      display: block;
+      margin: 0 auto 24px;
+      color: #1688e8;
+      font-size: 14px;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+      text-decoration: none;
+    }
+
+    .back-link {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 48px;
+      padding: 13px 24px;
+      border-radius: 14px;
+      color: #ffffff;
+      background: #12345a;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 700;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .back-link:hover {
+      background: #1769e0;
+      transform: translateY(-2px);
+    }
+
+    .footer-note {
+      margin-top: 24px;
+      color: #7a8799;
+      font-size: 12px;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 14px;
+      }
+
+      .qr-page {
+        padding: 28px 18px;
+        border-radius: 22px;
+      }
+
+      .brand {
+        font-size: 24px;
+      }
+
+      .description {
+        font-size: 15px;
+      }
+
+      .qr-card {
+        padding: 14px;
+      }
+
+      .qr-card img {
+        width: 230px;
+        max-width: 68vw;
+      }
+
+      .back-link {
+        width: 100%;
+      }
+    }
+  </style>
+
+  <style>
+    .tw-logo-nav {
+      display: block;
+      width: 185px;
+      max-width: 42vw;
+      height: auto;
+    }
+
+    .tw-logo-welcome {
+      display: block;
+      width: 310px;
+      max-width: 82vw;
+      height: auto;
+      filter: drop-shadow(0 8px 22px rgba(45, 145, 255, .22));
+      animation: globeFloat 3s ease-in-out infinite;
+    }
+
+    .tw-logo-auth {
+      display: block;
+      width: 240px;
+      max-width: 75vw;
+      height: auto;
+    }
+
+    .tw-logo-qr {
+      display: block;
+      width: 300px;
+      max-width: 75vw;
+      height: auto;
+    }
+  </style>
+
+</head>
+
+<body>
+  <main class="qr-page">
+    <a class="brand" href="index.html" aria-label="Travel World bosh sahifasi"><img class="tw-logo-qr" src="images/travel-world-logo.svg" alt="Travel World"></a>
+
+    <p class="eyebrow">TRAVEL WORLD</p>
+
+    <h1>Sayohatingizni telefoningizda davom ettiring</h1>
+
+    <p class="description">
+      QR-kodni telefon kamerasi orqali skanerlang va
+      Travel World saytini telefoningizda oching.
+    </p>
+
+    <div class="qr-card">
+      <img
+        src="images/travel-world-qr.png"
+        alt="Travel World saytini ochish uchun QR-kod"
+        width="260"
+        height="260"
+      >
+      <span class="qr-caption">SCAN • EXPLORE • TRAVEL</span>
+    </div>
+
+    <a class="site-address" href="http://172.20.10.2:8080/">
+      http://172.20.10.2:8080/
+    </a>
+
+    <a class="back-link" href="index.html">
+      ← Bosh sahifaga qaytish
+    </a>
+
+    <p class="footer-note">
+      © 2026 Travel World. Barcha huquqlar himoyalangan.
+    </p>
+  </main>
+</body>
+</html>

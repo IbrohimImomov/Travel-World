@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Travel World administrator paneli">
+  <title>Travel World — Administrator paneli</title>
+  <link rel="stylesheet" href="css/admin.css">
+    <script src="js/i18n.js" defer></script>
+</head>
+<body>
+  <header class="admin-header">
+    <div class="container header-content">
+      <a class="logo" href="index.html">Travel World</a>
+      <nav>
+        <a href="index.html" data-i18n="home">Bosh sahifa</a>
+        <a href="my-bookings.html" data-i18n="myBookings">Mening bronlarim</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container admin-main">
+    <section class="page-heading">
+      <p class="eyebrow" data-i18n="adminEyebrow">BOSHQARUV PANELI</p>
+      <h1 data-i18n="adminTitle">Bronlarni boshqarish</h1>
+      <p data-i18n="adminDescription">Sayohatchilar bronlarini ko‘ring, tasdiqlang yoki rad eting.</p>
+    </section>
+
+<section class="summary-grid" aria-label="Bronlar statistikasi" data-i18n-aria-label="adminStats">
+  <article class="summary-card">
+    <span data-i18n="totalBookingsLabel">Jami bronlar</span>
+    <strong id="totalBookings">0</strong>
+  </article>
+  <article class="summary-card">
+    <span data-i18n="pendingBookingsLabel">Kutilmoqda</span>
+    <strong id="pendingBookings">0</strong>
+  </article>
+  <article class="summary-card">
+    <span data-i18n="confirmedBookingsLabel">Tasdiqlangan</span>
+    <strong id="confirmedBookings">0</strong>
+  </article>
+  <article class="summary-card">
+    <span data-i18n="rejectedBookingsLabel">Rad etilgan</span>
+    <strong id="rejectedBookings">0</strong>
+  </article>
+</section>
+
+<section class="bookings-panel">
+  <div class="panel-heading">
+    <div>
+      <h2 data-i18n="allBookings">Barcha bronlar</h2>
+      <p data-i18n="adminPanelDescription">Bron holatini ushbu sahifadan boshqarishingiz mumkin.</p>
+    </div>
+    <button id="refreshButton" class="button button-secondary" type="button">
+      <span data-i18n="refreshBookings">Yangilash</span>
+    </button>
+  </div>
+
+  <section class="booking-filters" aria-label="Bronlarni qidirish va filtrlash">
+    <div class="filter-field search-field">
+      <label for="bookingSearch" data-i18n="searchBookings">Bronlarni qidirish</label>
+      <input
+        type="search"
+        id="bookingSearch"
+        placeholder="Bron raqami, mehmonxona yoki shahar..."
+        data-i18n-placeholder="searchPlaceholder"
+        autocomplete="off"
+      >
+    </div>
+
+    <div class="filter-field">
+      <label for="statusFilter" data-i18n="bookingStatus">Bron holati</label>
+      <select id="statusFilter">
+        <option value="ALL" data-i18n="allStatuses">Barcha holatlar</option>
+        <option value="PENDING" data-i18n="pendingBookingsLabel">Kutilmoqda</option>
+        <option value="CONFIRMED" data-i18n="confirmedBookingsLabel">Tasdiqlangan</option>
+        <option value="REJECTED" data-i18n="rejectedBookingsLabel">Rad etilgan</option>
+        <option value="CANCELLED" data-i18n="cancelled">Bekor qilingan</option>
+        <option value="COMPLETED" data-i18n="completed">Yakunlangan</option>
+      </select>
+    </div>
+
+    <button id="resetFiltersButton" class="button button-secondary" type="button">
+      <span data-i18n="resetFilters">Filtrlarni tozalash</span>
+    </button>
+  </section>
+
+  <p id="filterResultCount" class="filter-result-count" aria-live="polite">
+    <span data-i18n="bookingsLoading">Bronlar yuklanmoqda...</span>
+  </p>
+
+  <div id="adminMessage" class="message" role="status" aria-live="polite" hidden></div>
+
+  <div id="loginPrompt" class="login-prompt" hidden>
+    <h3 data-i18n="loginRequiredTitle">Tizimga kirish kerak</h3>
+    <p data-i18n="adminLoginRequired">Administrator panelidan foydalanish uchun administrator hisobingiz bilan kiring.</p>
+    <a class="button" href="login.html" data-i18n="login">Tizimga kirish</a>
+  </div>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th data-i18n="bookingNumberHeading">Bron №</th>
+          <th data-i18n="hotelTourHeading">Mehmonxona / tur</th>
+          <th data-i18n="cityHeading">Shahar</th>
+          <th data-i18n="datesHeading">Sanalar</th>
+          <th data-i18n="guestsHeading">Mehmonlar</th>
+          <th data-i18n="totalPriceHeading">Jami narx</th>
+          <th data-i18n="statusHeading">Holati</th>
+          <th data-i18n="actionsHeading">Amallar</th>
+        </tr>
+      </thead>
+      <tbody id="adminBookingList">
+        <tr>
+          <td colspan="8" data-i18n="bookingsLoading">Bronlar yuklanmoqda...</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+  </main>
+
+  <footer class="admin-footer">
+    <div class="container">
+      <p data-i18n="adminFooter">© 2026 Travel World. Administrator paneli.</p>
+    </div>
+  </footer>
+
+  <script src="js/admin.js" defer></script>
+
+</body>
+</html>

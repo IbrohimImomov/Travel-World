@@ -1,0 +1,13 @@
+.git
+.env
+**/.env
+**/node_modules/
+.venv-qr/
+*.log
+.DS_Store
+travel_world_backup_*.sql
+
+# Eski kod zaxiralari — image ichiga kiritilmasin
+**/*.backup
+**/*.logo-backup
+**/*.i18n-backup
