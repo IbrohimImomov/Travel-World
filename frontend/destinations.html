@@ -185,6 +185,7 @@
   </style>
 
     <script src="js/i18n.js" defer></script>
+    <script src="js/auth-guard.js"></script>
 </head>
 
 <body>
@@ -398,7 +399,7 @@
 
       try {
         const response = await fetch(
-          "http://localhost:3000/api/destinations"
+          "/api/destinations"
         );
 
         if (!response.ok) {
