@@ -70,7 +70,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             inset: 0;
             z-index: 99999;
             display: none;
-            align-items: center;
+            align-items: flex-start;
             justify-content: center;
             padding: 18px;
             background: rgba(0, 0, 0, 0.68);
@@ -85,6 +85,10 @@ document.addEventListener("DOMContentLoaded", async () => {
             position: relative;
             width: 100%;
             max-width: 480px;
+            max-height: calc(100vh - 36px);
+            overflow-y: auto;
+            box-sizing: border-box;
+            margin: auto 0;
             padding: 28px;
             border-radius: 18px;
             background: #fff;
@@ -130,6 +134,30 @@ document.addEventListener("DOMContentLoaded", async () => {
             font-size: 15px;
             background: #fff;
             color: #222;
+        }
+
+        .tw-room-details {
+            margin: 10px 0 16px;
+            padding: 12px;
+            border: 1px solid #dce5ef;
+            border-radius: 10px;
+            background: #f7faff;
+            color: #34495e;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .tw-room-details p {
+            margin: 5px 0;
+        }
+
+        .tw-room-image {
+            display: block;
+            width: 100%;
+            max-height: 260px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 12px;
         }
 
         .tw-booking-total {
@@ -209,6 +237,12 @@ document.addEventListener("DOMContentLoaded", async () => {
             <p class="tw-subtitle" id="tw-hotel-name"></p>
 
             <form id="tw-booking-form">
+                <label for="tw-room" data-i18n="roomSelection">Xona turini tanlang</label>
+                <select id="tw-room" name="roomId" required>
+                    <option value="">Xonani tanlang</option>
+                </select>
+                <div id="tw-room-details" class="tw-room-details" aria-live="polite"></div>
+
                 <label for="tw-start-date" data-i18n="arrivalDate">Kelish sanasi</label>
                 <input type="date" id="tw-start-date"
                        name="startDate" required>
@@ -263,12 +297,116 @@ document.addEventListener("DOMContentLoaded", async () => {
     const startInput = overlay.querySelector("#tw-start-date");
     const endInput = overlay.querySelector("#tw-end-date");
     const peopleInput = overlay.querySelector("#tw-people");
+    const roomInput = overlay.querySelector("#tw-room");
+    const roomDetails = overlay.querySelector("#tw-room-details");
     const totalPrice = overlay.querySelector("#tw-total-price");
     const nightCount = overlay.querySelector("#tw-night-count");
     const message = overlay.querySelector("#tw-booking-message");
     const submitButton = overlay.querySelector(".tw-booking-submit");
 
     let selectedHotel = null;
+    let selectedRoom = null;
+
+    function localizedRoomValue(room, field) {
+        const suffix = currentLanguage() === "ru" ? "Ru"
+            : currentLanguage() === "en" ? "En" : "Uz";
+
+        return room[`${field}${suffix}`] ||
+            room[`${field}En`] ||
+            room[`${field}Uz`] ||
+            "";
+    }
+
+    function renderRoomDetails() {
+        roomDetails.replaceChildren();
+
+        if (!selectedRoom) return;
+
+        if (selectedRoom.imageUrl) {
+            const roomImage = document.createElement("img");
+            roomImage.className = "tw-room-image";
+            const imageUrl = new URL(selectedRoom.imageUrl, window.location.origin);
+            imageUrl.searchParams.set("v", "20261125");
+            roomImage.src = imageUrl.href;
+            roomImage.alt = localizedRoomValue(selectedRoom, "name") || "Hotel room";
+            roomImage.loading = "lazy";
+            roomDetails.appendChild(roomImage);
+        }
+
+        const description = document.createElement("p");
+        description.textContent = localizedRoomValue(selectedRoom, "description");
+
+        const bed = document.createElement("p");
+        bed.textContent = `${t("roomBedType")}: ${localizedRoomValue(selectedRoom, "bedType")}`;
+
+        const capacity = document.createElement("p");
+        capacity.textContent = `${t("roomCapacity")}: ${selectedRoom.capacity}`;
+
+        const area = document.createElement("p");
+        area.textContent = `${t("roomArea")}: ${selectedRoom.sizeSqm || "—"} m²`;
+
+        const amenitiesTitle = document.createElement("strong");
+        amenitiesTitle.textContent = t("roomAmenities");
+
+        const amenities = document.createElement("p");
+        const suffix = currentLanguage() === "ru" ? "Ru"
+            : currentLanguage() === "en" ? "En" : "Uz";
+        const list = selectedRoom[`amenities${suffix}`] || [];
+        amenities.textContent = Array.isArray(list) ? list.join(" • ") : "";
+
+        roomDetails.append(description, bed, capacity, area, amenitiesTitle, amenities);
+    }
+
+    function renderRoomOptions() {
+        const previousId = selectedRoom?.id || Number(roomInput.value);
+        const rooms = Array.isArray(selectedHotel?.rooms) ? selectedHotel.rooms : [];
+
+        roomInput.replaceChildren();
+
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = t("selectRoomPlaceholder");
+        roomInput.appendChild(placeholder);
+
+        rooms.forEach((room) => {
+            const option = document.createElement("option");
+            option.value = String(room.id);
+            option.textContent =
+                `${localizedRoomValue(room, "name")} — ${formatPrice(room.pricePerNight)}`;
+            roomInput.appendChild(option);
+        });
+
+        const chosen = rooms.find((room) => room.id === previousId) || rooms[0] || null;
+        roomInput.value = chosen ? String(chosen.id) : "";
+        selectedRoom = chosen;
+
+        updateGuestOptions();
+        renderRoomDetails();
+    }
+
+    function updateGuestOptions() {
+        const capacity = Number(selectedRoom?.capacity || 0);
+
+        Array.from(peopleInput.options).forEach((option) => {
+            const count = Number(option.value);
+            option.hidden = !selectedRoom || count > capacity;
+            option.disabled = !selectedRoom || count > capacity;
+        });
+
+        if (!selectedRoom) {
+            peopleInput.value = "1";
+        } else if (Number(peopleInput.value) > capacity) {
+            peopleInput.value = String(Math.min(capacity, 1));
+        }
+    }
+
+    roomInput.addEventListener("change", () => {
+        const roomId = Number(roomInput.value);
+        selectedRoom = selectedHotel?.rooms?.find((room) => room.id === roomId) || null;
+        updateGuestOptions();
+        renderRoomDetails();
+        updateTotal();
+    });
 
     startInput.min = getLocalDate();
     endInput.min = getLocalDate();
@@ -296,7 +434,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         if (!selectedHotel) return;
 
         const nights = getNights();
-        const price = Number(selectedHotel.pricePerNight);
+        const price = Number(selectedRoom?.pricePerNight);
         const language = currentLanguage();
         const locale = language === "ru" ? "ru-RU"
             : language === "en" ? "en-US" : "uz-UZ";
@@ -337,6 +475,9 @@ document.addEventListener("DOMContentLoaded", async () => {
         bookingForm.reset();
         message.textContent = "";
         selectedHotel = null;
+        selectedRoom = null;
+        roomDetails.replaceChildren();
+        roomInput.replaceChildren();
     }
 
     overlay.querySelector(".tw-booking-close")
@@ -391,8 +532,16 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         selectedHotel = hotel;
 
+        if (!Array.isArray(hotel.rooms) || hotel.rooms.length === 0) {
+            alert(t("noRoomsAvailable"));
+            selectedHotel = null;
+            return;
+        }
+
         overlay.querySelector("#tw-hotel-name").textContent =
             `${hotel.name} — ${hotel.city || ""}`;
+
+        renderRoomOptions();
 
         startInput.min = getLocalDate();
         startInput.value = "";
@@ -448,8 +597,13 @@ document.addEventListener("DOMContentLoaded", async () => {
             return;
         }
 
-        if (!Number.isInteger(people) || people < 1 || people > 20) {
-            message.textContent = t("guestRange");
+        if (!selectedRoom || !roomInput.value) {
+            message.textContent = t("roomRequired");
+            return;
+        }
+
+        if (!Number.isInteger(people) || people < 1 || people > selectedRoom.capacity) {
+            message.textContent = t("roomCapacityError");
             return;
         }
 
@@ -466,6 +620,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 },
                 body: JSON.stringify({
                     hotelId: selectedHotel.id,
+                    roomId: selectedRoom.id,
                     people,
                     startDate,
                     endDate
@@ -504,6 +659,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             alert(
                 t("bookingSuccess") + "\n\n" +
                 successText + selectedHotel.name + "\n" +
+                t("roomSelection") + ": " + localizedRoomValue(selectedRoom, "name") + "\n" +
                 arrivalText + formatDate(startDate) + "\n" +
                 departureText + formatDate(endDate) + "\n\n" +
                 t("bookingRedirect")
@@ -602,6 +758,14 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
     // Til o‘zgarganda mehmonxona tugmalarini yangilash
     window.addEventListener("travelWorldLanguageChanged", () => {
+        if (selectedHotel && overlay.classList.contains("tw-active")) {
+            renderRoomOptions();
+            updateTotal();
+        }
+
+        const roomLabel = overlay.querySelector('label[for="tw-room"]');
+        if (roomLabel) roomLabel.textContent = t("roomSelection");
+
         document.querySelectorAll(".hotel-card").forEach((card) => {
             const detailsButton = card.querySelector("a.hotel-button");
             const bookButton = card.querySelector("button.tw-book-now");

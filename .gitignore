@@ -16,6 +16,7 @@ node_modules/
 
 # Database backups
 *.sql
+!backend/prisma/migrations/**/migration.sql
 *.dump
 *.backup
 

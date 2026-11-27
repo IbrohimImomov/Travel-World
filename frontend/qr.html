@@ -2,261 +2,526 @@
 <html lang="uz">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#12345a">
-  <meta name="description" content="Travel World saytini QR-kod orqali telefoningizda oching.">
-  <title>Travel World — QR-kod</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="theme-color" content="#061329">
+  <meta name="description" content="Travel World — discover the world with us.">
+  <title>Travel World | Welcome</title>
 
   <style>
-    * {
-      box-sizing: border-box;
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --navy: #061329;
+      --cyan: #9cecff;
+      --gold: #e7c98b;
+      --white: #f4f8ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
       margin: 0;
-      padding: 0;
+      overflow: hidden;
     }
 
     body {
-      min-height: 100vh;
-      padding: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-      color: #172033;
+      position: relative;
+      isolation: isolate;
+      color: var(--white);
+      font-family: "DM Sans", sans-serif;
       background:
-        radial-gradient(circle at top left, #d8ecff, transparent 45%),
-        linear-gradient(135deg, #eef6ff, #ffffff);
+        radial-gradient(ellipse at 50% 8%, rgba(35,103,166,.34), transparent 43%),
+        radial-gradient(ellipse at 5% 75%, rgba(16,87,145,.22), transparent 38%),
+        radial-gradient(ellipse at 95% 55%, rgba(26,76,133,.2), transparent 35%),
+        linear-gradient(145deg, #07172e, #081e3d 48%, #030b19);
     }
 
-    .qr-page {
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      opacity: .45;
+      background-image:
+        radial-gradient(1px 1px at 12% 18%, #d9f5ff 99%, transparent),
+        radial-gradient(1px 1px at 78% 13%, #d9f5ff 99%, transparent),
+        radial-gradient(1px 1px at 88% 38%, #d9f5ff 99%, transparent),
+        radial-gradient(1px 1px at 22% 62%, #d9f5ff 99%, transparent),
+        radial-gradient(1px 1px at 67% 77%, #d9f5ff 99%, transparent),
+        radial-gradient(1px 1px at 43% 29%, #d9f5ff 99%, transparent);
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      left: 50%;
+      bottom: -390px;
+      width: min(1250px, 125vw);
+      height: 560px;
+      transform: translateX(-50%);
+      border-radius: 50% 50% 0 0;
+      border-top: 1px solid rgba(132,219,255,.4);
+      background: linear-gradient(180deg, rgba(12,54,91,.4), rgba(3,13,29,.96));
+      box-shadow: 0 -20px 90px rgba(49,160,220,.12);
+      pointer-events: none;
+    }
+
+    .scene {
+      position: relative;
       width: 100%;
-      max-width: 560px;
-      padding: 36px 28px;
+      height: 100vh;
+      height: 100svh;
+      min-height: 430px;
+      padding: 66px 22px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       text-align: center;
-      background: #ffffff;
-      border: 1px solid #dce8f5;
-      border-radius: 28px;
-      box-shadow: 0 20px 60px rgba(18, 52, 90, 0.12);
+    }
+
+    .topbar {
+      position: absolute;
+      top: 20px;
+      left: 28px;
+      right: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      z-index: 5;
+    }
+
+    .brand-label {
+      color: rgba(222,238,255,.7);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .28em;
+    }
+
+    .languages {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px;
+      border: 1px solid rgba(193,229,255,.2);
+      border-radius: 30px;
+      background: rgba(7,23,46,.55);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .lang-btn {
+      min-width: 43px;
+      height: 34px;
+      padding: 0 9px;
+      border: 1px solid transparent;
+      border-radius: 22px;
+      color: rgba(232,243,255,.72);
+      background: transparent;
+      font: 600 12px "DM Sans", sans-serif;
+      cursor: pointer;
+      transition: background .25s ease, color .25s ease, border-color .25s ease;
+    }
+
+    .lang-btn:hover,
+    .lang-btn.active {
+      color: #fff;
+      border-color: rgba(140,232,255,.38);
+      background: rgba(93,183,225,.2);
+      box-shadow: 0 0 18px rgba(87,195,255,.12);
+    }
+
+    .flight-art {
+      position: absolute;
+      top: 12%;
+      right: 5%;
+      width: clamp(130px, 18vw, 225px);
+      opacity: .82;
+      filter: drop-shadow(0 0 18px rgba(104,214,255,.3));
+      pointer-events: none;
+    }
+
+    .content {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
     }
 
     .brand {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 28px;
-      color: #12345a;
-      text-decoration: none;
-      font-size: 28px;
-      font-weight: 800;
-      letter-spacing: -1px;
+      display: block;
+      width: clamp(170px, 24vw, 290px);
+      margin: 0 auto 2px;
+      opacity: 0;
+      animation: textReveal .85s .08s cubic-bezier(.2,.75,.25,1) forwards;
     }
 
-    .brand-icon {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
-      color: white;
-      background: linear-gradient(135deg, #1769e0, #38bdf8);
-      font-size: 25px;
-    }
-
-    .brand-world {
-      color: #1688e8;
+    .brand img {
+      display: block;
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 10px 28px rgba(0,0,0,.3));
     }
 
     .eyebrow {
-      margin-bottom: 12px;
-      color: #1688e8;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 3px;
+      margin: 3px 0 12px;
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .42em;
+      opacity: 0;
+      animation: textReveal .75s .22s ease forwards;
     }
 
     h1 {
-      margin-bottom: 14px;
-      font-size: clamp(27px, 5vw, 38px);
-      line-height: 1.2;
-      overflow-wrap: anywhere;
+      max-width: 760px;
+      margin: 0;
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(27px, 4.1vw, 49px);
+      line-height: 1.14;
+      font-weight: 800;
+      letter-spacing: -.045em;
+      text-shadow: 0 5px 28px rgba(0,0,0,.24);
+      opacity: 0;
+      animation: textReveal .8s .36s cubic-bezier(.2,.75,.25,1) forwards;
     }
 
-    .description {
-      max-width: 420px;
-      margin: 0 auto 25px;
-      color: #596579;
-      font-size: 16px;
-      line-height: 1.7;
+    h1 span { color: #a9eaff; }
+
+    .subtitle {
+      margin: 11px 0 19px;
+      color: rgba(224,239,255,.76);
+      font-size: clamp(13px, 1.5vw, 16px);
+      letter-spacing: .025em;
+      opacity: 0;
+      animation: textReveal .8s .5s ease forwards;
     }
 
-    .qr-card {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-      max-width: 100%;
-      margin-bottom: 22px;
-      padding: 18px;
-      background: #ffffff;
-      border: 1px solid #dce8f5;
-      border-radius: 22px;
-      box-shadow: 0 10px 28px rgba(23, 64, 110, 0.08);
+    .qr-panel {
+      width: clamp(240px, 25vw, 280px);
+      padding: 11px 11px 12px;
+      border: 1px solid rgba(193,229,255,.38);
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(255,255,255,.16), rgba(255,255,255,.055));
+      box-shadow:
+        0 18px 55px rgba(0,0,0,.3),
+        inset 0 1px 0 rgba(255,255,255,.22);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      opacity: 0;
+      transform: translateY(16px) scale(.97);
+      animation:
+        qrReveal .85s .68s cubic-bezier(.2,.75,.25,1) forwards,
+        qrGlow 3.5s 1.6s ease-in-out infinite;
     }
 
-    .qr-card img {
+    .qr-frame {
+      padding: 9px;
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .qr-frame img {
       display: block;
-      width: 260px;
-      max-width: 65vw;
+      width: 100%;
       height: auto;
-      aspect-ratio: 1 / 1;
+      aspect-ratio: 1;
       object-fit: contain;
     }
 
-    .qr-caption {
-      color: #172033;
+    .scan-label {
+      margin: 10px 0 0;
+      color: #f3f8ff;
       font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 1.4px;
+      line-height: 1.4;
+      font-weight: 600;
     }
 
-    .site-address {
+    .scan-label span {
       display: block;
-      margin: 0 auto 24px;
-      color: #1688e8;
-      font-size: 14px;
-      font-weight: 700;
-      overflow-wrap: anywhere;
-      text-decoration: none;
+      margin-top: 4px;
+      color: rgba(214,235,255,.65);
+      font-size: 9px;
+      font-weight: 400;
+      letter-spacing: .16em;
     }
 
-    .back-link {
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 48px;
-      padding: 13px 24px;
-      border-radius: 14px;
-      color: #ffffff;
-      background: #12345a;
-      text-decoration: none;
-      font-size: 15px;
-      font-weight: 700;
-      transition: background 0.2s, transform 0.2s;
+    .footer {
+      position: absolute;
+      bottom: 16px;
+      left: 12px;
+      right: 12px;
+      color: rgba(207,225,245,.48);
+      font-size: 9px;
+      letter-spacing: .08em;
+      opacity: 0;
+      animation: textReveal .8s 1s ease forwards;
     }
 
-    .back-link:hover {
-      background: #1769e0;
-      transform: translateY(-2px);
+    @keyframes textReveal {
+      from { opacity: 0; transform: translateY(15px); filter: blur(5px); }
+      to { opacity: 1; transform: translateY(0); filter: blur(0); }
     }
 
-    .footer-note {
-      margin-top: 24px;
-      color: #7a8799;
-      font-size: 12px;
+    @keyframes qrReveal {
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    @media (max-width: 480px) {
-      body {
-        padding: 14px;
+    @keyframes qrGlow {
+      0%, 100% {
+        box-shadow: 0 18px 55px rgba(0,0,0,.3), 0 0 12px rgba(105,216,255,.12);
+      }
+      50% {
+        box-shadow: 0 18px 55px rgba(0,0,0,.3), 0 0 30px rgba(105,216,255,.36);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .scene { padding: 65px 15px 34px; }
+
+      .topbar {
+        top: 12px;
+        left: 14px;
+        right: 14px;
       }
 
-      .qr-page {
-        padding: 28px 18px;
-        border-radius: 22px;
+      .brand-label {
+        font-size: 8px;
+        letter-spacing: .16em;
+      }
+
+      .lang-btn {
+        min-width: 37px;
+        height: 31px;
+        padding: 0 6px;
+        font-size: 11px;
+      }
+
+      .flight-art {
+        top: 12%;
+        right: -3%;
+        width: 112px;
+        opacity: .62;
       }
 
       .brand {
-        font-size: 24px;
+        width: clamp(150px, 48vw, 230px);
+        margin-bottom: 0;
       }
 
-      .description {
-        font-size: 15px;
+      .eyebrow {
+        margin: 0 0 9px;
+        font-size: 8px;
+        letter-spacing: .34em;
       }
 
-      .qr-card {
-        padding: 14px;
+      h1 {
+        max-width: 430px;
+        font-size: clamp(24px, 7vw, 35px);
       }
 
-      .qr-card img {
-        width: 230px;
-        max-width: 68vw;
+      .subtitle {
+        margin: 9px 0 15px;
+        font-size: 12px;
       }
 
-      .back-link {
-        width: 100%;
+      .qr-panel {
+        width: clamp(200px, 65vw, 240px);
+        padding: 9px 9px 10px;
+        border-radius: 17px;
+      }
+
+      .qr-frame { padding: 7px; }
+
+      .scan-label {
+        margin-top: 8px;
+        font-size: 10px;
+      }
+
+      .scan-label span { font-size: 8px; }
+
+      .footer {
+        bottom: 10px;
+        font-size: 8px;
+      }
+    }
+
+    @media (max-height: 600px) {
+      .scene { padding-top: 52px; padding-bottom: 26px; }
+      .brand { width: 145px; }
+      .eyebrow { margin-bottom: 6px; }
+      h1 { font-size: clamp(23px, 4vh, 32px); }
+      .subtitle { margin: 6px 0 9px; }
+      .qr-panel { width: 210px; padding: 8px; }
+      .scan-label { font-size: 9px; margin-top: 6px; }
+      .footer { bottom: 6px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
       }
     }
   </style>
-
-  <style>
-    .tw-logo-nav {
-      display: block;
-      width: 185px;
-      max-width: 42vw;
-      height: auto;
-    }
-
-    .tw-logo-welcome {
-      display: block;
-      width: 310px;
-      max-width: 82vw;
-      height: auto;
-      filter: drop-shadow(0 8px 22px rgba(45, 145, 255, .22));
-      animation: globeFloat 3s ease-in-out infinite;
-    }
-
-    .tw-logo-auth {
-      display: block;
-      width: 240px;
-      max-width: 75vw;
-      height: auto;
-    }
-
-    .tw-logo-qr {
-      display: block;
-      width: 300px;
-      max-width: 75vw;
-      height: auto;
-    }
-  </style>
-
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
 </head>
 
 <body>
-  <main class="qr-page">
-    <a class="brand" href="index.html" aria-label="Travel World bosh sahifasi"><img class="tw-logo-qr" src="images/travel-world-logo.svg" alt="Travel World"></a>
+  <main class="scene">
+    <header class="topbar">
+      <div class="brand-label">TRAVEL WORLD</div>
 
-    <p class="eyebrow">TRAVEL WORLD</p>
+      <nav class="languages" aria-label="Choose language">
+        <button class="lang-btn active" type="button" data-lang="uz" aria-pressed="true">🇺🇿 UZ</button>
+        <button class="lang-btn" type="button" data-lang="ru" aria-pressed="false">🇷🇺 RU</button>
+        <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">🇬🇧 EN</button>
+      </nav>
+    </header>
 
-    <h1>Sayohatingizni telefoningizda davom ettiring</h1>
+    <svg class="flight-art" viewBox="0 0 320 190" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="trail" x1="12" y1="150" x2="230" y2="55" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#8CE8FF" stop-opacity="0"/>
+          <stop offset="1" stop-color="#8CE8FF" stop-opacity=".8"/>
+        </linearGradient>
+        <linearGradient id="plane" x1="175" y1="35" x2="280" y2="110" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#FFFFFF"/>
+          <stop offset="1" stop-color="#9BC9E8"/>
+        </linearGradient>
+      </defs>
+      <path d="M12 151C75 130 132 94 224 64" stroke="url(#trail)" stroke-width="2"/>
+      <path d="M28 160C93 137 151 105 235 77" stroke="#75DFFF" stroke-opacity=".18" stroke-width="9"/>
+      <path d="M174 79L224 55L294 43L302 48L252 71L278 103L270 108L226 83L197 96L184 91L202 78L174 84Z" fill="url(#plane)" stroke="#E7F7FF" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M222 55L230 30L238 27L244 53" fill="#D9F1FF"/>
+    </svg>
 
-    <p class="description">
-      QR-kodni telefon kamerasi orqali skanerlang va
-      Travel World saytini telefoningizda oching.
-    </p>
+    <section class="content">
+      <a class="brand" href="/index.html?refresh=20261111" aria-label="Travel World">
+        <img src="/images/travel-world-logo-3d.png" alt="Travel World">
+      </a>
 
-    <div class="qr-card">
-      <img
-        src="images/travel-world-qr.png"
-        alt="Travel World saytini ochish uchun QR-kod"
-        width="260"
-        height="260"
-      >
-      <span class="qr-caption">SCAN • EXPLORE • TRAVEL</span>
-    </div>
+      <p class="eyebrow" data-i18n="eyebrow">YOUR JOURNEY BEGINS HERE</p>
 
-    <a class="site-address" href="http://172.20.10.2:8080/">
-      http://172.20.10.2:8080/
-    </a>
+      <h1>
+        <span data-i18n="headingMain">Travel World saytiga</span>
+        <span data-i18n="headingAccent">xush kelibsiz!</span>
+      </h1>
 
-    <a class="back-link" href="index.html">
-      ← Bosh sahifaga qaytish
-    </a>
+      <p class="subtitle" data-i18n="subtitle">Dunyoni biz bilan kashf eting</p>
 
-    <p class="footer-note">
+      <section class="qr-panel" aria-label="Travel World QR code">
+        <div class="qr-frame">
+          <img
+            src="/images/travel-world-qr.png"
+            alt="Travel World QR code"
+            width="444"
+            height="444"
+          >
+        </div>
+        <p class="scan-label">
+          <span data-i18n="scan">Saytni telefoningizda ochish uchun QR-kodni skanerlang</span>
+          <span data-i18n="scanHint">SCAN • DISCOVER • EXPLORE</span>
+        </p>
+      </section>
+    </section>
+
+    <footer class="footer" data-i18n="footer">
       © 2026 Travel World. Barcha huquqlar himoyalangan.
-    </p>
+    </footer>
   </main>
+
+  <script>
+    const translations = {
+      uz: {
+        eyebrow: "SAYOHATINGIZ SHU YERDAN BOSHLANADI",
+        headingMain: "Travel World saytiga",
+        headingAccent: "xush kelibsiz!",
+        subtitle: "Dunyoni biz bilan kashf eting",
+        scan: "Saytni telefoningizda ochish uchun QR-kodni skanerlang",
+        scanHint: "SKANERLANG • KASHF ETING • SAYOHAT QILING",
+        footer: "© 2026 Travel World. Barcha huquqlar himoyalangan.",
+        qrAlt: "Travel World saytini ochish uchun QR-kod"
+      },
+      ru: {
+        eyebrow: "ВАШЕ ПУТЕШЕСТВИЕ НАЧИНАЕТСЯ ЗДЕСЬ",
+        headingMain: "Добро пожаловать",
+        headingAccent: "в Travel World!",
+        subtitle: "Откройте мир вместе с нами",
+        scan: "Отсканируйте QR-код, чтобы открыть сайт на телефоне",
+        scanHint: "СКАНИРУЙТЕ • ОТКРЫВАЙТЕ • ПУТЕШЕСТВУЙТЕ",
+        footer: "© 2026 Travel World. Все права защищены.",
+        qrAlt: "QR-код для открытия сайта Travel World"
+      },
+      en: {
+        eyebrow: "YOUR JOURNEY BEGINS HERE",
+        headingMain: "Welcome to",
+        headingAccent: "Travel World!",
+        subtitle: "Discover the world with us",
+        scan: "Scan the QR code to open the website on your phone",
+        scanHint: "SCAN • DISCOVER • EXPLORE",
+        footer: "© 2026 Travel World. All rights reserved.",
+        qrAlt: "QR code to open the Travel World website"
+      }
+    };
+
+    function setLanguage(language) {
+      const selected = translations[language] ? language : "uz";
+      const words = translations[selected];
+
+      document.documentElement.lang = selected;
+
+      document.querySelectorAll("[data-i18n]").forEach((element) => {
+        const key = element.dataset.i18n;
+        if (words[key]) element.textContent = words[key];
+      });
+
+      const qr = document.querySelector(".qr-frame img");
+      qr.alt = words.qrAlt;
+
+      document.querySelectorAll(".lang-btn").forEach((button) => {
+        const active = button.dataset.lang === selected;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", String(active));
+      });
+
+      try {
+        localStorage.setItem("travelWorldLanguage", selected);
+        localStorage.setItem("travelWorldQrLanguage", selected);
+      } catch (error) {}
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((button) => {
+      button.addEventListener("click", () => setLanguage(button.dataset.lang));
+    });
+
+    let initialLanguage = "uz";
+    try {
+      initialLanguage =
+        localStorage.getItem("travelWorldLanguage") ||
+        localStorage.getItem("travelWorldQrLanguage") ||
+        "uz";
+    } catch (error) {}
+
+    setLanguage(initialLanguage);
+
+    (function () {
+      if (window.__travelWorldQrTimerStarted) return;
+      window.__travelWorldQrTimerStarted = true;
+
+      window.setTimeout(function () {
+        window.location.replace("/index.html?refresh=20261111");
+      }, 20000);
+    })();
+  </script>
 </body>
 </html>

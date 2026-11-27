@@ -4,221 +4,654 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="description" content="Travel World orqali Toshkent, Samarqand, Buxoro, Istanbul, Dubai va Paris shaharlarini kashf eting.">
+  <meta
+    name="description"
+    content="Travel World orqali Toshkent, Samarqand, Buxoro, Istanbul, Dubai va Paris shaharlarini kashf eting."
+  >
 
   <title>Sayohat yo‘nalishlari | Travel World</title>
 
   <link rel="stylesheet" href="css/style.css">
 
+
   <style>
-    .destinations-hero {
-      padding: 75px 20px;
+    body.destinations-page {
+      margin: 0;
+      background: #f4f7fb;
+      color: #172033;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .destinations-page .navbar {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 13px clamp(20px, 5vw, 76px);
+      background: rgba(7, 20, 39, .97);
+      border-bottom: 1px solid rgba(255,255,255,.09);
+      box-shadow: 0 8px 35px rgba(3, 15, 32, .16);
+    }
+
+    .destinations-page .navbar .logo {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+
+    .destinations-page .navbar .logo img {
+      display: block;
+      width: 210px;
+      max-width: 25vw;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .destinations-page .navbar .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: clamp(15px, 2.2vw, 32px);
+    }
+
+    .destinations-page .navbar .nav-links a {
+      color: #dce7f5;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color .25s ease;
+    }
+
+    .destinations-page .navbar .nav-links a:hover,
+    .destinations-page .navbar .nav-links a.active {
+      color: #70c5ff;
+    }
+
+    .destinations-page .destinations-hero {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 410px;
+      box-sizing: border-box;
+      padding: 85px 22px;
+      overflow: hidden;
       text-align: center;
       color: white;
       background:
-        linear-gradient(rgba(8, 24, 45, .72), rgba(8, 24, 45, .72)),
-        url("images/destinations-page.jpg") center / cover no-repeat;
+        linear-gradient(115deg, rgba(5,17,35,.91), rgba(7,37,68,.67)),
+        url("images/destinations-page.jpg") center 48% / cover no-repeat;
     }
 
-    .destinations-hero h1 {
-      margin-bottom: 15px;
-      font-size: clamp(32px, 5vw, 50px);
+    .destinations-page .destinations-hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: auto 0 0;
+      height: 120px;
+      background: linear-gradient(transparent, #f4f7fb);
     }
 
-    .destinations-hero p {
-      max-width: 680px;
-      margin: auto;
-      color: #e8eef6;
-      line-height: 1.8;
+    .destinations-page .destinations-hero h1 {
+      max-width: 900px;
+      margin: 0 0 20px;
+      font-size: clamp(36px, 5.5vw, 66px);
+      line-height: 1.1;
+      letter-spacing: -1.8px;
+      font-weight: 800;
+      text-shadow: 0 5px 30px rgba(0,0,0,.25);
     }
 
-    .destinations-section {
-      max-width: 1200px;
+    .destinations-page .destinations-hero p {
+      max-width: 690px;
       margin: 0 auto;
-      padding: 55px 22px;
+      color: #e0ebf8;
+      font-size: clamp(15px, 1.5vw, 18px);
+      line-height: 1.85;
     }
 
-    .destination-tools {
+    .destinations-page .destinations-section {
+      position: relative;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 35px clamp(18px, 4vw, 48px) 90px;
+    }
+
+    .destinations-page .section-heading {
+      margin: 0 auto 38px;
+      text-align: center;
+    }
+
+    .destinations-page .section-heading .section-label {
+      margin: 0 0 12px;
+      color: #168bd5;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 3px;
+    }
+
+    .destinations-page .section-heading h2 {
+      margin: 0 0 12px;
+      color: #10243d;
+      font-size: clamp(30px, 4vw, 43px);
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .destinations-page .section-heading > p:last-child {
+      margin: 0;
+      color: #718096;
+      font-size: 16px;
+    }
+
+    .destinations-page .destination-tools {
       max-width: 650px;
-      margin: 0 auto 35px;
+      margin: 0 auto 42px;
     }
 
-    .destination-search {
+    .destinations-page .destination-search {
       box-sizing: border-box;
       width: 100%;
-      padding: 15px 18px;
-      border: 1px solid #d5dce6;
-      border-radius: 12px;
-      background: white;
-      font-size: 16px;
+      padding: 17px 22px;
+      border: 1px solid #e0e8f1;
+      border-radius: 18px;
+      background: #fff;
+      color: #172033;
+      font-size: 15px;
       outline: none;
+      box-shadow: 0 12px 35px rgba(24, 54, 88, .07);
+      transition: border-color .25s ease, box-shadow .25s ease;
     }
 
-    .destination-search:focus {
-      border-color: #1688e8;
-      box-shadow: 0 0 0 3px rgba(22, 136, 232, .12);
+    .destinations-page .destination-search:focus {
+      border-color: #299be5;
+      box-shadow: 0 0 0 4px rgba(41,155,229,.12), 0 14px 35px rgba(24,54,88,.08);
     }
 
-    .destination-grid {
+    .destinations-page .destination-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 25px;
+      gap: 28px;
     }
 
-    .destination-card {
+    .destinations-page .destination-card {
+      position: relative;
       overflow: hidden;
-      border-radius: 16px;
-      background: white;
-      box-shadow: 0 5px 24px rgba(0, 0, 0, .09);
-      transition: transform .25s ease, box-shadow .25s ease;
+      border: 1px solid rgba(220,230,240,.85);
+      border-radius: 22px;
+      background: #fff;
+      box-shadow: 0 12px 38px rgba(20,45,75,.07);
+      transition: transform .35s ease, box-shadow .35s ease;
     }
 
-    .destination-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, .14);
+    .destinations-page .destination-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 55px rgba(20,45,75,.15);
     }
 
-    .destination-card > img {
+    .destinations-page .destination-card > img {
       display: block;
       width: 100%;
-      height: 230px;
+      height: 255px;
       object-fit: cover;
-      background: #edf1f5;
+      background: #e8eef5;
+      transition: transform .65s cubic-bezier(.2,.7,.2,1);
     }
 
-    .destination-details {
-      padding: 20px;
+    .destinations-page .destination-card:hover > img {
+      transform: scale(1.055);
     }
 
-    .destination-details h3 {
+    .destinations-page .destination-details {
+      padding: 24px 24px 26px;
+    }
+
+    .destinations-page .destination-details h3 {
       margin: 0 0 10px;
-      color: #172033;
-      font-size: 23px;
+      color: #132943;
+      font-size: 24px;
+      font-weight: 800;
     }
 
-    .destination-country {
-      margin: 0 0 8px;
-      color: #087bd7;
-      font-size: 14px;
-      font-weight: 700;
+    .destinations-page .destination-country {
+      margin: 0 0 10px;
+      color: #168bd5;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .4px;
     }
 
-    .destination-description {
+    .destinations-page .destination-description {
       min-height: 66px;
-      margin: 0 0 18px;
-      color: #657084;
+      margin: 0 0 21px;
+      color: #6d7b8e;
       font-size: 14px;
-      line-height: 1.7;
+      line-height: 1.75;
     }
 
-    .destination-link {
-      display: inline-block;
-      padding: 11px 17px;
-      border-radius: 9px;
-      background: #087bd7;
-      color: white;
+    .destinations-page .destination-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 19px;
+      border: 1px solid #168bd5;
+      border-radius: 12px;
+      background: #168bd5;
+      color: #fff;
       font-size: 14px;
       font-weight: 700;
       text-decoration: none;
-      transition: background .2s ease;
+      transition: background .25s ease, transform .25s ease;
     }
 
-    .destination-link:hover {
-      background: #0665b3;
+    .destinations-page .destination-link:hover {
+      transform: translateY(-2px);
+      background: #0872b8;
     }
 
-    .destination-status,
-    .no-results {
+    .destinations-page .destination-status,
+    .destinations-page .no-results {
       grid-column: 1 / -1;
-      padding: 30px 15px;
+      padding: 35px 15px;
       text-align: center;
-      color: #657084;
+      color: #718096;
       line-height: 1.8;
     }
 
+    .destinations-page .footer {
+      padding: 42px 20px;
+      text-align: center;
+      background: #071427;
+      color: #dce7f5;
+    }
+
+    .destinations-page .footer .logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .destinations-page .footer .logo img {
+      display: block;
+      width: 190px;
+      height: auto;
+    }
+
+    .destinations-page .footer p {
+      color: #aabbd0;
+    }
+
+    .destinations-page .footer .copyright {
+      margin-top: 22px;
+      font-size: 13px;
+    }
+
     @media (max-width: 900px) {
-      .destination-grid {
+      .destinations-page .destination-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .destinations-page .navbar {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .destinations-page .navbar .nav-links {
+        justify-content: center;
       }
     }
 
     @media (max-width: 600px) {
-      .destinations-hero {
-        padding: 50px 18px;
+      .destinations-page .navbar {
+        gap: 12px;
+        padding: 12px 14px;
       }
 
-      .destinations-section {
-        padding: 35px 16px;
+      .destinations-page .navbar .logo img {
+        width: 175px;
+        max-width: 65vw;
       }
 
-      .destination-grid {
+      .destinations-page .navbar .nav-links {
+        gap: 12px 17px;
+      }
+
+      .destinations-page .navbar .nav-links a {
+        font-size: 12px;
+      }
+
+      .destinations-page .destinations-hero {
+        min-height: 340px;
+        padding: 65px 20px;
+      }
+
+      .destinations-page .destinations-hero h1 {
+        letter-spacing: -.8px;
+      }
+
+      .destinations-page .destinations-section {
+        padding: 28px 16px 60px;
+      }
+
+      .destinations-page .destination-grid {
         grid-template-columns: 1fr;
+        gap: 21px;
       }
 
-      .destination-card > img {
-        height: 220px;
+      .destinations-page .destination-card > img {
+        height: 230px;
       }
     }
-  </style>
 
-  <style>
-    /* Travel World umumiy navbar dizayni */
-    .navbar nav,
-    .navbar .nav-links {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 32px;
-    }
-
-    .navbar nav a,
-    .navbar .nav-links a {
-      white-space: nowrap;
-    }
-
-    @media (max-width: 1100px) {
-      .navbar nav,
-      .navbar .nav-links {
-        gap: 20px;
+    @media (prefers-reduced-motion: reduce) {
+      .destinations-page *,
+      .destinations-page *::before,
+      .destinations-page *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
       }
     }
-  </style>
 
-    <script src="js/i18n.js" defer></script>
-    <script src="js/auth-guard.js"></script>
+
+
+    /* DESTINATIONS — CLEAN PREMIUM NAVBAR */
+    html body.destinations-page header.navbar {
+      display: grid !important;
+      grid-template-columns: 270px minmax(0, 1fr) 150px !important;
+      align-items: center !important;
+      justify-content: initial !important;
+      gap: 20px !important;
+      width: 100% !important;
+      min-height: 100px !important;
+      padding: 12px 5% !important;
+      box-sizing: border-box !important;
+    }
+
+    html body.destinations-page header.navbar > a.logo {
+      grid-column: 1 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      gap: 8px !important;
+      width: 270px !important;
+      min-width: 0 !important;
+      height: 82px !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      font-size: 17px !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      text-decoration: none !important;
+    }
+
+    html body.destinations-page header.navbar > a.logo img {
+      display: block !important;
+      flex: 0 0 145px !important;
+      width: 145px !important;
+      max-width: 145px !important;
+      height: 75px !important;
+      object-fit: contain !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+    }
+
+    html body.destinations-page .tw-brand-name {
+      display: inline-block !important;
+      color: #fff !important;
+      font-size: 17px !important;
+      font-weight: 800 !important;
+      white-space: nowrap !important;
+    }
+
+    html body.destinations-page header.navbar > nav.nav-links {
+      grid-column: 2 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      flex-wrap: nowrap !important;
+      gap: 28px !important;
+      width: 100% !important;
+      margin: 0 !important;
+    }
+
+    html body.destinations-page header.navbar > .tw-language-controls {
+      grid-column: 3 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: flex-end !important;
+      gap: 6px !important;
+      margin: 0 !important;
+    }
+
+    @media (max-width: 900px) {
+      html body.destinations-page header.navbar {
+        grid-template-columns: 1fr auto !important;
+        row-gap: 10px !important;
+      }
+
+      html body.destinations-page header.navbar > a.logo {
+        grid-column: 1 !important;
+      }
+
+      html body.destinations-page header.navbar > .tw-language-controls {
+        grid-column: 2 !important;
+        grid-row: 1 !important;
+      }
+
+      html body.destinations-page header.navbar > nav.nav-links {
+        grid-column: 1 / -1 !important;
+        grid-row: 2 !important;
+        flex-wrap: wrap !important;
+        gap: 12px 22px !important;
+      }
+    }
+
+    @media (max-width: 600px) {
+      html body.destinations-page header.navbar {
+        grid-template-columns: 1fr !important;
+        justify-items: center !important;
+      }
+
+      html body.destinations-page header.navbar > a.logo,
+      html body.destinations-page header.navbar > nav.nav-links,
+      html body.destinations-page header.navbar > .tw-language-controls {
+        grid-column: 1 !important;
+        justify-self: center !important;
+      }
+
+      html body.destinations-page header.navbar > a.logo {
+        grid-row: 1 !important;
+      }
+
+      html body.destinations-page header.navbar > nav.nav-links {
+        grid-row: 2 !important;
+      }
+
+      html body.destinations-page header.navbar > .tw-language-controls {
+        grid-row: 3 !important;
+      }
+    }
+
+
+/* MOBILE DESTINATION CARD FIX */
+body.destinations-page .destination-grid .destination-card {
+  display: flex !important;
+  flex-direction: column !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+body.destinations-page .destination-grid .destination-card > img {
+  display: block !important;
+  flex: 0 0 230px !important;
+  width: 100% !important;
+  height: 230px !important;
+  object-fit: cover !important;
+}
+
+body.destinations-page .destination-grid .destination-details {
+  display: flex !important;
+  position: relative !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  padding: 22px 20px 24px !important;
+  overflow: visible !important;
+  background: #fff !important;
+  box-sizing: border-box !important;
+}
+
+body.destinations-page .destination-grid .destination-country,
+body.destinations-page .destination-grid .destination-details h3,
+body.destinations-page .destination-grid .destination-description {
+  display: block !important;
+  position: static !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  white-space: normal !important;
+  box-sizing: border-box !important;
+}
+
+body.destinations-page .destination-grid .destination-details h3 {
+  margin: 0 0 10px !important;
+  color: #132943 !important;
+  font-size: 24px !important;
+  line-height: 1.4 !important;
+  font-weight: 800 !important;
+}
+
+body.destinations-page .destination-grid .destination-country {
+  margin: 0 0 10px !important;
+  color: #168bd5 !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+}
+
+body.destinations-page .destination-grid .destination-description {
+  margin: 0 0 21px !important;
+  color: #6d7b8e !important;
+  font-size: 14px !important;
+  line-height: 1.75 !important;
+}
+
+@media (max-width: 600px) {
+  body.destinations-page .destination-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+</style>
+
+
+  <script src="js/i18n.js" defer></script>
+  <script src="js/auth-guard.js"></script>
+  
+
+<style id="travel-world-navbar-logo-unified">
+  .navbar .logo img {
+    display: block;
+    width: clamp(145px, 17vw, 205px);
+    height: auto;
+    max-height: 76px;
+    object-fit: contain;
+  }
+
+  @media (max-width: 768px) {
+    .navbar .logo img {
+      width: 145px;
+      max-width: 42vw;
+      max-height: 58px;
+    }
+  }
+
+/* Yo‘nalishlar va Turlar sahifalarida ko‘k samolyot belgisini olib tashlash */
+body.destinations-page .navbar .logo::before,
+body:not(#top) .navbar .logo::before {
+  content: none !important;
+  display: none !important;
+}
+
+/* TOURS USLUBIDAGI TRAVEL WORLD LOGOTIPI */
+html body.destinations-page header.navbar > a.logo {
+  display: inline-flex !important;
+  align-items: center !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  color: #f4f7fb !important;
+  font-family: Georgia, serif !important;
+  font-size: 27px !important;
+  font-weight: 700 !important;
+  letter-spacing: -1.2px !important;
+  line-height: 1.2 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+}
+
+html body.destinations-page header.navbar > a.logo span {
+  color: #70c5ff !important;
+  font-family: Georgia, serif !important;
+  font-weight: 700 !important;
+}
+
+@media (max-width: 600px) {
+  html body.destinations-page header.navbar > a.logo {
+    font-size: 24px !important;
+  }
+}
+
+</style>
+
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
 </head>
 
-<body>
+<body class="destinations-page destinations-logo-refresh">
 
   <header class="navbar">
-    <a href="index.html" class="logo">
-      Travel<span>World</span>
-    </a>
+    <a href="index.html" class="logo" aria-label="Travel World">Travel <span>World</span></a>
 
     <nav class="nav-links">
-      <a href="index.html">Bosh sahifa</a>
       <a href="destinations.html" class="active">Yo‘nalishlar</a>
       <a href="tours.html">Turlar</a>
       <a href="hotels.html">Mehmonxonalar</a>
-      <a href="index.html#contact">Aloqa</a>
     </nav>
   </header>
 
   <section class="destinations-hero">
-    <h1>Dunyoni biz bilan kashf eting</h1>
-    <p>
-      Tarixiy shaharlardan zamonaviy megapolislargacha
-      o‘zingizga mos sayohat yo‘nalishini tanlang.
-      Yangi manzillar va unutilmas taassuroflar sizni kutmoqda!
-    </p>
+    <h1 data-i18n="destHeroTitle">Dunyoni biz bilan kashf eting</h1>
+
+    <p data-i18n="destHeroDescription">Tarixiy shaharlardan zamonaviy megapolislargacha o‘zingizga mos sayohat yo‘nalishini tanlang. Yangi manzillar va unutilmas taassuroflar sizni kutmoqda!</p>
   </section>
 
   <main class="destinations-section">
 
     <div class="section-heading">
-      <p class="section-label">SAYOHATINGIZNI REJALASHTIRING</p>
-      <h2>Sayohat yo‘nalishlari</h2>
-      <p>O‘zingizga yoqqan shaharni tanlang.</p>
+      <p class="section-label" data-i18n="destSectionLabel">SAYOHATINGIZNI REJALASHTIRING</p>
+      <h2 data-i18n="destSectionTitle">Sayohat yo‘nalishlari</h2>
+      <p data-i18n="destSectionHint">O‘zingizga yoqqan shaharni tanlang.</p>
     </div>
 
     <div class="destination-tools">
@@ -226,34 +659,33 @@
         type="search"
         id="destinationSearch"
         class="destination-search"
-        placeholder="Shahar yoki mamlakat nomini qidiring..."
-        aria-label="Yo‘nalishlarni qidirish"
+        placeholder="Shahar yoki mamlakat nomini qidiring..." data-i18n-placeholder="destSearchPlaceholder"
+        aria-label="Yo‘nalishlarni qidirish" data-i18n-aria-label="destSearchAria"
       >
     </div>
 
     <div class="destination-grid" id="destinationGrid">
-      <p class="destination-status">
-        Yo‘nalishlar yuklanmoqda...
-      </p>
+      <p class="destination-status" data-i18n="destLoading">Yo‘nalishlar yuklanmoqda...</p>
     </div>
 
   </main>
 
   <footer class="footer">
-    <a href="index.html" class="logo">
-      Travel<span>World</span>
-    </a>
+    <a href="index.html" class="logo" aria-label="Travel World">Travel <span>World</span></a>
 
-    <p>
-      Yangi manzillar. Yangi taassurotlar. Unutilmas sayohatlar.
-    </p>
+    <p data-i18n="footer">Yangi manzillar. Yangi taassurotlar. Unutilmas sayohatlar.</p>
 
-    <p class="copyright">
-      © 2026 Travel World. Barcha huquqlar himoyalangan.
-    </p>
+    <p class="copyright" data-i18n="footerCopyright">© 2026 Travel World. Barcha huquqlar himoyalangan.</p>
   </footer>
 
   <script>
+document.addEventListener('DOMContentLoaded', function () {
+  function waitForTravelWorldI18n() {
+    if (!window.TravelWorldI18n) {
+      setTimeout(waitForTravelWorldI18n, 50);
+      return;
+    }
+
     const destinationGrid =
       document.getElementById("destinationGrid");
 
@@ -262,31 +694,19 @@
 
     let allDestinations = [];
 
-    // Loyihada mavjud bo‘lgan mahalliy rasmlar.
+    // Har bir shahar uchun alohida mahalliy rasm.
+    // Bu yerda mehmonxona rasmlari ishlatilmaydi.
     const localImages = {
-      toshkent: "images/hotel-tashkent.jpg",
-      samarqand: "images/hotel-samarkand.jpg",
+      toshkent: "images/city-tashkent.jpg",
+      samarqand: "images/city-samarkand.jpg",
       buxoro: "images/bukhara.jpg",
-      istanbul: "images/hotel-istanbul.jpg",
-      dubai: "images/hotel-dubai.jpg",
+      istanbul: "images/city-istanbul.jpg",
+      dubai: "images/city-dubai.jpg",
       paris: "images/paris.jpg"
     };
 
-    // Qo‘shimcha zaxira rasmlar.
-    const fallbackImages = {
-      toshkent:
-        "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80",
-      samarqand:
-        "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=900&q=80",
-      buxoro:
-        "images/bukhara.jpg",
-      istanbul:
-        "https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=900&q=80",
-      dubai:
-        "https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&w=900&q=80",
-      paris:
-        "images/paris.jpg"
-    };
+    // Asosiy rasm ochilmasa, umumiy zaxira rasm.
+    const fallbackImage = "images/destinations-page.jpg";
 
     function normalizeName(name) {
       return (name || "")
@@ -294,15 +714,70 @@
         .toLocaleLowerCase("uz");
     }
 
+    // Shahar nomiga mos rasmni tanlash.
     function getDestinationImage(destination) {
       const name = normalizeName(destination.name);
 
-      return localImages[name]
+      return (
+        localImages[name]
         || destination.imageUrl
-        || fallbackImages[name]
-        || "images/destinations-page.jpg";
+        || fallbackImage
+      );
     }
 
+    // Shahar nomi, mamlakati va tavsifining tarjimalari.
+    const destinationTranslationKeys = {
+      toshkent: {
+        name: "destCityTashkent",
+        country: "destCountryUzbekistan",
+        description: "destDescTashkent"
+      },
+      samarqand: {
+        name: "destCitySamarkand",
+        country: "destCountryUzbekistan",
+        description: "destDescSamarkand"
+      },
+      buxoro: {
+        name: "destCityBukhara",
+        country: "destCountryUzbekistan",
+        description: "destDescBukhara"
+      },
+      istanbul: {
+        name: "destCityIstanbul",
+        country: "destCountryTurkey",
+        description: "destDescIstanbul"
+      },
+      dubai: {
+        name: "destCityDubai",
+        country: "destCountryUAE",
+        description: "destDescDubai"
+      },
+      paris: {
+        name: "destCityParis",
+        country: "destCountryFrance",
+        description: "destDescParis"
+      }
+    };
+
+    function localizedDestinationValue(destination, field) {
+      const name = normalizeName(destination.name);
+      const keys = destinationTranslationKeys[name];
+      const original = destination[field] || "";
+
+      if (!keys || !keys[field]) {
+        return original;
+      }
+
+      const translated = window.TravelWorldI18n.t(keys[field]);
+
+      return translated === keys[field] ? original : translated;
+    }
+
+    function destinationText(key) {
+      return window.TravelWorldI18n.t(key);
+    }
+
+    // Yo‘nalish kartalarini ekranga chiqarish.
     function renderDestinations(destinations) {
       destinationGrid.innerHTML = "";
 
@@ -310,60 +785,65 @@
         const message = document.createElement("p");
 
         message.className = "no-results";
-        message.textContent =
-          "Bu nom bo‘yicha yo‘nalish topilmadi. Boshqa nomni kiriting.";
+
+        message.textContent = destinationText("destNoResults");
 
         destinationGrid.appendChild(message);
+
         return;
       }
 
       destinations.forEach(function(destination) {
         const card = document.createElement("article");
+
         card.className = "destination-card";
 
         const image = document.createElement("img");
 
         image.src = getDestinationImage(destination);
-        image.alt = destination.name || "Sayohat yo‘nalishi";
+
+        image.alt = localizedDestinationValue(destination, "name") || destinationText("destUnnamed");
+
         image.loading = "lazy";
 
+        // Rasm yuklanmasa, zaxira rasmni ko‘rsatish.
         image.onerror = function() {
           this.onerror = null;
-
-          const name = normalizeName(destination.name);
-
-          const fallback = fallbackImages[name]
-            || "images/destinations-page.jpg";
-
-          if (this.src !== new URL(fallback, document.baseURI).href) {
-            this.src = fallback;
-          }
+          this.src = fallbackImage;
         };
 
         const details = document.createElement("div");
+
         details.className = "destination-details";
 
         const country = document.createElement("p");
+
         country.className = "destination-country";
-        country.textContent = destination.country || "";
+
+        country.textContent = localizedDestinationValue(destination, "country");
 
         const title = document.createElement("h3");
+
         title.textContent =
-          destination.name || "Nomsiz yo‘nalish";
+          localizedDestinationValue(destination, "name") || destinationText("destUnnamed");
 
         const description = document.createElement("p");
+
         description.className = "destination-description";
+
         description.textContent =
-          destination.description
-          || "Bu yo‘nalish haqida ma’lumot tez orada qo‘shiladi.";
+          localizedDestinationValue(destination, "description")
+          || destinationText("destFallbackDescription");
 
         const link = document.createElement("a");
+
         link.className = "destination-link";
+
         link.href =
           "destination.html?id="
           + encodeURIComponent(String(destination.id));
 
-        link.textContent = "Batafsil →";
+        link.textContent = destinationText("destDetails") + " →";
 
         details.appendChild(country);
         details.appendChild(title);
@@ -377,6 +857,7 @@
       });
     }
 
+    // Shahar va mamlakat bo‘yicha qidiruv.
     function filterDestinations() {
       const query = normalizeName(searchInput.value);
 
@@ -384,8 +865,13 @@
         const searchableText = [
           destination.name || "",
           destination.country || "",
-          destination.description || ""
-        ].join(" ").toLocaleLowerCase("uz");
+          destination.description || "",
+          localizedDestinationValue(destination, "name"),
+          localizedDestinationValue(destination, "country"),
+          localizedDestinationValue(destination, "description")
+        ]
+          .join(" ")
+          .toLocaleLowerCase("uz");
 
         return searchableText.includes(query);
       });
@@ -393,26 +879,33 @@
       renderDestinations(filtered);
     }
 
+    // API orqali yo‘nalishlarni yuklash.
     async function loadDestinations() {
-      destinationGrid.innerHTML =
-        '<p class="destination-status">Yo‘nalishlar yuklanmoqda...</p>';
+      destinationGrid.innerHTML = "";
+      const loadingMessage = document.createElement("p");
+      loadingMessage.className = "destination-status";
+      loadingMessage.textContent = destinationText("destLoading");
+      destinationGrid.appendChild(loadingMessage);
 
       try {
-        const response = await fetch(
-          "/api/destinations"
-        );
+        const response = await fetch("/api/destinations");
 
         if (!response.ok) {
-          throw new Error("Server xatosi: " + response.status);
+          throw new Error(
+            "Server xatosi: " + response.status
+          );
         }
 
         const data = await response.json();
 
         if (!Array.isArray(data)) {
-          throw new Error("API noto‘g‘ri ma’lumot qaytardi.");
+          throw new Error(
+            "API noto‘g‘ri ma’lumot qaytardi."
+          );
         }
 
         allDestinations = data;
+
         filterDestinations();
 
       } catch (error) {
@@ -424,9 +917,10 @@
         destinationGrid.innerHTML = "";
 
         const message = document.createElement("p");
+
         message.className = "destination-status";
-        message.textContent =
-          "Yo‘nalishlarni yuklab bo‘lmadi. Backend server ishlayotganini tekshiring.";
+
+        message.textContent = destinationText("destLoadError");
 
         destinationGrid.appendChild(message);
       }
@@ -437,7 +931,17 @@
       filterDestinations
     );
 
+    window.addEventListener("travelWorldLanguageChanged", function() {
+      if (allDestinations.length > 0) {
+        filterDestinations();
+      }
+    });
+
     loadDestinations();
+  }
+
+  waitForTravelWorldI18n();
+});
   </script>
 
 </body>

@@ -5,11 +5,14 @@ const passwordInput = document.querySelector("#password");
 const button = document.querySelector("#registerButton");
 const message = document.querySelector("#message");
 
+const t = (key) =>
+  window.TravelWorldI18n?.t(key) || key;
+
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   button.disabled = true;
-  button.textContent = "Ro'yxatdan o'tilmoqda...";
+  button.textContent = t("authRegistering");
   message.textContent = "";
   message.className = "";
 
@@ -30,12 +33,12 @@ form.addEventListener("submit", async (event) => {
 
     if (!response.ok) {
       throw new Error(
-        data.message || "Ro'yxatdan o'tish amalga oshmadi."
+        data.message || t("authRegisterError")
       );
     }
 
     if (!data.token) {
-      throw new Error("Server token qaytarmadi.");
+      throw new Error(t("authRegisterTokenMissing"));
     }
 
     localStorage.setItem("token", data.token);
@@ -44,16 +47,19 @@ form.addEventListener("submit", async (event) => {
       localStorage.setItem("user", JSON.stringify(data.user));
     }
 
-    message.textContent = "Ro'yxatdan o'tish muvaffaqiyatli!";
+    message.textContent = t("authRegisterSuccess");
     message.className = "success";
 
     window.location.href = "index.html";
+
   } catch (error) {
     message.textContent =
-      error.message || "Server bilan bog'lanib bo'lmadi.";
+      error.message || t("authServerError");
+
     message.className = "error";
+
   } finally {
     button.disabled = false;
-    button.textContent = "Ro'yxatdan o'tish";
+    button.textContent = t("authRegisterButton");
   }
 });

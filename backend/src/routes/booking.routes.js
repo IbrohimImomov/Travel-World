@@ -67,6 +67,7 @@ router.get("/my", authenticateToken, async (req, res) => {
       },
       include: {
         hotel: true,
+        room: true,
         tour: true
       },
       orderBy: {
@@ -91,7 +92,7 @@ router.get("/my", authenticateToken, async (req, res) => {
 // Yangi tur yoki mehmonxona broni yaratish
 router.post("/", authenticateToken, async (req, res) => {
   try {
-    const { tourId, hotelId, people, startDate, endDate } = req.body;
+    const { tourId, hotelId, roomId, people, startDate, endDate } = req.body;
 
     const userId = req.user.userId;
     const parsedPeople = Number(people);
@@ -101,6 +102,9 @@ router.post("/", authenticateToken, async (req, res) => {
 
     const parsedHotelId =
       hotelId == null || hotelId === "" ? null : Number(hotelId);
+
+    const parsedRoomId =
+      roomId == null || roomId === "" ? null : Number(roomId);
 
     if (
       !Number.isInteger(parsedPeople) ||
@@ -189,6 +193,7 @@ router.post("/", authenticateToken, async (req, res) => {
         data: bookingData,
         include: {
           hotel: true,
+          room: true,
           tour: true
         }
       });
@@ -234,20 +239,42 @@ router.post("/", authenticateToken, async (req, res) => {
       });
     }
 
-    const pricePerNight = Number(hotel.pricePerNight);
-
-    if (!Number.isFinite(pricePerNight) || pricePerNight <= 0) {
+    if (!Number.isInteger(parsedRoomId) || parsedRoomId < 1) {
       return res.status(400).json({
-        message: "Mehmonxona narxi noto'g'ri sozlangan."
+        message: "Bron qilish uchun xonani tanlang."
       });
     }
 
-    // Narx bir xona uchun bir kechalik hisoblanadi.
+    const room = await prisma.room.findUnique({
+      where: { id: parsedRoomId }
+    });
+
+    if (!room || room.hotelId !== hotel.id) {
+      return res.status(404).json({
+        message: "Tanlangan xona ushbu mehmonxonaga tegishli emas."
+      });
+    }
+
+    if (parsedPeople > room.capacity) {
+      return res.status(400).json({
+        message: `Tanlangan xona ko'pi bilan ${room.capacity} kishiga mo'ljallangan.`
+      });
+    }
+
+    const pricePerNight = Number(room.pricePerNight);
+
+    if (!Number.isFinite(pricePerNight) || pricePerNight <= 0) {
+      return res.status(400).json({
+        message: "Xona narxi noto'g'ri sozlangan."
+      });
+    }
+
     const totalPrice = pricePerNight * nights;
 
     bookingData = {
       userId,
       hotelId: hotel.id,
+      roomId: room.id,
       people: parsedPeople,
       totalPrice,
       startDate: start,
@@ -258,20 +285,25 @@ router.post("/", authenticateToken, async (req, res) => {
     // Sanalar to'qnashuvini tekshirish va bron yaratish
     // bitta serializable tranzaksiyada bajariladi.
     const booking = await runSerializable(async (tx) => {
-      const conflict = await tx.booking.findFirst({
+      // Tanlangan xona turidagi band bronlar va eski,
+      // xona tanlanmagan mehmonxona bronlari hisobga olinadi.
+      const occupiedRooms = await tx.booking.count({
         where: {
           hotelId: hotel.id,
           status: { in: ["PENDING", "CONFIRMED"] },
           startDate: { lt: end },
-          endDate: { gt: start }
-        },
-        select: { id: true }
+          endDate: { gt: start },
+          OR: [
+            { roomId: room.id },
+            { roomId: null }
+          ]
+        }
       });
 
-      if (conflict) {
+      if (occupiedRooms >= room.totalRooms) {
         throw new BookingError(
           409,
-          "Bu mehmonxona tanlangan sanalarda band. Boshqa sanalarni tanlang."
+          "Bu xona turi tanlangan sanalarda band. Boshqa xona yoki sanalarni tanlang."
         );
       }
 
@@ -279,6 +311,7 @@ router.post("/", authenticateToken, async (req, res) => {
         data: bookingData,
         include: {
           hotel: true,
+          room: true,
           tour: true
         }
       });
@@ -376,6 +409,7 @@ router.patch("/:id/cancel", authenticateToken, async (req, res) => {
         where: { id: bookingId },
         include: {
           hotel: true,
+          room: true,
           tour: true
         }
       });

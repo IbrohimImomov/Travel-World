@@ -28,6 +28,13 @@ router.get("/", async (req, res) => {
         : {},
       orderBy: {
         id: "asc"
+      },
+      include: {
+        rooms: {
+          orderBy: {
+            id: "asc"
+          }
+        }
       }
     });
 
@@ -54,7 +61,14 @@ router.get("/:id", async (req, res) => {
     }
 
     const hotel = await prisma.hotel.findUnique({
-      where: { id }
+      where: { id },
+      include: {
+        rooms: {
+          orderBy: {
+            id: "asc"
+          }
+        }
+      }
     });
 
     if (!hotel) {

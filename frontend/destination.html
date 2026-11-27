@@ -19,33 +19,31 @@
 
     <script src="js/i18n.js" defer></script>
     <script src="js/auth-guard.js"></script>
+  
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
 </head>
 
-<body>
+<body class="destination-page">
 
   <!-- NAVBAR -->
 
   <header class="navbar">
 
     <div class="logo">
-      Travel<span>World</span>
+Travel <span>World</span>
     </div>
 
     <nav>
-
-      <a href="index.html">
-        Bosh sahifa
-      </a>
 
       <a href="destinations.html">
         Yo'nalishlar
       </a>
 
-      <a href="#">
+      <a href="tours.html">
         Turlar
       </a>
 
-      <a href="#">
+      <a href="hotels.html">
         Mehmonxonalar
       </a>
 
@@ -53,13 +51,12 @@
 
     <div class="nav-actions">
 
-      <button class="language-btn">
-        UZ
-      </button>
+      <div class="tw-language-controls" aria-label="Choose language">
+        <button type="button" data-language="uz">🇺🇿 UZ</button>
+        <button type="button" data-language="ru">🇷🇺 RU</button>
+        <button type="button" data-language="en">🇬🇧 EN</button>
+      </div>
 
-      <button class="login-btn">
-        Kirish
-      </button>
 
     </div>
 
@@ -72,8 +69,8 @@
 
     <div class="destination-back">
 
-      <a href="destinations.html">
-        ← Yo'nalishlarga qaytish
+      <a href="destinations.html" data-i18n="destinationBack">
+        ← Yo‘nalishlarga qaytish
       </a>
 
     </div>
@@ -101,15 +98,14 @@
       TravelWorld
     </div>
 
-    <p>
-      © 2026 Travel World.
-      Barcha huquqlar himoyalangan.
+    <p data-i18n="footerCopyright">
+      © 2026 Travel World. Barcha huquqlar himoyalangan.
     </p>
 
   </footer>
 
 
-  <script src="js/destination.js"></script>
+  <script src="js/destination.js" defer></script>
 
 </body>
 

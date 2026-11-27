@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Travel World — Tizimga kirish</title>
+  <title data-i18n="authLoginTitle">Travel World — Tizimga kirish</title>
 
   <style>
     * {
@@ -185,35 +185,77 @@
       max-width: 75vw;
       height: auto;
     }
+
+    /* LOGIN LANGUAGE BUTTON SIZE FIX */
+    nav .tw-language-controls {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      flex-wrap: nowrap !important;
+      gap: 8px !important;
+      margin: 0 !important;
+    }
+
+    nav .tw-language-controls button,
+    nav .tw-language-controls button.language-active {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      box-sizing: border-box !important;
+      width: 82px !important;
+      min-width: 82px !important;
+      max-width: 82px !important;
+      height: 36px !important;
+      min-height: 36px !important;
+      margin: 0 !important;
+      padding: 0 4px !important;
+      font-family: Arial, sans-serif !important;
+      font-size: 12px !important;
+      font-weight: 600 !important;
+      line-height: 1 !important;
+      white-space: nowrap !important;
+      flex: 0 0 82px !important;
+    }
+
+    @media (max-width: 480px) {
+      nav .tw-language-controls {
+        gap: 5px !important;
+      }
+    }
+
   </style>
 
+  
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
 </head>
 
 <body>
   <nav>
-    <a class="brand" href="index.html"><img class="tw-logo-nav" src="images/travel-world-logo.svg" alt="Travel World"></a>
+    <a class="brand" href="index.html"><img class="tw-logo-nav" src="images/travel-world-logo-3d.png" alt="Travel World"></a>
 
 
 <div>
-  <a href="index.html">Bosh sahifa</a>
-  <a href="destinations.html">Manzillar</a>
-  <a href="hotels.html">Mehmonxonalar</a>
-  <a href="my-bookings.html">Bronlarim</a>
+  <a href="index.html" data-i18n="authHome">Bosh sahifa</a>
+  <a href="destinations.html" data-i18n="authDestinations">Manzillar</a>
+  <a href="hotels.html" data-i18n="authHotels">Mehmonxonalar</a>
+  <a href="my-bookings.html" data-i18n="authMyBookings">Bronlarim</a>
 </div>
 
-
+    <div class="tw-language-controls" aria-label="Choose language">
+      <button type="button" data-language="uz">🇺🇿 UZ</button>
+      <button type="button" data-language="ru">🇷🇺 RU</button>
+      <button type="button" data-language="en">🇬🇧 EN</button>
+    </div>
   </nav>
 
   <main>
-    <h1>Tizimga kirish</h1>
+    <h1 data-i18n="authLoginTitle">Tizimga kirish</h1>
 
 
-<p class="subtitle">
-  Travel World hisobingizga kiring va bronlaringizni ko‘ring.
-</p>
+<p class="subtitle" data-i18n="authLoginSubtitle">Travel World hisobingizga kiring va bronlaringizni ko‘ring.</p>
 
 <form id="loginForm">
-  <label for="email">Email manzilingiz</label>
+  <label for="email" data-i18n="authEmail">Email manzilingiz</label>
 
   <input
     id="email"
@@ -224,19 +266,20 @@
     required
   >
 
-  <label for="password">Parol</label>
+  <label for="password" data-i18n="authPassword">Parol</label>
 
   <input
     id="password"
     name="password"
     type="password"
     placeholder="Parolingizni kiriting"
+    data-i18n-placeholder="authPasswordPlaceholder"
     autocomplete="current-password"
     required
   >
 
   <button id="loginButton" type="submit">
-    Kirish
+    <span data-i18n="authLoginButton">Kirish</span>
   </button>
 
   <div
@@ -247,14 +290,14 @@
 </form>
 
 <a class="register-link" href="register.html">
-  Hisobingiz yo‘qmi? Ro‘yxatdan o‘ting
+  <span data-i18n="authNoAccount">Hisobingiz yo‘qmi?</span> <span data-i18n="authRegisterLink">Ro‘yxatdan o‘ting</span>
 </a>
 
 
   </main>
 
   <footer>
-    © 2026 Travel World. Barcha huquqlar himoyalangan.
+    <span data-i18n="copyright">© 2026 Travel World. Barcha huquqlar himoyalangan.</span>
   </footer>
 
   <script src="js/login.js" defer></script>

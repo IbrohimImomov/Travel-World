@@ -738,3 +738,211 @@ footer .logo {
   font-size: 18px;
   text-align: center;
 }
+
+
+ 
+/* TASHKENT DESTINATION PAGE REDESIGN */
+body.destination-page .navbar .logo {
+  gap: 0 !important;
+  font-size: 25px !important;
+  letter-spacing: -0.7px;
+  color: #172033 !important;
+}
+
+body.destination-page .navbar .logo::before {
+  content: none !important;
+  display: none !important;
+}
+
+body.destination-page .navbar nav a[href="index.html"] {
+  display: none !important;
+}
+
+body.destination-page .destination-detail {
+  width: min(1180px, calc(100% - 40px));
+  margin: 30px auto 70px;
+}
+
+body.destination-page .destination-detail-container {
+  overflow: hidden;
+  border: 0;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 18px 55px rgba(15, 23, 42, 0.12);
+}
+
+body.destination-page .destination-detail-image {
+  position: relative;
+  height: clamp(360px, 55vw, 600px);
+  overflow: hidden;
+  background: #172033;
+}
+
+body.destination-page .destination-detail-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+body.destination-page .destination-image-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: clamp(25px, 6vw, 70px);
+  text-align: left;
+  color: #fff;
+  background: linear-gradient(
+    0deg,
+    rgba(5, 15, 30, 0.82),
+    rgba(5, 15, 30, 0.10) 75%,
+    rgba(5, 15, 30, 0.02)
+  );
+}
+
+body.destination-page .destination-image-label {
+  margin: 0 0 12px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+
+body.destination-page .destination-image-overlay h1 {
+  margin: 0 0 8px;
+  color: #fff;
+  font-size: clamp(42px, 7vw, 76px);
+  line-height: 1.08;
+  text-align: left;
+}
+
+body.destination-page .destination-image-overlay p {
+  margin: 0;
+  color: #fff;
+  font-size: 18px;
+}
+
+body.destination-page .destination-detail-content {
+  padding: clamp(28px, 5vw, 54px);
+  text-align: left;
+}
+
+body.destination-page .destination-detail-content h2 {
+  margin: 0 0 14px;
+  color: #172033;
+  text-align: left;
+}
+
+body.destination-page .destination-description {
+  margin: 0;
+  color: #64748b;
+  text-align: left;
+}
+
+body.destination-page .destination-actions {
+  justify-content: flex-start;
+}
+
+@media (max-width: 600px) {
+  body.destination-page .destination-detail {
+    width: calc(100% - 24px);
+    margin: 18px auto 40px;
+  }
+
+  body.destination-page .destination-detail-image {
+    height: 390px;
+  }
+
+  body.destination-page .destination-image-overlay {
+    padding: 24px;
+  }
+
+  body.destination-page .destination-image-overlay h1 {
+    font-size: 43px;
+  }
+
+  body.destination-page .destination-detail-content {
+    padding: 25px 20px;
+  }
+}
+
+/* DESTINATION NAVIGATION TYPOGRAPHY UPDATE */
+body.destination-page .navbar nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 42px;
+}
+
+body.destination-page .navbar nav a {
+    font-family: "Montserrat", "Arial", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.25s ease, transform 0.25s ease;
+}
+
+body.destination-page .navbar nav a:hover {
+    color: #1688e8;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    body.destination-page .navbar nav {
+        gap: 20px;
+    }
+
+    body.destination-page .navbar nav a {
+        font-size: 13px;
+    }
+}
+
+
+/* ALL DESTINATION DETAILS — CENTERED CONTENT */
+body.destination-page .destination-detail-content {
+    text-align: center !important;
+}
+
+body.destination-page .destination-detail-content h2 {
+    text-align: center !important;
+    margin: 0 auto 16px !important;
+}
+
+body.destination-page .destination-description {
+    max-width: 760px;
+    margin: 0 auto !important;
+    text-align: center !important;
+}
+
+body.destination-page .destination-actions {
+    display: flex;
+    justify-content: center !important;
+    align-items: center;
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin: 28px auto 0;
+}
+
+body.destination-page .destination-actions a {
+    width: auto;
+    min-width: 180px;
+}
+
+@media (max-width: 600px) {
+    body.destination-page .destination-actions {
+        flex-direction: column !important;
+    }
+
+    body.destination-page .destination-actions a {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+

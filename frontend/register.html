@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Travel World — Ro'yxatdan o'tish</title>
+  <title data-i18n="authRegisterTitle">Travel World — Ro'yxatdan o'tish</title>
+  <script src="js/i18n.js" defer></script>
   <style>
     * { box-sizing: border-box; }
 
@@ -129,18 +130,26 @@
     }
   </style>
 
+  
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
 </head>
 <body>
-  <a class="logo" href="login.html"><img class="tw-logo-auth" src="images/travel-world-logo.svg" alt="Travel World"></a>
+  <a class="logo" href="login.html"><img class="tw-logo-auth" src="images/travel-world-logo-3d.png" alt="Travel World"></a>
 
   <main class="card">
-    <h1>Hisob yaratish</h1>
-    <p class="description">
+    <div class="tw-language-controls" aria-label="Choose language">
+      <button type="button" data-language="uz">🇺🇿 UZ</button>
+      <button type="button" data-language="ru">🇷🇺 RU</button>
+      <button type="button" data-language="en">🇬🇧 EN</button>
+    </div>
+
+    <h1 data-i18n="authRegisterTitle">Hisob yaratish</h1>
+    <p class="description" data-i18n="authRegisterDescription">
       Travel World sayohat xizmatlaridan foydalanish uchun ro'yxatdan o'ting.
     </p>
 
     <form id="registerForm">
-      <label for="name">Ismingiz</label>
+      <label for="name" data-i18n="authName">Ismingiz</label>
       <input
         id="name"
         name="name"
@@ -151,7 +160,7 @@
         required
       >
 
-      <label for="email">Email manzilingiz</label>
+      <label for="email" data-i18n="authEmail">Email manzilingiz</label>
       <input
         id="email"
         name="email"
@@ -161,7 +170,7 @@
         required
       >
 
-      <label for="password">Parol</label>
+      <label for="password" data-i18n="authPassword">Parol</label>
       <input
         id="password"
         name="password"
@@ -170,18 +179,19 @@
         minlength="8"
         maxlength="72"
         placeholder="Kamida 8 ta belgi"
+        data-i18n-placeholder="authPasswordHint"
         required
       >
 
       <button id="registerButton" type="submit">
-        Ro'yxatdan o'tish
+        <span data-i18n="authRegisterButton">Ro'yxatdan o'tish</span>
       </button>
 
       <p id="message" role="status" aria-live="polite"></p>
     </form>
 
     <div class="links">
-      Hisobingiz bormi? <a href="login.html">Tizimga kiring</a>
+      <span data-i18n="authHasAccount">Hisobingiz bormi?</span> <a href="login.html" data-i18n="authSignInLink">Tizimga kiring</a>
     </div>
   </main>
 

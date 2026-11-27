@@ -6,7 +6,7 @@
 
   <meta name="description" content="Travel World — dunyoning go‘zal shaharlari, mehmonxonalari va sayohat turlari.">
   <title>Travel World | Dunyoni kashf eting</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=20261111-1938">
   <script src="js/i18n.js" defer></script>
 
   <style>
@@ -376,85 +376,34 @@
     }
   </style>
     <script src="js/auth-guard.js"></script>
+  
+  
+  
+  <link rel="stylesheet" href="css/modern-3d.css?v=20261111-1938">
+  <link rel="stylesheet" href="css/ultra-premium.css?v=20261111-1938">
+  <link rel="stylesheet" href="css/reference-home.css?v=20261111-1938">
+  <link rel="stylesheet" href="css/world-3d.css?v=20261114-1332">
+  <link rel="stylesheet" href="css/poster-theme.css?v=20261116-202942">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
 </head>
 
 <body id="top">
 
-  <!-- KIRISH EKRANI -->
-  <div
-    class="welcome-screen"
-    id="welcomeScreen"
-    aria-label="Travel World welcome"
-  >
-    <div class="welcome-brand">
-      <img
-        class="tw-logo-welcome"
-        src="images/travel-world-logo.svg"
-        alt="Travel World logotipi"
-      >
-    </div>
-
-    <div class="welcome-line"></div>
-
-    <h1 class="welcome-title" data-i18n="welcome">
-      Travel World saytiga xush kelibsiz!
-    </h1>
-
-    <p class="welcome-subtitle" data-i18n="subtitle">
-      Dunyoni biz bilan kashf eting
-    </p>
-
-    <div class="welcome-qr">
-      <img
-        src="images/travel-world-qr.png"
-        alt="Travel World saytiga kirish uchun QR-kod"
-      >
-      <p>
-        Saytni telefoningizda ochish uchun QR-kodni skanerlang
-      </p>
-    </div>
-  </div>
-
-  <!-- KIRISH EKRANINI YOPISH -->
-  <script>
-    window.addEventListener("DOMContentLoaded", function () {
-      const welcomeScreen = document.getElementById("welcomeScreen");
-
-      if (!welcomeScreen) {
-        return;
-      }
-
-      window.setTimeout(function () {
-        welcomeScreen.style.transition = "opacity 1.2s ease";
-        welcomeScreen.style.opacity = "0";
-
-        window.setTimeout(function () {
-          welcomeScreen.classList.add("welcome-hidden");
-        }, 1300);
-      }, 20000);
-    });
-  </script>
-
   <!-- ASOSIY NAVIGATSIYA -->
   <header class="navbar">
     <a
-      href="index.html"
+      href="/"
       class="logo"
       aria-label="Travel World home"
     >
       <img
         class="tw-logo-nav"
-        src="images/travel-world-logo.svg"
+        src="images/travel-world-logo-3d.png"
         alt="Travel World"
       >
     </a>
 
     <nav class="nav-links" aria-label="Asosiy navigatsiya">
-      <a
-        href="index.html"
-        class="active"
-        data-i18n="home"
-      >Bosh sahifa</a>
 
       <a
         href="destinations.html"
@@ -472,11 +421,6 @@
       >Mehmonxonalar</a>
 
       <a href="qr.html">QR-kod</a>
-
-      <a
-        href="index.html#contact"
-        data-i18n="contact"
-      >Aloqa</a>
     </nav>
 
     <div
@@ -506,6 +450,11 @@
   <!-- ASOSIY SAHIFA -->
   <main>
     <section class="hero">
+      <img
+        src="images/hero-airplane-transparent.png"
+        class="hero-airplane-image"
+        alt="Osmonda uchayotgan yo‘lovchi samolyoti"
+      >
       <div class="hero-content">
         <p class="hero-label" data-i18n="explore">
           DUNYONI KASHF ETING
@@ -588,12 +537,84 @@
         </a>
       </div>
     </section>
+  
+    <!-- TRAVEL WORLD XIZMATLARI -->
+    <section class="reference-services" id="our-services">
+      <div class="reference-services-inner">
+        <div class="reference-services-heading">
+          <span class="reference-eyebrow" data-i18n="servicesEyebrow">TRAVEL WORLD IMKONIYATLARI</span>
+          <h2 data-i18n="servicesTitle">Sayohatingiz uchun barcha imkoniyatlar</h2>
+          <p data-i18n="servicesDescription">Yangi manzillarni kashf eting, qulay mehmonxonalarni tanlang va unutilmas sayohatni biz bilan rejalashtiring.</p>
+        </div>
+
+        <div class="reference-services-grid">
+          <a class="reference-service-card" href="destinations.html">
+            <img src="images/home-destinations-premium.jpg?v=20261114" alt="Dunyo bo‘ylab sayohat" loading="lazy">
+            <span class="reference-service-number">01</span>
+            <div class="reference-service-content">
+              <span data-i18n="serviceDestinationsLabel">YANGI MANZILLAR</span>
+              <h3 data-i18n="serviceDestinationsTitle">Sayohat yo‘nalishlari</h3>
+              <p data-i18n="serviceDestinationsDescription">Orzuingizdagi shahar va mamlakatlarni kashf eting.</p>
+              <span class="reference-service-link" data-i18n="serviceDestinationsLink">Yo‘nalishlarni ko‘rish ↗</span>
+            </div>
+          </a>
+
+          <a class="reference-service-card" href="hotels.html">
+            <img src="images/home-hotels-premium.jpg?v=20261114" alt="Qulay mehmonxona" loading="lazy">
+            <span class="reference-service-number">02</span>
+            <div class="reference-service-content">
+              <span data-i18n="serviceHotelsLabel">QULAY DAM OLISH</span>
+              <h3 data-i18n="serviceHotelsTitle">Tanlangan mehmonxonalar</h3>
+              <p data-i18n="serviceHotelsDescription">Sayohatingiz uchun mos va qulay maskanlarni toping.</p>
+              <span class="reference-service-link" data-i18n="serviceHotelsLink">Mehmonxonalarni ko‘rish ↗</span>
+            </div>
+          </a>
+
+          <a class="reference-service-card" href="tours.html">
+            <img src="images/home-tours-premium.jpg?v=20261114" alt="Sayohat taassurotlari" loading="lazy">
+            <span class="reference-service-number">03</span>
+            <div class="reference-service-content">
+              <span data-i18n="serviceToursLabel">UNUTILMAS TAASSUROTLAR</span>
+              <h3 data-i18n="serviceToursTitle">Sayohat turlari</h3>
+              <p data-i18n="serviceToursDescription">O‘zingizga mos sayohat turini tanlang.</p>
+              <span class="reference-service-link" data-i18n="serviceToursLink">Turlarni ko‘rish ↗</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- MASHHUR MEHMONXONALAR -->
+    <section class="home-hotels-section" id="popular-hotels">
+      <div class="home-hotels-container">
+        <div class="section-heading">
+          <p class="section-label" data-i18n="homeHotelsLabel">SIZ UCHUN TANLANGAN</p>
+          <h2 data-i18n="homeHotelsTitle">Mashhur mehmonxonalar</h2>
+          <p data-i18n="homeHotelsDescription">Sayohatingiz davomida qulaylik va unutilmas taassurotlar uchun eng yaxshi maskanlar.</p>
+        </div>
+
+        <div class="home-hotels-grid" id="homeHotels">
+          <p class="home-hotels-status" data-i18n="hotelsLoading">Mehmonxonalar yuklanmoqda...</p>
+        </div>
+
+        <div class="home-hotels-action">
+          <a href="hotels.html" class="home-hotels-button" data-i18n="allHotels">
+            Barcha mehmonxonalarni ko‘rish →
+          </a>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- FOOTER -->
   <footer class="footer" id="contact">
-    <a href="index.html" class="logo">
-      Travel<span>World</span>
+    <a href="index.html" class="logo" aria-label="Travel World bosh sahifasi">
+      <img
+        class="tw-logo-nav"
+        src="images/travel-world-logo-3d.png"
+        alt="Travel World"
+      >
     </a>
 
     <p data-i18n="footer">
@@ -615,11 +636,11 @@
       }
 
       const localImages = {
-        toshkent: "images/hotel-tashkent.jpg",
-        samarqand: "images/hotel-samarkand.jpg",
+        toshkent: "images/city-tashkent.jpg",
+        samarqand: "images/city-samarkand.jpg",
         buxoro: "images/bukhara.jpg",
-        istanbul: "images/hotel-istanbul.jpg",
-        dubai: "images/hotel-dubai.jpg",
+        istanbul: "images/city-istanbul.jpg",
+        dubai: "images/city-dubai.jpg",
         paris: "images/paris.jpg"
       };
 
@@ -774,5 +795,282 @@
     })();
   </script>
 
+
+  <script>
+    (function () {
+      const container = document.getElementById("homeHotels");
+
+      if (!container) return;
+
+      const fallbackImages = {
+        "toshkent": "images/city-tashkent.jpg",
+        "samarqand": "images/city-samarkand.jpg",
+        "buxoro": "images/bukhara.jpg",
+        "istanbul": "images/city-istanbul.jpg",
+        "dubai": "images/city-dubai.jpg",
+        "paris": "images/paris.jpg"
+      };
+
+      function getLanguage() {
+        return window.TravelWorldI18n
+          ? window.TravelWorldI18n.getLanguage()
+          : (document.documentElement.lang || "uz");
+      }
+
+      function t(key) {
+        return window.TravelWorldI18n
+          ? window.TravelWorldI18n.t(key)
+          : key;
+      }
+
+      function formatPrice(price) {
+        const lang = getLanguage();
+        const locale = lang === "ru" ? "ru-RU"
+          : lang === "en" ? "en-US" : "uz-UZ";
+
+        const amount = new Intl.NumberFormat(locale, {
+          maximumFractionDigits: 0
+        }).format(price);
+
+        return lang === "uz" ? amount + " so‘m"
+          : lang === "ru" ? amount + " сум"
+          : amount + " UZS";
+      }
+
+      function translateCity(value) {
+        const key = String(value || "").trim().toLowerCase();
+        const lang = getLanguage();
+
+        const names = {
+          toshkent: { ru: "Ташкент", en: "Tashkent" },
+          samarqand: { ru: "Самарканд", en: "Samarkand" },
+          buxoro: { ru: "Бухара", en: "Bukhara" },
+          istanbul: { ru: "Стамбул", en: "Istanbul" },
+          dubai: { ru: "Дубай", en: "Dubai" },
+          paris: { ru: "Париж", en: "Paris" }
+        };
+
+        return lang === "uz" ? value : (names[key]?.[lang] || value);
+      }
+
+      function translateCountry(value) {
+        const key = String(value || "").trim().toLowerCase();
+        const lang = getLanguage();
+
+        const names = {
+          "o'zbekiston": { ru: "Узбекистан", en: "Uzbekistan" },
+          "o‘zbekiston": { ru: "Узбекистан", en: "Uzbekistan" },
+          "turkiya": { ru: "Турция", en: "Turkey" },
+          "baa": { ru: "ОАЭ", en: "UAE" },
+          "fransiya": { ru: "Франция", en: "France" }
+        };
+
+        return lang === "uz" ? value : (names[key]?.[lang] || value);
+      }
+
+      function translateDescription(hotel) {
+        const lang = getLanguage();
+
+        if (lang === "uz") {
+          return hotel.description || t("hotelFallbackDescription");
+        }
+
+        const city = String(hotel.city || "").trim().toLowerCase();
+
+        const descriptions = {
+          toshkent: {
+            ru: "Современный отель в Ташкенте для комфортного отдыха.",
+            en: "A modern hotel in Tashkent for a comfortable stay."
+          },
+          samarqand: {
+            ru: "Современный отель в историческом Самарканде.",
+            en: "A modern hotel in the historic city of Samarkand."
+          },
+          buxoro: {
+            ru: "Отель для знакомства с исторической атмосферой Бухары.",
+            en: "A hotel for experiencing the historic atmosphere of Bukhara."
+          },
+          istanbul: {
+            ru: "Отель в Стамбуле для знакомства с городом.",
+            en: "A hotel in Istanbul, ideal for exploring the city."
+          },
+          dubai: {
+            ru: "Отель для отдыха и знакомства с достопримечательностями Дубая.",
+            en: "A hotel for relaxing and exploring Dubai attractions."
+          },
+          paris: {
+            ru: "Отель для комфортного отдыха и знакомства с Парижем.",
+            en: "A hotel for a comfortable stay and exploring Paris."
+          }
+        };
+
+        return descriptions[city]?.[lang] || t("hotelFallbackDescription");
+      }
+
+      function createHotelCard(hotel) {
+        const card = document.createElement("article");
+        card.className = "home-hotel-card";
+
+        const imageWrap = document.createElement("div");
+        imageWrap.className = "home-hotel-image-wrap";
+
+        const image = document.createElement("img");
+        image.src = hotel.imageUrl || fallbackImages[
+          String(hotel.city || "").toLowerCase()
+        ] || "images/city-tashkent.jpg";
+        image.alt = hotel.name || t("hotel");
+        image.loading = "lazy";
+
+        image.onerror = function () {
+          this.onerror = null;
+          this.src = fallbackImages[
+            String(hotel.city || "").toLowerCase()
+          ] || "images/city-tashkent.jpg";
+        };
+
+        const rating = document.createElement("span");
+        rating.className = "home-hotel-rating";
+        rating.textContent = "★ " + (
+          Number.isFinite(Number(hotel.rating))
+            ? Number(hotel.rating).toFixed(1)
+            : "—"
+        );
+
+        imageWrap.appendChild(image);
+        imageWrap.appendChild(rating);
+
+        const content = document.createElement("div");
+        content.className = "home-hotel-content";
+
+        const location = document.createElement("p");
+        location.className = "home-hotel-location";
+        location.textContent = "⌖ " +
+          [translateCity(hotel.city), translateCountry(hotel.country)]
+            .filter(Boolean).join(", ");
+
+        const name = document.createElement("h3");
+        name.textContent = hotel.name || t("hotel");
+
+        const description = document.createElement("p");
+        description.className = "home-hotel-description";
+        description.textContent = translateDescription(hotel);
+
+        const bottom = document.createElement("div");
+        bottom.className = "home-hotel-bottom";
+
+        const price = document.createElement("p");
+        price.className = "home-hotel-price";
+
+        if (Number.isFinite(Number(hotel.pricePerNight))) {
+          price.textContent = formatPrice(Number(hotel.pricePerNight));
+        } else {
+          price.textContent = t("priceUnavailable");
+        }
+
+        const priceNote = document.createElement("span");
+        priceNote.className = "home-hotel-price-note";
+        priceNote.textContent = t("perNightLabel");
+
+        const link = document.createElement("a");
+        link.className = "home-hotel-link";
+        link.href = "hotels.html";
+        link.textContent = t("details") + " →";
+        link.setAttribute(
+          "aria-label",
+          (hotel.name || t("hotel")) + " — " + t("hotelPageTitle")
+        );
+
+        const priceWrap = document.createElement("div");
+        priceWrap.appendChild(price);
+        priceWrap.appendChild(priceNote);
+
+        bottom.appendChild(priceWrap);
+        bottom.appendChild(link);
+
+        content.appendChild(location);
+        content.appendChild(name);
+        content.appendChild(description);
+        content.appendChild(bottom);
+
+        card.appendChild(imageWrap);
+        card.appendChild(content);
+
+        return card;
+      }
+
+      let homeHotelsData = [];
+      let homeHotelsError = false;
+
+      function renderHomeHotels() {
+        container.innerHTML = "";
+
+        if (homeHotelsError) {
+          const message = document.createElement("p");
+          message.className = "home-hotels-status";
+          message.textContent = t("hotelsLoadError");
+          container.appendChild(message);
+          return;
+        }
+
+        if (homeHotelsData.length === 0) {
+          container.textContent = t("noHotels");
+          container.dataset.loaded = "true";
+          return;
+        }
+
+        const featuredHotels = homeHotelsData
+          .slice()
+          .sort(function (a, b) {
+            return Number(b.rating || 0) - Number(a.rating || 0);
+          })
+          .slice(0, 6);
+
+        featuredHotels.forEach(function (hotel) {
+          container.appendChild(createHotelCard(hotel));
+        });
+
+        container.dataset.loaded = "true";
+      }
+
+      window.addEventListener("travelWorldLanguageChanged", function () {
+        if (container.dataset.loaded === "true") {
+          renderHomeHotels();
+        }
+      });
+
+      async function loadHomeHotels() {
+        try {
+          const response = await fetch("/api/hotels");
+
+          if (!response.ok) {
+            throw new Error("Hotel API error: " + response.status);
+          }
+
+          const hotels = await response.json();
+
+          if (!Array.isArray(hotels)) {
+            throw new Error("Hotel API noto‘g‘ri ma’lumot qaytardi");
+          }
+
+          homeHotelsData = hotels;
+          homeHotelsError = false;
+          renderHomeHotels();
+        } catch (error) {
+          console.error("Mehmonxonalarni yuklashda xatolik:", error);
+          container.innerHTML = "";
+
+          const message = document.createElement("p");
+          message.className = "home-hotels-status";
+          homeHotelsError = true;
+          container.dataset.loaded = "true";
+          renderHomeHotels();
+        }
+      }
+
+      loadHomeHotels();
+    })();
+  </script>
+
+  <script type="module" src="js/earth-globe.js"></script>
 </body>
 </html>

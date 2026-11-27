@@ -1,0 +1,660 @@
+/* ==================================================
+   TRAVEL WORLD — ULTRA PREMIUM TRAVEL
+   ROYAL BLUE + TURQUOISE + WHITE
+   Homepage visual layer — existing functionality safe
+================================================== */
+
+:root {
+  --up-blue: #17365D;
+  --up-deep: #102747;
+  --up-blue-light: #285783;
+  --up-turquoise: #36BFC0;
+  --up-turquoise-dark: #238E91;
+  --up-turquoise-soft: #D9F4F2;
+  --up-white: #FFFFFF;
+  --up-bg: #F5FAFC;
+  --up-text: #172B43;
+  --up-muted: #718096;
+  --up-shadow: 0 22px 60px rgba(16, 39, 71, .12);
+  --up-radius: 24px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body#top {
+  color: var(--up-text);
+  background:
+    radial-gradient(ellipse at 8% 12%, rgba(54,191,192,.09), transparent 34%),
+    radial-gradient(ellipse at 92% 48%, rgba(23,54,93,.055), transparent 35%),
+    var(--up-bg);
+  overflow-x: hidden;
+}
+
+/* WELCOME SCREEN */
+
+body#top .welcome-screen {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(54,191,192,.25), transparent 35%),
+    linear-gradient(135deg, #102747, #17365D 60%, #238E91);
+}
+
+/* NAVIGATION */
+
+body#top .navbar {
+  position: sticky;
+  top: 12px;
+  z-index: 100;
+  width: calc(100% - 40px);
+  max-width: 1480px;
+  margin: 12px auto;
+  padding: 14px 26px;
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 22px;
+  background: rgba(255,255,255,.88);
+  box-shadow: 0 12px 38px rgba(16,39,71,.10);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+body#top .navbar .logo,
+body#top .navbar .nav-links a {
+  transition: transform .3s ease, color .3s ease, background .3s ease;
+}
+
+body#top .navbar .logo:hover {
+  transform: translateY(-2px);
+}
+
+body#top .nav-links a {
+  border-radius: 12px;
+}
+
+body#top .nav-links a:hover,
+body#top .nav-links a.active {
+  color: var(--up-blue);
+  background: var(--up-turquoise-soft);
+  transform: translateY(-2px);
+}
+
+body#top .language-controls button {
+  border-radius: 10px;
+  transition: all .25s ease;
+}
+
+body#top .language-controls button:hover {
+  color: white;
+  background: var(--up-turquoise-dark);
+  transform: translateY(-2px);
+}
+
+/* CINEMATIC HERO */
+
+body#top .hero {
+  position: relative;
+  isolation: isolate;
+  min-height: min(780px, 84vh);
+  margin: 22px auto 0;
+  width: calc(100% - 40px);
+  max-width: 1480px;
+  overflow: hidden;
+  border-radius: 30px;
+  box-shadow: 0 28px 75px rgba(16,39,71,.20);
+}
+
+body#top .hero::before {
+  background:
+    linear-gradient(90deg,
+      rgba(8,27,51,.82) 0%,
+      rgba(12,39,68,.58) 48%,
+      rgba(12,39,68,.12) 100%);
+}
+
+body#top .hero::after {
+  background:
+    radial-gradient(circle at 78% 24%, rgba(54,191,192,.22), transparent 32%);
+  pointer-events: none;
+}
+
+body#top .hero-content {
+  max-width: 850px;
+  padding: clamp(35px, 7vw, 100px);
+}
+
+body#top .hero-label,
+body#top .section-label {
+  color: var(--up-turquoise);
+  letter-spacing: 3px;
+  font-weight: 800;
+}
+
+body#top .hero-content h1 {
+  color: white;
+  font-size: clamp(42px, 6.2vw, 82px);
+  line-height: 1.06;
+  letter-spacing: -2px;
+  text-shadow: 0 5px 28px rgba(0,0,0,.18);
+}
+
+body#top .hero-content h1 span {
+  color: var(--up-turquoise);
+  text-shadow: 0 0 30px rgba(54,191,192,.35);
+}
+
+body#top .hero-description {
+  color: rgba(255,255,255,.88);
+  max-width: 650px;
+  line-height: 1.8;
+}
+
+body#top .btn {
+  border-radius: 14px;
+  transition: transform .3s ease, box-shadow .3s ease, background .3s ease;
+}
+
+body#top .btn-primary {
+  color: var(--up-deep);
+  background: linear-gradient(135deg, #63D8D5, #36BFC0);
+  box-shadow: 0 12px 30px rgba(54,191,192,.27);
+}
+
+body#top .btn-primary:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 38px rgba(54,191,192,.38);
+}
+
+body#top .btn-secondary {
+  color: white;
+  border: 1px solid rgba(255,255,255,.65);
+  background: rgba(255,255,255,.12);
+  backdrop-filter: blur(12px);
+}
+
+body#top .btn-secondary:hover {
+  background: rgba(255,255,255,.23);
+  transform: translateY(-4px);
+}
+
+/* SECTION HEADINGS */
+
+body#top .destinations-section,
+body#top .home-hotels-section {
+  padding-top: clamp(65px, 8vw, 110px);
+  padding-bottom: clamp(65px, 8vw, 110px);
+}
+
+body#top .section-heading h2 {
+  color: var(--up-blue);
+  font-size: clamp(30px, 4vw, 48px);
+  letter-spacing: -1.3px;
+}
+
+body#top .section-heading > p:last-child {
+  color: var(--up-muted);
+  line-height: 1.8;
+}
+
+/* DESTINATION EDITORIAL CARDS */
+
+body#top .home-destinations {
+  gap: 26px;
+}
+
+body#top .home-destination-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 390px;
+  border: 1px solid rgba(255,255,255,.85);
+  border-radius: var(--up-radius);
+  box-shadow: var(--up-shadow);
+  transform: translateZ(0);
+  transition: transform .45s cubic-bezier(.2,.8,.2,1),
+              box-shadow .45s ease;
+}
+
+body#top .home-destination-card:hover {
+  transform: translateY(-12px) scale(1.012);
+  box-shadow: 0 32px 75px rgba(16,39,71,.22);
+}
+
+body#top .home-destination-card img {
+  transition: transform .8s cubic-bezier(.2,.8,.2,1);
+}
+
+body#top .home-destination-card:hover img {
+  transform: scale(1.09);
+}
+
+body#top .home-destination-overlay {
+  background: linear-gradient(
+    180deg,
+    transparent 15%,
+    rgba(8,25,48,.18) 42%,
+    rgba(8,25,48,.88) 100%
+  );
+}
+
+body#top .home-destination-overlay h3 {
+  color: white;
+  font-size: clamp(23px, 2.5vw, 32px);
+}
+
+body#top .home-destination-overlay p {
+  color: #8DE5E0;
+}
+
+/* PREMIUM HOTEL CARDS */
+
+body#top .home-hotels-section {
+  background:
+    radial-gradient(circle at 90% 15%, rgba(54,191,192,.08), transparent 30%),
+    linear-gradient(180deg, #FFFFFF, #F2F9FC);
+}
+
+body#top .home-hotels-grid {
+  gap: 28px;
+}
+
+body#top .home-hotel-card {
+  overflow: hidden;
+  border: 1px solid rgba(23,54,93,.07);
+  border-radius: 24px;
+  background: white;
+  box-shadow: 0 15px 45px rgba(16,39,71,.09);
+  transition: transform .4s cubic-bezier(.2,.8,.2,1),
+              box-shadow .4s ease;
+}
+
+body#top .home-hotel-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 28px 65px rgba(16,39,71,.17);
+}
+
+body#top .home-hotel-image-wrap {
+  overflow: hidden;
+}
+
+body#top .home-hotel-image-wrap img {
+  transition: transform .75s ease;
+}
+
+body#top .home-hotel-card:hover .home-hotel-image-wrap img {
+  transform: scale(1.075);
+}
+
+body#top .home-hotel-rating {
+  color: var(--up-deep);
+  background: var(--up-turquoise-soft);
+  border: 1px solid rgba(54,191,192,.28);
+}
+
+body#top .home-hotel-content h3 {
+  color: var(--up-blue);
+}
+
+body#top .home-hotel-location {
+  color: var(--up-turquoise-dark);
+}
+
+body#top .home-hotel-description,
+body#top .home-hotel-price-note {
+  color: var(--up-muted);
+}
+
+body#top .home-hotel-price {
+  color: var(--up-blue);
+}
+
+body#top .home-hotel-link,
+body#top .home-hotels-button {
+  color: white;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--up-blue), #285783);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+body#top .home-hotel-link:hover,
+body#top .home-hotels-button:hover {
+  color: white;
+  background: linear-gradient(135deg, #238E91, #36BFC0);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(54,191,192,.22);
+}
+
+/* FOOTER */
+
+body#top .footer {
+  color: rgba(255,255,255,.82);
+  background:
+    radial-gradient(circle at 80% 0%, rgba(54,191,192,.17), transparent 32%),
+    linear-gradient(135deg, #102747, #17365D);
+}
+
+body#top .footer a:hover {
+  color: #63D8D5;
+}
+
+body#top .footer .copyright {
+  border-color: rgba(255,255,255,.13);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+  body#top .hero {
+    min-height: 650px;
+  }
+
+  body#top .home-destination-card {
+    min-height: 330px;
+  }
+}
+
+@media (max-width: 650px) {
+  body#top .navbar {
+    top: 5px;
+    width: calc(100% - 20px);
+    margin: 5px auto;
+    padding: 10px 13px;
+    border-radius: 16px;
+  }
+
+  body#top .hero {
+    width: calc(100% - 20px);
+    min-height: 620px;
+    margin-top: 12px;
+    border-radius: 22px;
+  }
+
+  body#top .hero-content {
+    padding: 35px 24px;
+  }
+
+  body#top .hero-content h1 {
+    font-size: clamp(38px, 10vw, 54px);
+    letter-spacing: -1.3px;
+  }
+
+  body#top .hero-buttons {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  body#top .hero-buttons .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  body#top .home-destination-card {
+    min-height: 300px;
+  }
+
+  body#top .home-hotels-section {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  body#top .home-hotel-image-wrap {
+    overflow: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body#top *,
+  body#top *::before,
+  body#top *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+
+
+/* =========================================
+   TRAVEL WORLD — ROYAL BLUE & TURQUOISE
+   HOMEPAGE SECTION BACKGROUNDS
+========================================= */
+
+/* DESTINATIONS: light premium background */
+body#top .destinations-section {
+    width: calc(100% - 40px);
+    max-width: 1400px;
+    margin: 42px auto 55px;
+    padding: 42px clamp(18px, 3vw, 38px) 55px;
+    border: 1px solid rgba(54, 191, 192, 0.18);
+    border-radius: 30px;
+    background:
+        radial-gradient(circle at 8% 12%, rgba(54,191,192,.13), transparent 32%),
+        radial-gradient(circle at 92% 88%, rgba(23,54,93,.07), transparent 34%),
+        linear-gradient(135deg, #EAF8FA 0%, #F8FCFD 52%, #E5F5F6 100%);
+    box-shadow: 0 18px 48px rgba(23,54,93,.07);
+}
+
+/* Image panel only behind the destinations heading */
+body#top .destinations-section .section-heading {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 265px;
+    margin: 0 0 42px;
+    padding: 42px 24px;
+    overflow: hidden;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,.65);
+    border-radius: 24px;
+    background: url("../images/destinations-page.jpg") center 48% / cover no-repeat;
+    box-shadow: 0 18px 42px rgba(16,39,71,.14);
+}
+
+body#top .destinations-section .section-heading::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: linear-gradient(
+        110deg,
+        rgba(23,54,93,.76) 0%,
+        rgba(23,54,93,.54) 55%,
+        rgba(35,142,145,.48) 100%
+    );
+}
+
+body#top .destinations-section .section-heading > * {
+    position: relative;
+    z-index: 1;
+}
+
+body#top .destinations-section .section-heading .section-label {
+    color: #A5F3ED;
+}
+
+body#top .destinations-section .section-heading h2 {
+    color: #FFFFFF;
+    text-shadow: 0 3px 18px rgba(0,0,0,.20);
+}
+
+body#top .destinations-section .section-heading > p:last-child {
+    max-width: 680px;
+    color: rgba(255,255,255,.94);
+}
+
+/* Destination cards stay clear and prominent */
+body#top .destinations-section .home-destination-card {
+    border: 1px solid rgba(255,255,255,.85);
+    box-shadow: 0 14px 34px rgba(23,54,93,.13);
+}
+
+/* Hotels: soft blue and turquoise section background */
+body#top .home-hotels-section {
+    position: relative;
+    overflow: hidden;
+    padding: 85px 24px 95px;
+    background:
+        radial-gradient(ellipse at 12% 15%, rgba(54,191,192,.13), transparent 35%),
+        radial-gradient(ellipse at 88% 82%, rgba(40,87,131,.09), transparent 38%),
+        linear-gradient(135deg, #F0FAFB 0%, #F8FBFD 52%, #EAF5F9 100%);
+}
+
+body#top .home-hotels-container {
+    position: relative;
+    z-index: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+body#top .home-hotels-section .section-heading {
+    margin-bottom: 42px;
+}
+
+body#top .home-hotels-section .home-hotel-card {
+    border: 1px solid rgba(54,191,192,.13);
+    box-shadow: 0 16px 38px rgba(23,54,93,.10);
+}
+
+/* Mobile adjustments */
+@media (max-width: 650px) {
+    body#top .destinations-section {
+        width: calc(100% - 24px);
+        margin: 25px auto 35px;
+        padding: 22px 14px 32px;
+        border-radius: 22px;
+    }
+
+    body#top .destinations-section .section-heading {
+        min-height: 225px;
+        margin-bottom: 28px;
+        padding: 30px 16px;
+        border-radius: 18px;
+    }
+
+    body#top .home-hotels-section {
+        padding: 58px 14px 65px;
+    }
+}
+
+/* =========================================
+   TRAVEL WORLD — VISUAL POLISH
+   HERO / DESTINATIONS / HOTELS
+========================================= */
+
+/* HERO — clearer cinematic typography */
+body#top .hero::before {
+  background: linear-gradient(
+    90deg,
+    rgba(8,27,51,.86) 0%,
+    rgba(12,39,68,.63) 52%,
+    rgba(12,39,68,.18) 100%
+  );
+}
+
+body#top .hero-content h1 {
+  color: #FFFFFF;
+  text-shadow: 0 5px 24px rgba(0,0,0,.32);
+}
+
+body#top .hero-content h1 span {
+  color: #72E2DD;
+  text-shadow:
+    0 2px 12px rgba(0,0,0,.24),
+    0 0 28px rgba(54,191,192,.42);
+}
+
+body#top .hero-label {
+  display: inline-block;
+  padding: 9px 15px;
+  border: 1px solid rgba(114,226,221,.38);
+  border-radius: 30px;
+  background: rgba(16,39,71,.38);
+  backdrop-filter: blur(8px);
+}
+
+/* DESTINATIONS — refined image cards */
+body#top .home-destination-card {
+  min-height: 400px;
+  border: 1px solid rgba(255,255,255,.95);
+  box-shadow: 0 16px 38px rgba(23,54,93,.13);
+}
+
+body#top .home-destination-card:hover {
+  transform: translateY(-10px) scale(1.01);
+  box-shadow: 0 26px 55px rgba(23,54,93,.20);
+}
+
+body#top .home-destination-card img {
+  filter: saturate(1.06);
+}
+
+body#top .home-destination-overlay {
+  background: linear-gradient(
+    180deg,
+    transparent 10%,
+    rgba(8,25,48,.12) 38%,
+    rgba(8,25,48,.82) 100%
+  );
+}
+
+body#top .home-destination-overlay h3 {
+  text-shadow: 0 2px 12px rgba(0,0,0,.28);
+}
+
+body#top .home-destination-overlay p {
+  color: #8DEBE5;
+  font-weight: 600;
+}
+
+/* HOTELS — premium cards */
+body#top .home-hotel-card {
+  border: 1px solid rgba(54,191,192,.18);
+  border-radius: 24px;
+  box-shadow: 0 14px 38px rgba(23,54,93,.09);
+}
+
+body#top .home-hotel-card:hover {
+  transform: translateY(-9px);
+  box-shadow: 0 25px 55px rgba(23,54,93,.16);
+}
+
+body#top .home-hotel-image-wrap img {
+  transition: transform .8s cubic-bezier(.2,.8,.2,1);
+}
+
+body#top .home-hotel-card:hover .home-hotel-image-wrap img {
+  transform: scale(1.06);
+}
+
+body#top .home-hotel-rating {
+  color: #17365D;
+  background: #D9F4F2;
+  border-color: rgba(54,191,192,.35);
+  font-weight: 800;
+}
+
+body#top .home-hotel-price {
+  color: #17365D;
+  font-weight: 800;
+}
+
+body#top .home-hotel-link:hover {
+  box-shadow: 0 10px 24px rgba(54,191,192,.25);
+}
+
+/* MOBILE — preserve readability */
+@media (max-width: 650px) {
+  body#top .hero-content h1 {
+    line-height: 1.12;
+  }
+
+  body#top .home-destination-card {
+    min-height: 300px;
+  }
+
+  body#top .destinations-section .section-heading {
+    background-position: center;
+  }
+}
+

@@ -1,0 +1,357 @@
+/* ==========================================================
+   TRAVEL WORLD — ORIGINAL POSTER THEME
+   Faqat bosh sahifa: body#top
+   Mavjud HTML, JS, API va 3D elementlar saqlanadi.
+   ========================================================== */
+
+body#top {
+  --poster-navy: #06172d;
+  --poster-deep: #082747;
+  --poster-blue: #075b91;
+  --poster-cyan: #55d9ed;
+  --poster-gold: #e7c98b;
+  --poster-white: #f7fbff;
+  --poster-muted: #c4d8e8;
+
+  background: var(--poster-navy) !important;
+  color: var(--poster-white);
+}
+
+/* NAVIGATSIYA */
+body#top .navbar {
+  position: relative;
+  z-index: 20;
+  background: linear-gradient(105deg, #06172d 0%, #08436e 58%, #087eaa 100%) !important;
+  border-bottom: 1px solid rgba(116, 220, 245, .28);
+  box-shadow: 0 8px 30px rgba(0, 12, 30, .22);
+}
+
+body#top .navbar a,
+body#top .navbar button {
+  color: #f7fbff;
+}
+
+body#top .navbar a:hover,
+body#top .navbar button:hover {
+  color: var(--poster-cyan);
+}
+
+body#top .navbar img {
+  object-fit: contain;
+}
+
+/* HERO — osmon va poster ranglari */
+body#top .hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 700px;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(5, 30, 60, .78) 0%,
+      rgba(5, 45, 78, .48) 43%,
+      rgba(5, 45, 78, .16) 100%
+    ),
+    url("../images/hero-sky-background.jpg") center center / cover no-repeat !important;
+  border-bottom: 1px solid rgba(85, 217, 237, .24);
+}
+
+body#top .hero::before {
+  border-color: rgba(133, 224, 247, .24) !important;
+  opacity: .75;
+}
+
+body#top .hero-content {
+  position: relative;
+  z-index: 5;
+  max-width: 680px;
+}
+
+body#top .hero-label,
+body#top .hero-content .hero-label {
+  color: var(--poster-gold) !important;
+  letter-spacing: .2em;
+  font-weight: 700;
+}
+
+body#top .hero-content h1 {
+  color: #fff !important;
+  text-shadow: 0 4px 24px rgba(0, 14, 35, .25);
+}
+
+body#top .hero-content h1 span {
+  color: inherit;
+}
+
+body#top .hero-content h1 span:last-child {
+  color: var(--poster-cyan) !important;
+}
+
+body#top .hero-description {
+  color: #e0edf7 !important;
+  line-height: 1.8;
+}
+
+/* SAMOLYOT — mavjud PNG */
+body#top .hero-airplane-image {
+  z-index: 5;
+  width: min(62%, 900px);
+  max-height: 620px;
+  object-fit: contain;
+  filter: drop-shadow(0 24px 35px rgba(0, 12, 35, .36));
+  pointer-events: none;
+}
+
+/* HAQIQIY 3D GLOBUS — earth-globe.js yaratadi */
+body#top #earth-globe {
+  z-index: 3;
+  width: clamp(300px, 39vw, 530px);
+  right: clamp(12px, 5vw, 85px);
+  filter: drop-shadow(0 20px 48px rgba(0, 12, 40, .48));
+  pointer-events: none;
+}
+
+/* TUGMALAR */
+body#top .hero-buttons .btn,
+body#top .home-hotels-button {
+  border-radius: 999px;
+  font-weight: 700;
+  transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+
+body#top .hero-buttons .btn-primary {
+  color: #06233d !important;
+  background: linear-gradient(110deg, #e9d29e, #fff0c9) !important;
+  border: 1px solid rgba(255, 244, 213, .8);
+  box-shadow: 0 8px 26px rgba(231, 201, 139, .22);
+}
+
+body#top .hero-buttons .btn-secondary {
+  color: #fff !important;
+  background: rgba(255, 255, 255, .09) !important;
+  border: 1px solid rgba(190, 232, 249, .55);
+  backdrop-filter: blur(10px);
+}
+
+body#top .hero-buttons .btn:hover,
+body#top .home-hotels-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0, 12, 35, .25);
+}
+
+/* BOSH SAHIFA — AVVALGI BO‘LIM FONLARINI TIKLASH */
+
+/* Mashhur yo‘nalishlar */
+body#top .destinations-section {
+  background:
+    linear-gradient(rgba(239,247,248,.91), rgba(239,247,248,.94)),
+    url("../images/destinations-page.jpg") center / cover fixed !important;
+}
+
+/* Travel World imkoniyatlari */
+body#top .reference-services {
+  background:
+    linear-gradient(115deg, #0a2a3b 0%, #124c63 55%, #0c3549 100%) !important;
+}
+
+/* Mashhur mehmonxonalar */
+body#top .home-hotels-section {
+  background:
+    linear-gradient(rgba(235,244,246,.92), rgba(243,248,248,.96)),
+    url("../images/city-dubai.jpg") center / cover fixed !important;
+}
+
+body#top .section-heading h2,
+body#top .home-hotels-section .section-heading h2 {
+  color: #f7fbff !important;
+}
+
+body#top .section-heading p,
+body#top .home-hotels-section .section-heading p {
+  color: var(--poster-muted);
+}
+
+body#top .section-label,
+body#top .home-hotels-section .section-label {
+  color: var(--poster-gold) !important;
+  letter-spacing: .16em;
+}
+
+/* SHAHAR KARTALARI */
+body#top .home-destination-card {
+  overflow: hidden;
+  border: 1px solid rgba(124, 206, 235, .24) !important;
+  border-radius: 20px !important;
+  background: #102d49 !important;
+  box-shadow: 0 12px 32px rgba(0, 10, 28, .24) !important;
+  transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease;
+}
+
+body#top .home-destination-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(85, 217, 237, .7) !important;
+  box-shadow: 0 20px 42px rgba(0, 10, 28, .34) !important;
+}
+
+body#top .home-destination-card h3,
+body#top .home-destination-card h4 {
+  color: #fff !important;
+}
+
+body#top .home-destination-card p {
+  color: #d1e1ed !important;
+}
+
+/* MEHMONXONA KARTALARI */
+body#top .home-hotels-section {
+  border-top: 1px solid rgba(85, 217, 237, .12);
+}
+
+body#top .home-hotel-card {
+  overflow: hidden;
+  border: 1px solid rgba(124, 206, 235, .25) !important;
+  border-radius: 20px !important;
+  background: linear-gradient(145deg, #123653, #0b2540) !important;
+  box-shadow: 0 12px 32px rgba(0, 10, 28, .26) !important;
+  transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease;
+}
+
+body#top .home-hotel-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(85, 217, 237, .68) !important;
+  box-shadow: 0 20px 42px rgba(0, 10, 28, .38) !important;
+}
+
+body#top .home-hotel-card h3,
+body#top .home-hotel-card h4,
+body#top .home-hotel-card .hotel-name {
+  color: #fff !important;
+}
+
+body#top .home-hotel-card p,
+body#top .home-hotel-card span {
+  color: #d4e5f0;
+}
+
+body#top .home-hotels-button {
+  color: #06233d !important;
+  background: linear-gradient(110deg, #e9d29e, #fff0c9) !important;
+  border: 0;
+}
+
+/* FOOTER */
+body#top footer,
+body#top .footer {
+  color: rgba(255,255,255,.78);
+  background: #12394e !important;
+  border-top: 1px solid rgba(85, 217, 237, .2);
+}
+
+body#top footer a {
+  color: #dceaf5;
+}
+
+body#top footer a:hover {
+  color: var(--poster-cyan);
+}
+
+/* Klaviatura orqali boshqarish */
+body#top a:focus-visible,
+body#top button:focus-visible {
+  outline: 3px solid var(--poster-gold);
+  outline-offset: 4px;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+  body#top .hero {
+    min-height: 740px;
+    padding-bottom: 340px;
+  }
+
+  body#top .hero-content {
+    max-width: 100%;
+  }
+
+  body#top .hero-airplane-image {
+    width: 90%;
+    max-height: 330px;
+    right: 5%;
+    top: auto;
+    bottom: 0;
+    transform: none;
+  }
+
+  body#top #earth-globe {
+    width: min(52vw, 370px);
+    min-width: 270px;
+    right: 50%;
+    top: auto;
+    bottom: 5px;
+    transform: translateX(50%);
+  }
+}
+
+/* TELEFON */
+@media (max-width: 560px) {
+  body#top .hero {
+    min-height: 710px;
+    padding: 48px 20px 300px;
+  }
+
+  body#top .hero-content h1 {
+    font-size: clamp(34px, 9vw, 46px);
+  }
+
+  body#top .hero-description {
+    max-width: 100%;
+  }
+
+  body#top .hero-airplane-image {
+    width: 100%;
+    max-height: 260px;
+    right: 0;
+    bottom: 0;
+  }
+
+  body#top #earth-globe {
+    width: 280px;
+    min-width: 0;
+    bottom: 12px;
+  }
+
+  body#top .home-destination-card,
+  body#top .home-hotel-card {
+    border-radius: 16px !important;
+  }
+}
+
+/* Harakatni kamaytirish sozlamasi */
+@media (prefers-reduced-motion: reduce) {
+  body#top *,
+  body#top *::before,
+  body#top *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* MEHMONXONALAR SARLAVHASI — O‘QILISHI YAXSHILANDI */
+body#top .home-hotels-section .section-heading .section-label {
+  color: #12618a !important;
+  text-shadow: none !important;
+}
+
+body#top .home-hotels-section .section-heading h2 {
+  color: #142d43 !important;
+  text-shadow: none !important;
+}
+
+body#top .home-hotels-section .section-heading > p:last-child {
+  color: #526575 !important;
+  text-shadow: none !important;
+}
