@@ -244,4 +244,60 @@ router.patch(
   }
 );
 
+
+// PATCH /api/admin/hotels/:id/image
+// Faqat administrator mehmonxona rasmini yangilashi mumkin
+router.patch(
+  "/hotels/:id/image",
+  authenticateToken,
+  requireAdmin,
+  async (req, res) => {
+    const hotelId = Number(req.params.id);
+    const { imageUrl } = req.body;
+
+    if (!Number.isInteger(hotelId) || hotelId < 1) {
+      return res.status(400).json({
+        message: "Mehmonxona ID raqami noto'g'ri."
+      });
+    }
+
+    if (
+      typeof imageUrl !== "string" ||
+      !/^\/images\/[a-zA-Z0-9._-]+$/.test(imageUrl)
+    ) {
+      return res.status(400).json({
+        message: "Rasm manzili noto'g'ri."
+      });
+    }
+
+    try {
+      const hotel = await prisma.hotel.update({
+        where: { id: hotelId },
+        data: { imageUrl }
+      });
+
+      return res.status(200).json({
+        message: "Mehmonxona rasmi muvaffaqiyatli yangilandi.",
+        hotel: {
+          id: hotel.id,
+          name: hotel.name,
+          imageUrl: hotel.imageUrl
+        }
+      });
+    } catch (error) {
+      if (error.code === "P2025") {
+        return res.status(404).json({
+          message: "Mehmonxona topilmadi."
+        });
+      }
+
+      console.error("Mehmonxona rasmini yangilash xatosi:", error);
+
+      return res.status(500).json({
+        message: "Mehmonxona rasmini yangilashda server xatoligi."
+      });
+    }
+  }
+);
+
 module.exports = router;
