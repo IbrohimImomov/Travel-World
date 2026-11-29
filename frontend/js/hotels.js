@@ -19,6 +19,18 @@ document.addEventListener("DOMContentLoaded", async () => {
         return String(value || "").trim().toLocaleLowerCase();
     }
 
+    // Har bir mehmonxona uchun alohida rasm
+    const HOTEL_IMAGE_OVERRIDES = {
+        "hilton tashkent city": "hilton-tashkent-city.jpg",
+        "hyatt regency tashkent": "hyatt-regency-tashkent.jpg",
+        "hilton samarkand regency": "Hilton-Samarkand-Hotels.jpg",
+        "mercure bukhara old town": "Mercure-Bukhara-Hotel.jpg",
+        "atlantis the palm": "atlantis-the-palm.jpg",
+        "jumeirah beach hotel": "jumeirah-beach-hotel.jpg",
+        "pullman paris tour eiffel": "pullman-paris-tour-eiffel.jpg",
+        "novotel paris centre tour eiffel": "novotel-paris-centre-tour-eiffel.jpg"
+    };
+
     function formatPrice(price) {
         const amount = Number(price);
 
@@ -59,6 +71,29 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
 
         return imageUrl.replace(/^\/+/, "");
+    }
+
+    // Mehmonxona nomiga qarab rasmni tanlash
+    function getHotelImagePath(hotel) {
+        const hotelName = normalize(hotel.name);
+
+        const overrideImage = HOTEL_IMAGE_OVERRIDES[hotelName];
+
+        // Override rasmlarini ham /images/ papkasidan olish
+        const selectedImage = overrideImage
+            ? `/images/${overrideImage}`
+            : hotel.imageUrl;
+
+        const imagePath = selectedImage
+            ? getImagePath(selectedImage)
+            : DEFAULT_IMAGE;
+
+        const imageUrl = new URL(imagePath, window.location.origin);
+
+        // Brauzer eski rasmni keshdan olmasligi uchun
+        imageUrl.searchParams.set("v", "20261130");
+
+        return imageUrl.href;
     }
 
     // Bron oynasi dizayni
@@ -325,58 +360,90 @@ document.addEventListener("DOMContentLoaded", async () => {
         if (selectedRoom.imageUrl) {
             const roomImage = document.createElement("img");
             roomImage.className = "tw-room-image";
-            const imageUrl = new URL(selectedRoom.imageUrl, window.location.origin);
+
+            const imageUrl = new URL(
+                selectedRoom.imageUrl,
+                window.location.origin
+            );
+
             imageUrl.searchParams.set("v", "20261125");
+
             roomImage.src = imageUrl.href;
-            roomImage.alt = localizedRoomValue(selectedRoom, "name") || "Hotel room";
+            roomImage.alt =
+                localizedRoomValue(selectedRoom, "name") || "Hotel room";
             roomImage.loading = "lazy";
+
             roomDetails.appendChild(roomImage);
         }
 
         const description = document.createElement("p");
-        description.textContent = localizedRoomValue(selectedRoom, "description");
+        description.textContent =
+            localizedRoomValue(selectedRoom, "description");
 
         const bed = document.createElement("p");
-        bed.textContent = `${t("roomBedType")}: ${localizedRoomValue(selectedRoom, "bedType")}`;
+        bed.textContent =
+            `${t("roomBedType")}: ${localizedRoomValue(selectedRoom, "bedType")}`;
 
         const capacity = document.createElement("p");
-        capacity.textContent = `${t("roomCapacity")}: ${selectedRoom.capacity}`;
+        capacity.textContent =
+            `${t("roomCapacity")}: ${selectedRoom.capacity}`;
 
         const area = document.createElement("p");
-        area.textContent = `${t("roomArea")}: ${selectedRoom.sizeSqm || "—"} m²`;
+        area.textContent =
+            `${t("roomArea")}: ${selectedRoom.sizeSqm || "—"} m²`;
 
         const amenitiesTitle = document.createElement("strong");
         amenitiesTitle.textContent = t("roomAmenities");
 
         const amenities = document.createElement("p");
+
         const suffix = currentLanguage() === "ru" ? "Ru"
             : currentLanguage() === "en" ? "En" : "Uz";
-        const list = selectedRoom[`amenities${suffix}`] || [];
-        amenities.textContent = Array.isArray(list) ? list.join(" • ") : "";
 
-        roomDetails.append(description, bed, capacity, area, amenitiesTitle, amenities);
+        const list = selectedRoom[`amenities${suffix}`] || [];
+
+        amenities.textContent =
+            Array.isArray(list) ? list.join(" • ") : "";
+
+        roomDetails.append(
+            description,
+            bed,
+            capacity,
+            area,
+            amenitiesTitle,
+            amenities
+        );
     }
 
     function renderRoomOptions() {
         const previousId = selectedRoom?.id || Number(roomInput.value);
-        const rooms = Array.isArray(selectedHotel?.rooms) ? selectedHotel.rooms : [];
+        const rooms = Array.isArray(selectedHotel?.rooms)
+            ? selectedHotel.rooms
+            : [];
 
         roomInput.replaceChildren();
 
         const placeholder = document.createElement("option");
         placeholder.value = "";
         placeholder.textContent = t("selectRoomPlaceholder");
+
         roomInput.appendChild(placeholder);
 
         rooms.forEach((room) => {
             const option = document.createElement("option");
             option.value = String(room.id);
+
             option.textContent =
                 `${localizedRoomValue(room, "name")} — ${formatPrice(room.pricePerNight)}`;
+
             roomInput.appendChild(option);
         });
 
-        const chosen = rooms.find((room) => room.id === previousId) || rooms[0] || null;
+        const chosen =
+            rooms.find((room) => room.id === previousId) ||
+            rooms[0] ||
+            null;
+
         roomInput.value = chosen ? String(chosen.id) : "";
         selectedRoom = chosen;
 
@@ -389,6 +456,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         Array.from(peopleInput.options).forEach((option) => {
             const count = Number(option.value);
+
             option.hidden = !selectedRoom || count > capacity;
             option.disabled = !selectedRoom || count > capacity;
         });
@@ -402,7 +470,10 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     roomInput.addEventListener("change", () => {
         const roomId = Number(roomInput.value);
-        selectedRoom = selectedHotel?.rooms?.find((room) => room.id === roomId) || null;
+
+        selectedRoom =
+            selectedHotel?.rooms?.find((room) => room.id === roomId) || null;
+
         updateGuestOptions();
         renderRoomDetails();
         updateTotal();
@@ -436,8 +507,10 @@ document.addEventListener("DOMContentLoaded", async () => {
         const nights = getNights();
         const price = Number(selectedRoom?.pricePerNight);
         const language = currentLanguage();
+
         const locale = language === "ru" ? "ru-RU"
             : language === "en" ? "en-US" : "uz-UZ";
+
         const currency = language === "en" ? "UZS"
             : language === "ru" ? "сум" : "so‘m";
 
@@ -461,13 +534,16 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         const total = price * nights;
         const nightLabel = nights === 1 ? t("night") : t("nights");
+
         const formattedPrice = price.toLocaleString(locale);
         const formattedTotal = total.toLocaleString(locale);
 
         totalPrice.textContent = `${formattedTotal} ${currency}`;
+
         nightCount.textContent =
             `${nights} ${nightLabel} × ${formattedPrice} ${currency} / ` +
-            (language === "en" ? "night" : language === "ru" ? "ночь" : "tun");
+            (language === "en" ? "night"
+                : language === "ru" ? "ночь" : "tun");
     }
 
     function closeModal() {
@@ -545,13 +621,16 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         startInput.min = getLocalDate();
         startInput.value = "";
+
         endInput.value = "";
         endInput.min = getLocalDate();
+
         peopleInput.value = "1";
 
         totalPrice.textContent = t("selectDates");
         nightCount.textContent = "";
         message.textContent = "";
+
         submitButton.disabled = false;
         submitButton.textContent = t("confirmBooking");
 
@@ -602,7 +681,11 @@ document.addEventListener("DOMContentLoaded", async () => {
             return;
         }
 
-        if (!Number.isInteger(people) || people < 1 || people > selectedRoom.capacity) {
+        if (
+            !Number.isInteger(people) ||
+            people < 1 ||
+            people > selectedRoom.capacity
+        ) {
             message.textContent = t("roomCapacityError");
             return;
         }
@@ -641,25 +724,33 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             if (!response.ok) {
                 throw new Error(
-                    data.message ||
-                    t("bookingError")
+                    data.message || t("bookingError")
                 );
             }
 
             const successText = currentLanguage() === "ru"
                 ? "Отель: "
-                : currentLanguage() === "en" ? "Hotel: " : "Mehmonxona: ";
+                : currentLanguage() === "en"
+                    ? "Hotel: "
+                    : "Mehmonxona: ";
+
             const arrivalText = currentLanguage() === "ru"
                 ? "Заезд: "
-                : currentLanguage() === "en" ? "Check-in: " : "Kelish: ";
+                : currentLanguage() === "en"
+                    ? "Check-in: "
+                    : "Kelish: ";
+
             const departureText = currentLanguage() === "ru"
                 ? "Выезд: "
-                : currentLanguage() === "en" ? "Check-out: " : "Ketish: ";
+                : currentLanguage() === "en"
+                    ? "Check-out: "
+                    : "Ketish: ";
 
             alert(
                 t("bookingSuccess") + "\n\n" +
                 successText + selectedHotel.name + "\n" +
-                t("roomSelection") + ": " + localizedRoomValue(selectedRoom, "name") + "\n" +
+                t("roomSelection") + ": " +
+                localizedRoomValue(selectedRoom, "name") + "\n" +
                 arrivalText + formatDate(startDate) + "\n" +
                 departureText + formatDate(endDate) + "\n\n" +
                 t("bookingRedirect")
@@ -684,7 +775,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         imageContainer.className = "hotel-image";
 
         const image = document.createElement("img");
-        image.src = getImagePath(hotel.imageUrl);
+        image.src = getHotelImagePath(hotel);
         image.alt = hotel.name || "Mehmonxona";
         image.loading = "lazy";
 
@@ -734,9 +825,11 @@ document.addEventListener("DOMContentLoaded", async () => {
         const detailsButton = document.createElement("a");
         detailsButton.className = "hotel-button";
         detailsButton.textContent = t("details");
+
         detailsButton.href =
             "https://www.booking.com/searchresults.html?ss=" +
             encodeURIComponent(hotel.name || "");
+
         detailsButton.target = "_blank";
         detailsButton.rel = "noopener noreferrer";
 
@@ -756,6 +849,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         return article;
     }
+
     // Til o‘zgarganda mehmonxona tugmalarini yangilash
     window.addEventListener("travelWorldLanguageChanged", () => {
         if (selectedHotel && overlay.classList.contains("tw-active")) {
@@ -764,7 +858,10 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
 
         const roomLabel = overlay.querySelector('label[for="tw-room"]');
-        if (roomLabel) roomLabel.textContent = t("roomSelection");
+
+        if (roomLabel) {
+            roomLabel.textContent = t("roomSelection");
+        }
 
         document.querySelectorAll(".hotel-card").forEach((card) => {
             const detailsButton = card.querySelector("a.hotel-button");
@@ -779,6 +876,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             }
         });
     });
+
     // Mehmonxonalarni API orqali yuklash
     try {
         const response = await fetch(`${API_URL}/hotels`);
