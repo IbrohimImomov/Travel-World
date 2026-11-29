@@ -35,7 +35,22 @@ const adminMessages = {
     updated: "№{id} bronining holati yangilandi: {status}.",
     resultCount: "{filtered} ta bron topildi. Jami bronlar: {total} ta.",
     guests: "Mehmonlar",
-    city: "Shahar"
+    city: "Shahar",
+    hotelImagesTitle: "Mehmonxona rasmlarini boshqarish",
+    hotelImagesDescription: "Mehmonxona rasmlarining manzilini shu yerdan yangilang.",
+    refreshHotels: "Mehmonxonalarni yangilash",
+    hotelLoading: "Mehmonxonalar yuklanmoqda...",
+    hotelLoadFailed: "Mehmonxonalarni yuklab bo'lmadi.",
+    hotelNoResults: "Mehmonxonalar topilmadi.",
+    hotelImageLabel: "Rasm manzili",
+    hotelSave: "Saqlash",
+    hotelSaving: "Saqlanmoqda...",
+    hotelSaved: "Mehmonxona rasmi yangilandi.",
+    hotelImageInvalid: "Rasm manzili /images/rasm-nomi.jpg formatida bo'lishi kerak.",
+    hotelImageConfirm: "{name} mehmonxonasi rasmini yangilamoqchimisiz?",
+    hotelAdminRequired: "Rasmni o'zgartirish uchun administrator huquqi kerak.",
+    hotelSessionExpired: "Sessiya tugagan. Qaytadan tizimga kiring.",
+    hotelCity: "Shahar"
   },
   ru: {
     notSpecified: "—",
@@ -68,7 +83,22 @@ const adminMessages = {
     updated: "Статус бронирования №{id} обновлён: {status}.",
     resultCount: "Найдено бронирований: {filtered}. Всего: {total}.",
     guests: "Гости",
-    city: "Город"
+    city: "Город",
+    hotelImagesTitle: "Управление фотографиями отелей",
+    hotelImagesDescription: "Здесь можно изменить адрес изображения отеля.",
+    refreshHotels: "Обновить отели",
+    hotelLoading: "Загрузка отелей...",
+    hotelLoadFailed: "Не удалось загрузить отели.",
+    hotelNoResults: "Отели не найдены.",
+    hotelImageLabel: "Адрес изображения",
+    hotelSave: "Сохранить",
+    hotelSaving: "Сохранение...",
+    hotelSaved: "Изображение отеля обновлено.",
+    hotelImageInvalid: "Укажите адрес в формате /images/image-name.jpg.",
+    hotelImageConfirm: "Изменить изображение отеля «{name}»?",
+    hotelAdminRequired: "Для изменения изображения нужны права администратора.",
+    hotelSessionExpired: "Сессия истекла. Войдите снова.",
+    hotelCity: "Город"
   },
   en: {
     notSpecified: "—",
@@ -101,7 +131,22 @@ const adminMessages = {
     updated: "Booking #{id} status updated: {status}.",
     resultCount: "{filtered} bookings found. Total bookings: {total}.",
     guests: "Guests",
-    city: "City"
+    city: "City",
+    hotelImagesTitle: "Manage hotel images",
+    hotelImagesDescription: "Update hotel image paths here.",
+    refreshHotels: "Refresh hotels",
+    hotelLoading: "Loading hotels...",
+    hotelLoadFailed: "Could not load hotels.",
+    hotelNoResults: "No hotels found.",
+    hotelImageLabel: "Image path",
+    hotelSave: "Save",
+    hotelSaving: "Saving...",
+    hotelSaved: "Hotel image updated.",
+    hotelImageInvalid: "Use the format /images/image-name.jpg.",
+    hotelImageConfirm: "Update the image for {name}?",
+    hotelAdminRequired: "Administrator permissions are required to change images.",
+    hotelSessionExpired: "Your session has expired. Please sign in again.",
+    hotelCity: "City"
   }
 };
 
@@ -134,6 +179,15 @@ document.addEventListener("DOMContentLoaded", () => {
   const statusFilter = document.querySelector("#statusFilter");
   const resetFiltersButton = document.querySelector("#resetFiltersButton");
   const resultCount = document.querySelector("#filterResultCount");
+
+  const hotelImagesGrid = document.querySelector("#hotelImagesGrid");
+  const hotelImagesMessage = document.querySelector("#hotelImagesMessage");
+  const refreshHotelsButton = document.querySelector("#refreshHotelsButton");
+  const hotelImagesTitle = document.querySelector("#hotelImagesTitle");
+  const hotelImagesDescription = document.querySelector("#hotelImagesDescription");
+
+  let allHotels = [];
+
 
   let allBookings = [];
 
@@ -594,6 +648,229 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+
+  function showHotelMessage(message, type = "info") {
+    if (!hotelImagesMessage) return;
+    hotelImagesMessage.textContent = message;
+    hotelImagesMessage.className = `message ${type}`;
+    hotelImagesMessage.hidden = false;
+  }
+
+  function updateHotelSectionLanguage() {
+    if (hotelImagesTitle) {
+      hotelImagesTitle.textContent = adminText("hotelImagesTitle");
+    }
+    if (hotelImagesDescription) {
+      hotelImagesDescription.textContent = adminText("hotelImagesDescription");
+    }
+    if (refreshHotelsButton) {
+      refreshHotelsButton.textContent = adminText("refreshHotels");
+    }
+  }
+
+  function renderHotels() {
+    if (!hotelImagesGrid) return;
+
+    updateHotelSectionLanguage();
+
+    if (allHotels.length === 0) {
+      hotelImagesGrid.replaceChildren();
+      const empty = document.createElement("p");
+      empty.textContent = adminText("hotelNoResults");
+      hotelImagesGrid.appendChild(empty);
+      return;
+    }
+
+    const cards = allHotels.map((hotel) => {
+      const card = document.createElement("article");
+      card.className = "hotel-image-card";
+
+      const heading = document.createElement("div");
+      heading.className = "hotel-image-card-heading";
+
+      const name = document.createElement("h3");
+      name.textContent = hotel.name || `Hotel #${hotel.id}`;
+
+      const details = document.createElement("p");
+      details.textContent = `ID: ${hotel.id} · ${hotel.city || "—"}`;
+
+      heading.append(name, details);
+
+      const preview = document.createElement("img");
+      preview.className = "hotel-image-preview";
+      preview.alt = hotel.name || "Hotel image";
+      preview.loading = "lazy";
+      preview.src = hotel.imageUrl || "";
+      preview.onerror = () => {
+        preview.removeAttribute("src");
+        preview.alt = "Rasmni yuklab bo'lmadi";
+      };
+
+      const label = document.createElement("label");
+      label.className = "hotel-image-label";
+      label.textContent = adminText("hotelImageLabel");
+
+      const input = document.createElement("input");
+      input.type = "text";
+      input.className = "hotel-image-input";
+      input.value = hotel.imageUrl || "";
+      input.placeholder = "/images/hotel-name.jpg";
+      input.autocomplete = "off";
+      input.spellcheck = false;
+      label.appendChild(input);
+
+      const save = document.createElement("button");
+      save.type = "button";
+      save.className = "button hotel-image-save";
+      save.textContent = adminText("hotelSave");
+
+      input.addEventListener("input", () => {
+        const path = input.value.trim();
+        if (/^\/images\/[a-zA-Z0-9._-]+$/.test(path)) {
+          preview.src = path;
+        }
+      });
+
+      save.addEventListener("click", () => {
+        saveHotelImage(hotel, input, save);
+      });
+
+      card.append(heading, preview, label, save);
+      return card;
+    });
+
+    hotelImagesGrid.replaceChildren(...cards);
+  }
+
+  async function loadHotels() {
+    const token = getToken();
+
+    if (!token) {
+      if (hotelImagesGrid) hotelImagesGrid.replaceChildren();
+      showHotelMessage(adminText("loginFirst"), "error");
+      return;
+    }
+
+    if (hotelImagesGrid) {
+      const loading = document.createElement("p");
+      loading.textContent = adminText("hotelLoading");
+      hotelImagesGrid.replaceChildren(loading);
+    }
+
+    if (refreshHotelsButton) refreshHotelsButton.disabled = true;
+
+    try {
+      const response = await fetch(`${API_URL}/hotels`, {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: "application/json"
+        }
+      });
+
+      const data = await response.json().catch(() => []);
+
+      if (response.status === 401 || response.status === 403) {
+        showHotelMessage(
+          response.status === 403
+            ? adminText("hotelAdminRequired")
+            : adminText("hotelSessionExpired"),
+          "error"
+        );
+        return;
+      }
+
+      if (!response.ok) {
+        throw new Error(adminText("hotelLoadFailed"));
+      }
+
+      allHotels = Array.isArray(data) ? data : [];
+      renderHotels();
+    } catch (error) {
+      console.error("Mehmonxonalarni yuklash xatosi:", error);
+      showHotelMessage(error.message || adminText("hotelLoadFailed"), "error");
+    } finally {
+      if (refreshHotelsButton) refreshHotelsButton.disabled = false;
+    }
+  }
+
+  async function saveHotelImage(hotel, input, button) {
+    const imageUrl = input.value.trim();
+
+    if (!/^\/images\/[a-zA-Z0-9._-]+$/.test(imageUrl)) {
+      showHotelMessage(adminText("hotelImageInvalid"), "error");
+      input.focus();
+      return;
+    }
+
+    if (!window.confirm(
+      adminFormat("hotelImageConfirm", { name: hotel.name || `#${hotel.id}` })
+    )) {
+      return;
+    }
+
+    const token = getToken();
+
+    if (!token) {
+      showHotelMessage(adminText("hotelSessionExpired"), "error");
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = adminText("hotelSaving");
+
+    try {
+      const response = await fetch(
+        `${API_URL}/admin/hotels/${encodeURIComponent(hotel.id)}/image`,
+        {
+          method: "PATCH",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify({ imageUrl })
+        }
+      );
+
+      const data = await response.json().catch(() => ({}));
+
+      if (response.status === 401 || response.status === 403) {
+        if (response.status === 401) {
+          localStorage.removeItem("token");
+          localStorage.removeItem("authToken");
+          sessionStorage.removeItem("token");
+          sessionStorage.removeItem("authToken");
+        }
+
+        showHotelMessage(
+          response.status === 403
+            ? adminText("hotelAdminRequired")
+            : adminText("hotelSessionExpired"),
+          "error"
+        );
+        return;
+      }
+
+      if (!response.ok) {
+        throw new Error(data.message || adminText("hotelLoadFailed"));
+      }
+
+      hotel.imageUrl = data.hotel?.imageUrl || imageUrl;
+      showHotelMessage(
+        `${hotel.name}: ${adminText("hotelSaved")}`,
+        "success"
+      );
+      renderHotels();
+    } catch (error) {
+      console.error("Mehmonxona rasmini saqlash xatosi:", error);
+      showHotelMessage(error.message || adminText("serverError"), "error");
+    } finally {
+      button.disabled = false;
+      button.textContent = adminText("hotelSave");
+    }
+  }
+
   if (searchInput) {
     searchInput.addEventListener("input", renderFilteredBookings);
   }
@@ -617,9 +894,15 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 
+  if (refreshHotelsButton) {
+    refreshHotelsButton.addEventListener("click", loadHotels);
+  }
+
   window.addEventListener("travelWorldLanguageChanged", () => {
     renderFilteredBookings();
+    renderHotels();
   });
 
   loadBookings();
+  loadHotels();
 });

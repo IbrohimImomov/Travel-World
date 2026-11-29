@@ -1342,3 +1342,126 @@ select:focus-visible {
     }
 }
 
+
+
+/* HOTEL IMAGE MANAGEMENT */
+
+.hotel-images-panel {
+    margin-bottom: 28px;
+    padding: 28px;
+    border: 1px solid #e5ebf3;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 8px 28px rgba(20, 40, 70, .05);
+}
+
+.hotel-images-panel .panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.hotel-images-panel .panel-heading h2 {
+    margin: 0 0 5px;
+    color: #243653;
+    font-size: 22px;
+}
+
+.hotel-images-panel .panel-heading p {
+    margin: 0;
+    color: #71809a;
+    font-size: 13px;
+}
+
+.hotel-images-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.hotel-image-card {
+    min-width: 0;
+    padding: 17px;
+    border: 1px solid #e5ebf3;
+    border-radius: 14px;
+    background: #fbfcff;
+}
+
+.hotel-image-card-heading {
+    margin-bottom: 12px;
+}
+
+.hotel-image-card-heading h3 {
+    margin: 0;
+    color: #263954;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.hotel-image-card-heading p {
+    margin: 3px 0 0;
+    color: #78869c;
+    font-size: 12px;
+}
+
+.hotel-image-preview {
+    display: block;
+    width: 100%;
+    height: 165px;
+    margin-bottom: 14px;
+    border-radius: 10px;
+    background: #edf1f7;
+    object-fit: cover;
+}
+
+.hotel-image-label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    color: #425574;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.hotel-image-input {
+    width: 100%;
+    min-width: 0;
+    min-height: 43px;
+    padding: 10px 12px;
+    border: 1px solid #dfe6f0;
+    border-radius: 9px;
+    background: #fff;
+    color: #243653;
+    font-size: 13px;
+}
+
+.hotel-image-save {
+    width: 100%;
+    margin-top: 12px;
+}
+
+@media (max-width: 700px) {
+    .hotel-images-panel {
+        padding: 17px;
+        border-radius: 16px;
+    }
+
+    .hotel-images-panel .panel-heading {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .hotel-images-panel .panel-heading h2 {
+        font-size: 20px;
+    }
+
+    .hotel-images-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hotel-image-preview {
+        height: 190px;
+    }
+}
