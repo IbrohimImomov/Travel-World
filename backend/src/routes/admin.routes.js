@@ -300,4 +300,128 @@ router.patch(
   }
 );
 
+
+// POST /api/admin/hotels/grand-samarkand
+// Grand Samarkand mehmonxonasini va 3 ta xonasini xavfsiz qo'shish
+router.post(
+  "/hotels/grand-samarkand",
+  authenticateToken,
+  requireAdmin,
+  async (req, res) => {
+    try {
+      const hotel = await runSerializable(async (tx) => {
+        const existing = await tx.hotel.findFirst({
+          where: {
+            name: "Grand Samarkand Hotel",
+            city: "Samarqand",
+            country: "O'zbekiston"
+          },
+          select: { id: true }
+        });
+
+        if (existing) {
+          throw new BookingError(
+            409,
+            "Grand Samarkand Hotel bazada allaqachon mavjud. Yangi yozuv qo'shilmadi."
+          );
+        }
+
+        return tx.hotel.create({
+          data: {
+            name: "Grand Samarkand Hotel",
+            city: "Samarqand",
+            country: "O'zbekiston",
+            description: "Samarqandda qulay dam olish uchun mehmonxona.",
+            pricePerNight: 1500000,
+            rating: 4.7,
+            imageUrl: "/images/Grand-Samarkand-Hotel.jpg",
+            rooms: {
+              create: [
+                {
+                  nameUz: "Standard xona",
+                  nameRu: "Стандартный номер",
+                  nameEn: "Standard Room",
+                  descriptionUz: "Qulay va shinam dam olish uchun standart xona.",
+                  descriptionRu: "Стандартный номер для комфортного отдыха.",
+                  descriptionEn: "A comfortable standard room for a relaxing stay.",
+                  pricePerNight: 1200000,
+                  capacity: 2,
+                  sizeSqm: 24,
+                  bedTypeUz: "Ikki kishilik karavot",
+                  bedTypeRu: "Двуспальная кровать",
+                  bedTypeEn: "Double bed",
+                  imageUrl: "/images/rooms/hotel-9/standard.jpg",
+                  amenitiesUz: ["Wi-Fi", "Konditsioner", "Televizor"],
+                  amenitiesRu: ["Wi-Fi", "Кондиционер", "Телевизор"],
+                  amenitiesEn: ["Wi-Fi", "Air conditioning", "TV"],
+                  totalRooms: 8
+                },
+                {
+                  nameUz: "Deluxe xona",
+                  nameRu: "Номер Делюкс",
+                  nameEn: "Deluxe Room",
+                  descriptionUz: "Kengroq maydon va yuqori darajadagi qulayliklarga ega xona.",
+                  descriptionRu: "Просторный номер с повышенным уровнем комфорта.",
+                  descriptionEn: "A spacious room with enhanced comfort and amenities.",
+                  pricePerNight: 1800000,
+                  capacity: 2,
+                  sizeSqm: 36,
+                  bedTypeUz: "King-size karavot",
+                  bedTypeRu: "Кровать King-size",
+                  bedTypeEn: "King-size bed",
+                  imageUrl: "/images/rooms/hotel-9/deluxe.jpg",
+                  amenitiesUz: ["Wi-Fi", "Konditsioner", "Smart TV", "Mini-bar", "Shahar manzarasi"],
+                  amenitiesRu: ["Wi-Fi", "Кондиционер", "Smart TV", "Мини-бар", "Вид на город"],
+                  amenitiesEn: ["Wi-Fi", "Air conditioning", "Smart TV", "Minibar", "City view"],
+                  totalRooms: 5
+                },
+                {
+                  nameUz: "Luxury Suite",
+                  nameRu: "Люкс",
+                  nameEn: "Luxury Suite",
+                  descriptionUz: "Keng va hashamatli xona, alohida dam olish hududi bilan.",
+                  descriptionRu: "Просторный роскошный номер с отдельной зоной отдыха.",
+                  descriptionEn: "A spacious luxury suite with a separate lounge area.",
+                  pricePerNight: 3000000,
+                  capacity: 4,
+                  sizeSqm: 60,
+                  bedTypeUz: "King-size karavot va divan",
+                  bedTypeRu: "Кровать King-size и диван",
+                  bedTypeEn: "King-size bed and sofa",
+                  imageUrl: "/images/rooms/hotel-9/luxury-suite.jpg",
+                  amenitiesUz: ["Wi-Fi", "Konditsioner", "Smart TV", "Mini-bar", "Mehmonxona hududi", "Premium hammom"],
+                  amenitiesRu: ["Wi-Fi", "Кондиционер", "Smart TV", "Мини-бар", "Гостиная зона", "Премиальная ванная"],
+                  amenitiesEn: ["Wi-Fi", "Air conditioning", "Smart TV", "Minibar", "Lounge area", "Premium bathroom"],
+                  totalRooms: 2
+                }
+              ]
+            }
+          },
+          include: { rooms: true }
+        });
+      });
+
+      return res.status(201).json({
+        message: "Grand Samarkand Hotel va uning 3 ta xonasi muvaffaqiyatli qo'shildi.",
+        hotel
+      });
+    } catch (error) {
+      if (error instanceof BookingError) {
+        return res.status(error.status).json({
+          message: error.message
+        });
+      }
+
+      console.error("Grand Samarkand qo'shish xatosi:", error);
+
+      return res.status(500).json({
+        message:
+          error.code === "P2034"
+            ? "Ma'lumotlar bazasida vaqtinchalik to'qnashuv yuz berdi. Qayta urinib ko'ring."
+            : "Grand Samarkand mehmonxonasini qo'shishda server xatoligi."
+      });
+    }
+  }
+);
+
 module.exports = router;
