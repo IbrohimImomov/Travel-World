@@ -1196,7 +1196,16 @@ body#top #welcomeScreen {
         imageWrap.className = "home-hotel-image-wrap";
 
         const image = document.createElement("img");
-        image.src = hotel.imageUrl || fallbackImages[
+
+        const hotelImageOverrides = {
+          "hyatt regency tashkent": "/images/hyatt-regency-tashkent.jpg",
+          "hilton samarkand regency": "/images/Hilton-Samarkand-Hotels.jpg",
+          "atlantis the palm": "/images/atlantis-the-palm.jpg"
+        };
+
+        const hotelName = String(hotel.name || "").trim().toLowerCase();
+
+        image.src = hotelImageOverrides[hotelName] || hotel.imageUrl || fallbackImages[
           String(hotel.city || "").toLowerCase()
         ] || "images/city-tashkent.jpg";
         image.alt = hotel.name || t("hotel");
