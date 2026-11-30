@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     // Har bir mehmonxona uchun alohida rasm
     const HOTEL_IMAGE_OVERRIDES = {
-        "hilton tashkent city": "hilton-tashkent-city.jpg",
+        "hilton tashkent city": "hilton-tashkent-city-new.jpg",
         "hyatt regency tashkent": "hyatt-regency-tashkent.jpg",
         "hilton samarkand regency": "Hilton-Samarkand-Hotels.jpg",
         "mercure bukhara old town": "Mercure-Bukhara-Hotel.jpg",
