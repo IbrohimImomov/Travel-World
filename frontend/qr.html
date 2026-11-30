@@ -32,10 +32,8 @@
       color: var(--white);
       font-family: "DM Sans", sans-serif;
       background:
-        radial-gradient(ellipse at 50% 8%, rgba(35,103,166,.34), transparent 43%),
-        radial-gradient(ellipse at 5% 75%, rgba(16,87,145,.22), transparent 38%),
-        radial-gradient(ellipse at 95% 55%, rgba(26,76,133,.2), transparent 35%),
-        linear-gradient(145deg, #07172e, #081e3d 48%, #030b19);
+        linear-gradient(rgba(5, 28, 55, .30), rgba(5, 28, 55, .48)),
+        url("/images/hero-sky-background.jpg") center center / cover no-repeat fixed;
     }
 
     body::before {
@@ -157,10 +155,14 @@
     }
 
     .brand {
+      position: relative;
+      z-index: 10;
       display: block;
       width: clamp(170px, 24vw, 290px);
       margin: 0 auto 2px;
       opacity: 0;
+      pointer-events: auto;
+      cursor: pointer;
       animation: textReveal .85s .08s cubic-bezier(.2,.75,.25,1) forwards;
     }
 
@@ -168,6 +170,7 @@
       display: block;
       width: 100%;
       height: auto;
+      pointer-events: none;
       filter: drop-shadow(0 10px 28px rgba(0,0,0,.3));
     }
 
@@ -372,6 +375,39 @@
         transition-duration: .01ms !important;
       }
     }
+
+    /* travel-world-logo-size-update */
+    .brand {
+      width: clamp(230px, 30vw, 360px);
+    }
+
+    .eyebrow {
+      font-size: clamp(14px, 1.25vw, 16px);
+      letter-spacing: .30em;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .brand {
+        width: clamp(190px, 58vw, 280px);
+      }
+
+      .eyebrow {
+        font-size: clamp(10px, 2.8vw, 12px);
+        letter-spacing: .22em;
+      }
+    }
+
+    @media (max-height: 600px) {
+      .brand {
+        width: 220px;
+      }
+
+      .eyebrow {
+        font-size: 12px;
+      }
+    }
+
   </style>
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
 </head>
@@ -514,14 +550,15 @@
 
     setLanguage(initialLanguage);
 
-    (function () {
-      if (window.__travelWorldQrTimerStarted) return;
-      window.__travelWorldQrTimerStarted = true;
-
-      window.setTimeout(function () {
-        window.location.replace("/index.html?refresh=20261111");
-      }, 20000);
-    })();
+    if (new URLSearchParams(window.location.search).get("intro") !== "1") {
+      (function () {
+        if (window.__travelWorldQrTimerStarted) return;
+        window.__travelWorldQrTimerStarted = true;
+        window.setTimeout(function () {
+          window.location.replace("/index.html?refresh=20261111");
+        }, 20000);
+      })();
+    }
   </script>
 </body>
 </html>

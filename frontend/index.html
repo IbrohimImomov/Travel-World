@@ -109,7 +109,7 @@
       text-align: center;
     }
 
-    /* KIRISH EKRANI */
+    /* TRAVEL WORLD — PREMIUM CINEMATIC INTRO */
     .welcome-screen {
       position: fixed;
       inset: 0;
@@ -118,130 +118,347 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 16px;
+      gap: 13px;
       padding: 24px 16px;
       overflow-y: auto;
-      color: white;
+      color: #fff;
       text-align: center;
       background:
-        radial-gradient(
-          circle at 50% 30%,
-          #245da5 0%,
-          transparent 48%
-        ),
         linear-gradient(
-          135deg,
-          #07152e,
-          #102d54 55%,
-          #07152e
-        );
+          180deg,
+          rgba(5, 28, 55, .34),
+          rgba(5, 28, 55, .52)
+        ),
+        url("images/hero-sky-background.jpg") center center / cover no-repeat;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 1.3s ease, visibility 1.3s ease;
+    }
+
+
+    /* AVVALGI 3D YER SHARI VA SAMOLYOT ANIMATSIYASI */
+    .welcome-screen {
+      isolation: isolate;
+    }
+
+    .welcome-screen::before {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      pointer-events: none;
+      opacity: .20;
+      background-image:
+        radial-gradient(ellipse 110px 28px at 12% 35%, rgba(255,255,255,.8) 0 45%, transparent 75%),
+        radial-gradient(ellipse 150px 35px at 55% 65%, rgba(255,255,255,.65) 0 42%, transparent 76%),
+        radial-gradient(ellipse 120px 30px at 85% 25%, rgba(255,255,255,.7) 0 44%, transparent 76%);
+      background-repeat: repeat-x;
+      background-size: 700px 100%, 700px 100%, 700px 100%;
+      animation: travelCloudDrift 38s linear infinite;
+    }
+
+    .welcome-earth-orbit-scene {
+      position: absolute;
+      z-index: 1;
+      top: 50%;
+      left: 50%;
+      width: min(72vw, 340px);
+      aspect-ratio: 1;
+      pointer-events: none;
+      animation: earthOrbitTogether 20s linear .2s infinite;
+    }
+
+    .welcome-earth-orbit-globe {
+      position: absolute;
+      width: 68%;
+      aspect-ratio: 1;
+      top: 16%;
+      left: 16%;
+      border-radius: 50%;
+      background: url("images/earth-clouds.png") center / cover no-repeat;
+      box-shadow:
+        inset -18px -8px 28px rgba(0, 10, 40, .48),
+        inset 8px 5px 20px rgba(150, 225, 255, .22),
+        0 0 28px rgba(83, 190, 255, .48);
+    }
+
+    .welcome-earth-orbit-plane {
+      position: absolute;
+      width: 34%;
+      height: auto;
+      top: 33%;
+      right: -9%;
+      transform: rotate(90deg);
+      filter:
+        drop-shadow(0 0 9px rgba(113, 231, 255, .85))
+        drop-shadow(0 5px 12px rgba(0, 25, 55, .4));
+    }
+
+    .welcome-screen > .welcome-brand,
+    .welcome-screen > .welcome-eyebrow,
+    .welcome-screen > .welcome-title,
+    .welcome-screen > .welcome-subtitle,
+    .welcome-screen > .welcome-qr,
+    .welcome-screen > .welcome-footer {
+      position: relative;
+      z-index: 2;
+    }
+
+    @keyframes earthOrbitTogether {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to   { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    @keyframes travelCloudDrift {
+      from { background-position: 0 0, 180px 35px, 420px 10px; }
+      to   { background-position: 700px 0, 880px 35px, 1120px 10px; }
     }
 
     .welcome-brand {
-      position: relative;
-      z-index: 1;
       display: flex;
       align-items: center;
       justify-content: center;
       width: 100%;
-      margin: 0;
-      animation: welcomeRise 1s ease both;
+      margin: 0 0 5px;
+      opacity: 0;
+      animation: cinematicLogo 1.25s cubic-bezier(.2,.8,.2,1) .15s both;
+      transform-origin: center;
     }
 
-    /* KATTALASHTIRILGAN LOGOTIP */
     .tw-logo-welcome {
       display: block;
-      width: min(560px, 92vw);
-      max-width: 92vw;
-      max-height: 38vh;
+      width: min(440px, 82vw);
+      max-width: 82vw;
+      max-height: 31vh;
       height: auto;
       object-fit: contain;
-      filter: drop-shadow(
-        0 8px 24px rgba(45, 145, 255, .38)
-      );
+      filter: drop-shadow(0 12px 28px rgba(0, 15, 35, .42));
     }
 
-    .welcome-line {
-      width: 110px;
-      height: 4px;
-      flex-shrink: 0;
-      border-radius: 10px;
-      background: #68b5ff;
-      animation: welcomeLine 1.2s ease both;
+    .welcome-eyebrow {
+      margin: 0 0 2px;
+      color: #a9e7ff;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 5px;
+      text-shadow: 0 2px 10px rgba(0, 20, 45, .6);
+      opacity: 0;
+      animation: cinematicText .95s ease-out .55s both;
     }
 
     .welcome-title {
+      max-width: 900px;
       margin: 0;
-      font-size: clamp(20px, 3vw, 30px);
-      line-height: 1.3;
-      animation: welcomeRise 1s ease .2s both;
+      color: #fff;
+      font-size: clamp(24px, 4vw, 40px);
+      line-height: 1.2;
+      font-weight: 800;
+      text-shadow: 0 4px 18px rgba(0, 20, 45, .65);
+      opacity: 0;
+      animation: cinematicHeading 1.2s cubic-bezier(.16,1,.3,1) .8s both;
     }
 
     .welcome-subtitle {
       margin: 0;
-      color: #d4e5ff;
+      color: #e5f4ff;
       font-size: clamp(14px, 2vw, 18px);
-      animation: welcomeRise 1s ease .35s both;
+      line-height: 1.6;
+      text-shadow: 0 2px 10px rgba(0, 20, 45, .65);
+      opacity: 0;
+      animation: cinematicText 1s ease-out 1.1s both;
     }
 
-    /* KATTALASHTIRILGAN QR-KOD */
     .welcome-qr {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 10px;
-      width: 100%;
-      margin-top: 4px;
-      animation: welcomeRise 1s ease .5s both;
+      margin-top: 5px;
+      opacity: 0;
+      animation: cinematicQR 1.35s cubic-bezier(.16,1,.3,1) 1.35s both;
+      transform-origin: center;
     }
 
     .welcome-qr img {
       display: block;
-      width: 250px;
-      height: 250px;
-      max-width: 68vw;
-      max-height: 30vh;
+      width: 174px;
+      height: 174px;
+      max-width: 48vw;
+      max-height: 23vh;
       object-fit: contain;
       padding: 8px;
-      background: white;
-      border: 1px solid rgba(255, 255, 255, .65);
-      border-radius: 14px;
-      box-shadow: 0 8px 28px rgba(0, 0, 0, .3);
+      background: #fff;
+      border: 1px solid rgba(255,255,255,.75);
+      border-radius: 17px;
+      box-shadow: 0 12px 35px rgba(0, 15, 35, .35);
     }
 
     .welcome-qr p {
       max-width: 320px;
       margin: 0;
-      color: #d4e5ff;
-      font-size: 14px;
+      color: #f0f8ff;
+      font-size: 13px;
       line-height: 1.5;
+      text-shadow: 0 2px 8px rgba(0, 20, 45, .7);
+    }
+
+    .welcome-footer {
+      margin: 3px 0 0;
+      color: #dceeff;
+      font-size: 11px;
+      letter-spacing: .3px;
+      text-shadow: 0 2px 8px rgba(0, 20, 45, .7);
+      opacity: 0;
+      animation: cinematicFooter 1s ease-out 1.9s both;
     }
 
     .welcome-screen.welcome-hidden {
-      display: none;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
     }
 
-    /* ANIMATSIYALAR */
-    @keyframes welcomeRise {
+    @keyframes cinematicLogo {
+      0% {
+        opacity: 0;
+        transform: perspective(900px) translateY(28px) scale(.76) rotateX(14deg);
+        filter: blur(8px) brightness(1.5);
+      }
+      65% {
+        opacity: 1;
+        transform: perspective(900px) translateY(-3px) scale(1.025) rotateX(-2deg);
+        filter: blur(0) brightness(1.15);
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(900px) translateY(0) scale(1) rotateX(0);
+        filter: none;
+      }
+    }
+
+    @keyframes cinematicText {
       from {
         opacity: 0;
         transform: translateY(20px);
+        filter: blur(12px);
       }
-
       to {
         opacity: 1;
         transform: translateY(0);
+        filter: blur(0);
       }
     }
 
-    @keyframes welcomeLine {
+    @keyframes cinematicHeading {
+      0% {
+        opacity: 0;
+        transform: translateY(24px) scale(.97);
+        filter: blur(14px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes cinematicQR {
+      0% {
+        opacity: 0;
+        transform: perspective(1000px) translateY(35px) scale(.78) rotateX(18deg);
+        filter: blur(10px) drop-shadow(0 0 0 rgba(255,255,255,0));
+      }
+      70% {
+        opacity: 1;
+        transform: perspective(1000px) translateY(-3px) scale(1.025) rotateX(-2deg);
+        filter: blur(0) drop-shadow(0 0 18px rgba(255,255,255,.48));
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(1000px) translateY(0) scale(1) rotateX(0);
+        filter: none;
+      }
+    }
+
+    @keyframes cinematicFooter {
       from {
-        width: 0;
+        opacity: 0;
+        transform: translateY(12px);
+        filter: blur(5px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    @media (max-width: 850px) {
+      .welcome-screen {
+        gap: 12px;
       }
 
-      to {
-        width: 110px;
+      .tw-logo-welcome {
+        max-height: 27vh;
+      }
+
+      .welcome-qr img {
+        width: 158px;
+        height: 158px;
+        max-height: 21vh;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .welcome-screen {
+        gap: 11px;
+        padding: 18px 12px;
+      }
+
+      .tw-logo-welcome {
+        width: 88vw;
+        max-height: 25vh;
+      }
+
+      .welcome-title {
+        font-size: 22px;
+      }
+
+      .welcome-subtitle {
+        font-size: 14px;
+      }
+
+      .welcome-qr img {
+        width: 145px;
+        height: 145px;
+        max-width: 48vw;
+        max-height: 20vh;
+      }
+
+      .welcome-qr p {
+        max-width: 280px;
+        font-size: 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .welcome-earth-orbit-scene,
+      .welcome-screen::before,
+      .welcome-brand,
+      .welcome-eyebrow,
+      .welcome-title,
+      .welcome-subtitle,
+      .welcome-qr,
+      .welcome-footer {
+        opacity: 1;
+        animation: none;
+        filter: none;
+        transform: none;
+      }
+
+      .welcome-screen {
+        transition: none;
       }
     }
 
@@ -384,9 +601,74 @@
   <link rel="stylesheet" href="css/world-3d.css?v=20261114-1332">
   <link rel="stylesheet" href="css/poster-theme.css?v=20261116-202942">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
+
+<style>
+/* TRAVEL WORLD MOUNTAIN INTRO — FINAL BACKGROUND */
+body#top #welcomeScreen {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(5, 28, 55, .25),
+      rgba(5, 28, 55, .42)
+    ),
+    url("images/hero-sky-background.jpg") center center / cover no-repeat !important;
+}
+</style>
+<style id="travel-world-qr-intro-style">
+  #welcomeScreen {
+    display: block !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    overflow: hidden !important;
+  }
+
+  #welcomeScreen .welcome-screen-frame {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+</style>
 </head>
 
 <body id="top">
+
+  <!-- TRAVEL WORLD: QR SAHIFASINING AYNAN O'ZI -->
+  <div class="welcome-screen" id="welcomeScreen" aria-label="Travel World welcome">
+    <iframe
+      class="welcome-screen-frame"
+      src="/qr.html?intro=1&v=20261128"
+      title="Travel World welcome"
+    ></iframe>
+  </div>
+
+  <!-- Kirish oynasi 20 soniyadan keyin yopiladi -->
+  <script>
+    (function () {
+      const hideWelcomeScreen = function () {
+        const welcomeScreen = document.getElementById("welcomeScreen");
+        if (!welcomeScreen) return;
+
+        window.setTimeout(function () {
+          welcomeScreen.classList.add("welcome-hidden");
+
+          window.setTimeout(function () {
+            welcomeScreen.style.display = "none";
+          }, 1300);
+        }, 20000);
+      };
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", hideWelcomeScreen, { once: true });
+      } else {
+        hideWelcomeScreen();
+      }
+    })();
+  </script>
+
+
 
   <!-- ASOSIY NAVIGATSIYA -->
   <header class="navbar">
@@ -397,7 +679,7 @@
     >
       <img
         class="tw-logo-nav"
-        src="images/travel-world-logo-3d.png"
+        src="images/optimized/travel-world-logo-3d.webp"
         alt="Travel World"
       >
     </a>
@@ -450,7 +732,7 @@
   <main>
     <section class="hero">
       <img
-        src="images/hero-airplane-transparent.png"
+        src="images/optimized/hero-airplane-transparent.webp"
         class="hero-airplane-image"
         alt="Osmonda uchayotgan yo‘lovchi samolyoti"
       >
@@ -548,7 +830,7 @@
 
         <div class="reference-services-grid">
           <a class="reference-service-card" href="destinations.html">
-            <img src="images/home-destinations-premium.jpg?v=20261114" alt="Dunyo bo‘ylab sayohat" loading="lazy">
+            <img src="images/optimized/home-destinations-premium.webp?v=20261130" alt="Dunyo bo‘ylab sayohat" loading="lazy">
             <span class="reference-service-number">01</span>
             <div class="reference-service-content">
               <span data-i18n="serviceDestinationsLabel">YANGI MANZILLAR</span>
@@ -570,7 +852,7 @@
           </a>
 
           <a class="reference-service-card" href="tours.html">
-            <img src="images/home-tours-premium.jpg?v=20261114" alt="Sayohat taassurotlari" loading="lazy">
+            <img src="images/optimized/home-tours-premium.webp?v=20261130" alt="Sayohat taassurotlari" loading="lazy">
             <span class="reference-service-number">03</span>
             <div class="reference-service-content">
               <span data-i18n="serviceToursLabel">UNUTILMAS TAASSUROTLAR</span>
@@ -611,7 +893,7 @@
     <a href="index.html" class="logo" aria-label="Travel World bosh sahifasi">
       <img
         class="tw-logo-nav"
-        src="images/travel-world-logo-3d.png"
+        src="images/optimized/travel-world-logo-3d.webp"
         alt="Travel World"
       >
     </a>

@@ -32,7 +32,7 @@ import * as THREE from "./vendor/three.module.js";
   const loader = new THREE.TextureLoader();
 
   const earthTexture = loader.load(
-    "images/earth-day.jpg",
+    "images/optimized/earth-day.webp",
     texture => {
       texture.colorSpace = THREE.SRGBColorSpace;
       texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
