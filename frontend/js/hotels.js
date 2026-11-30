@@ -91,7 +91,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         const imageUrl = new URL(imagePath, window.location.origin);
 
         // Brauzer eski rasmni keshdan olmasligi uchun
-        imageUrl.searchParams.set("v", "20261130");
+        imageUrl.searchParams.set("v", "20261130-hilton-day");
 
         return imageUrl.href;
     }
