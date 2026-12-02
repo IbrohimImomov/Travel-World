@@ -32,7 +32,9 @@
       isolation: isolate;
       color: var(--white);
       font-family: "DM Sans", sans-serif;
-      background: transparent;
+      background:
+        linear-gradient(180deg, rgba(5, 28, 55, .25), rgba(5, 28, 55, .42)),
+        url("/images/hero-sky-background.jpg?v=20261202") center center / cover no-repeat;
     }
 
     body::before {
@@ -551,6 +553,9 @@ h1 span {
 }
 </style>
 
+
+
+
 </head>
 
 <body>
@@ -702,15 +707,14 @@ h1 span {
 
     setLanguage(initialLanguage);
 
-    if (new URLSearchParams(window.location.search).get("intro") !== "1") {
-      (function () {
-        if (window.__travelWorldQrTimerStarted) return;
-        window.__travelWorldQrTimerStarted = true;
-        window.setTimeout(function () {
-          window.location.replace("/index.html?refresh=20261111");
-        }, 20000);
-      })();
-    }
+    (function () {
+      if (window.__travelWorldQrTimerStarted) return;
+      window.__travelWorldQrTimerStarted = true;
+
+      window.setTimeout(function () {
+        window.location.replace("/index.html?intro=done");
+      }, 35000);
+    })();
   </script>
 </body>
 </html>

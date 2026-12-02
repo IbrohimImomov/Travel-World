@@ -14,6 +14,11 @@ const app = express();
 // Middleware
 app.use(cors());
 app.use(express.json());
+
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "../../frontend/qr.html"));
+});
+
 app.use(express.static(path.join(__dirname, "../../frontend")));
 
 // Server holatini tekshirish

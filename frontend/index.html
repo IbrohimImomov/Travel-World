@@ -638,45 +638,12 @@ body#top #welcomeScreen {
 
 <body id="top">
 
-  <!-- TRAVEL WORLD: QR SAHIFASINING AYNAN O'ZI -->
-  <div class="welcome-screen" id="welcomeScreen" aria-label="Travel World welcome">
-    <iframe
-      class="welcome-screen-frame"
-      src="/qr.html?intro=1&v=20261128"
-      title="Travel World welcome"
-    ></iframe>
-  </div>
-
-  <!-- Kirish oynasi 20 soniyadan keyin yopiladi -->
-  <script>
-    (function () {
-      const hideWelcomeScreen = function () {
-        const welcomeScreen = document.getElementById("welcomeScreen");
-        if (!welcomeScreen) return;
-
-        window.setTimeout(function () {
-          welcomeScreen.classList.add("welcome-hidden");
-
-          window.setTimeout(function () {
-            welcomeScreen.style.display = "none";
-          }, 1300);
-        }, 20000);
-      };
-
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", hideWelcomeScreen, { once: true });
-      } else {
-        hideWelcomeScreen();
-      }
-    })();
-  </script>
-
-
+  <!-- QR intro alohida qr.html sahifasida ko‘rsatiladi. -->
 
   <!-- ASOSIY NAVIGATSIYA -->
   <header class="navbar">
     <a
-      href="/"
+      href="/index.html"
       class="logo"
       aria-label="Travel World home"
     >
