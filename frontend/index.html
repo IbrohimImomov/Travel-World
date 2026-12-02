@@ -1,8 +1,11 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
+  <link rel="preload" as="image" href="/images/travel-world-qr.png">
+  <link rel="preload" as="image" href="/images/travel-world-logo-optimized.webp" fetchpriority="high">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preload" as="image" href="/images/hero-sky-background.jpg?v=20261202" fetchpriority="high">
 
   <meta name="description" content="Travel World — dunyoning go‘zal shaharlari, mehmonxonalari va sayohat turlari.">
   <title>Travel World | Dunyoni kashf eting</title>
@@ -123,13 +126,7 @@
       overflow-y: auto;
       color: #fff;
       text-align: center;
-      background:
-        linear-gradient(
-          180deg,
-          rgba(5, 28, 55, .34),
-          rgba(5, 28, 55, .52)
-        ),
-        url("images/hero-sky-background.jpg") center center / cover no-repeat;
+      background-color: #061329;
       opacity: 1;
       visibility: visible;
       transition: opacity 1.3s ease, visibility 1.3s ease;
@@ -154,7 +151,7 @@
         radial-gradient(ellipse 120px 30px at 85% 25%, rgba(255,255,255,.7) 0 44%, transparent 76%);
       background-repeat: repeat-x;
       background-size: 700px 100%, 700px 100%, 700px 100%;
-      animation: travelCloudDrift 38s linear infinite;
+      display: none;
     }
 
     .welcome-earth-orbit-scene {
@@ -611,7 +608,7 @@ body#top #welcomeScreen {
       rgba(5, 28, 55, .25),
       rgba(5, 28, 55, .42)
     ),
-    url("images/hero-sky-background.jpg") center center / cover no-repeat !important;
+    url("images/hero-sky-background.jpg?v=20261202") center center / cover no-repeat !important;
 }
 </style>
 <style id="travel-world-qr-intro-style">
@@ -634,7 +631,7 @@ body#top #welcomeScreen {
     height: 100%;
     border: 0;
     z-index: 10;
-    background-color: #061329;
+    background-color: transparent;
   }
 </style>
 </head>
