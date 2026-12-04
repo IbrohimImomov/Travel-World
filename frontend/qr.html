@@ -222,8 +222,11 @@
         inset 0 1px 0 rgba(255,255,255,.22);
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
-      opacity: 1;
-      transform: none;
+      opacity: 0;
+      transform: translateY(12px) scale(.97);
+      animation:
+        qrReveal .9s .65s cubic-bezier(.2,.75,.25,1) forwards,
+        qrGlow 4s 1.7s ease-in-out infinite;
     }
 
     .qr-frame {
@@ -246,6 +249,8 @@
       font-size: 11px;
       line-height: 1.4;
       font-weight: 600;
+      opacity: 0;
+      animation: textReveal .75s 1s ease forwards;
     }
 
     .scan-label span {
