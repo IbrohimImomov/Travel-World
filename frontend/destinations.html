@@ -89,7 +89,7 @@
       color: white;
       background:
         linear-gradient(115deg, rgba(5,17,35,.91), rgba(7,37,68,.67)),
-        url("images/destinations-page.jpg") center 48% / cover no-repeat;
+        url("images/optimized/cards/destinations-page.webp") center 48% / cover no-repeat;
     }
 
     .destinations-page .destinations-hero::after {
@@ -697,16 +697,16 @@ document.addEventListener('DOMContentLoaded', function () {
     // Har bir shahar uchun alohida mahalliy rasm.
     // Bu yerda mehmonxona rasmlari ishlatilmaydi.
     const localImages = {
-      toshkent: "images/city-tashkent.jpg",
-      samarqand: "images/city-samarkand.jpg",
-      buxoro: "images/bukhara.jpg",
-      istanbul: "images/city-istanbul.jpg",
-      dubai: "images/city-dubai.jpg",
-      paris: "images/paris.jpg"
+      toshkent: "images/optimized/cards/city-tashkent.webp",
+      samarqand: "images/optimized/cards/city-samarkand.webp",
+      buxoro: "images/optimized/cards/bukhara.webp",
+      istanbul: "images/optimized/cards/city-istanbul.webp",
+      dubai: "images/optimized/cards/city-dubai.webp",
+      paris: "images/optimized/cards/paris.webp"
     };
 
     // Asosiy rasm ochilmasa, umumiy zaxira rasm.
-    const fallbackImage = "images/destinations-page.jpg";
+    const fallbackImage = "images/optimized/cards/destinations-page.webp";
 
     function normalizeName(name) {
       return (name || "")
@@ -805,6 +805,7 @@ document.addEventListener('DOMContentLoaded', function () {
         image.alt = localizedDestinationValue(destination, "name") || destinationText("destUnnamed");
 
         image.loading = "lazy";
+        image.decoding = "async";
 
         // Rasm yuklanmasa, zaxira rasmni ko‘rsatish.
         image.onerror = function() {

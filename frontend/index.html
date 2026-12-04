@@ -887,12 +887,12 @@ body#top #welcomeScreen {
       }
 
       const localImages = {
-        toshkent: "images/city-tashkent.jpg",
-        samarqand: "images/city-samarkand.jpg",
-        buxoro: "images/bukhara.jpg",
-        istanbul: "images/city-istanbul.jpg",
-        dubai: "images/city-dubai.jpg",
-        paris: "images/paris.jpg"
+        toshkent: "images/optimized/cards/city-tashkent.webp",
+        samarqand: "images/optimized/cards/city-samarkand.webp",
+        buxoro: "images/optimized/cards/bukhara.webp",
+        istanbul: "images/optimized/cards/city-istanbul.webp",
+        dubai: "images/optimized/cards/city-dubai.webp",
+        paris: "images/optimized/cards/paris.webp"
       };
 
       const fallbackImages = {
@@ -976,6 +976,7 @@ body#top #welcomeScreen {
             image.alt =
               destination.name || "Sayohat yo‘nalishi";
             image.loading = "lazy";
+            image.decoding = "async";
 
             image.onerror = function () {
               this.onerror = null;
@@ -1054,12 +1055,12 @@ body#top #welcomeScreen {
       if (!container) return;
 
       const fallbackImages = {
-        "toshkent": "images/city-tashkent.jpg",
-        "samarqand": "images/city-samarkand.jpg",
-        "buxoro": "images/bukhara.jpg",
-        "istanbul": "images/city-istanbul.jpg",
-        "dubai": "images/city-dubai.jpg",
-        "paris": "images/paris.jpg"
+        "toshkent": "images/optimized/cards/city-tashkent.webp",
+        "samarqand": "images/optimized/cards/city-samarkand.webp",
+        "buxoro": "images/optimized/cards/bukhara.webp",
+        "istanbul": "images/optimized/cards/city-istanbul.webp",
+        "dubai": "images/optimized/cards/city-dubai.webp",
+        "paris": "images/optimized/cards/paris.webp"
       };
 
       function getLanguage() {
@@ -1168,9 +1169,18 @@ body#top #welcomeScreen {
         const image = document.createElement("img");
 
         const hotelImageOverrides = {
-          "hyatt regency tashkent": "/images/hyatt-regency-tashkent.jpg",
-          "hilton samarkand regency": "/images/Hilton-Samarkand-Hotels.jpg",
-          "atlantis the palm": "/images/atlantis-the-palm.jpg"
+          "hilton tashkent city": "/images/optimized/cards/hilton-tashkent-city-new.webp",
+          "hyatt regency tashkent": "/images/optimized/cards/hyatt-regency-tashkent.webp",
+          "hilton samarkand regency": "/images/optimized/performance/hotels/hilton-samarkand.webp",
+          "grand samarkand hotel": "/images/optimized/performance/hotels/grand-samarkand.webp",
+          "mercure bukhara old town": "/images/optimized/performance/hotels/mercure-bukhara.webp",
+          "hotel amir plaza": "/images/optimized/performance/hotels/amir-plaza.webp",
+          "swissôtel the bosphorus": "/images/optimized/performance/hotels/swissotel-bosphorus.webp",
+          "four seasons hotel istanbul": "/images/optimized/performance/hotels/four-seasons-bosphorus.webp",
+          "atlantis the palm": "/images/optimized/performance/hotels/atlantis-the-palm.webp",
+          "jumeirah beach hotel": "/images/optimized/performance/hotels/jumeirah-beach-hotel.webp",
+          "pullman paris tour eiffel": "/images/optimized/performance/hotels/pullman-paris.webp",
+          "novotel paris centre tour eiffel": "/images/optimized/performance/hotels/novotel-paris.webp"
         };
 
         const hotelName = String(hotel.name || "").trim().toLowerCase();
@@ -1180,6 +1190,7 @@ body#top #welcomeScreen {
         ] || "images/city-tashkent.jpg";
         image.alt = hotel.name || t("hotel");
         image.loading = "lazy";
+        image.decoding = "async";
 
         image.onerror = function () {
           this.onerror = null;

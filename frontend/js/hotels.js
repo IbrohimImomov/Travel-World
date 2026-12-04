@@ -21,14 +21,21 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     // Har bir mehmonxona uchun alohida rasm
     const HOTEL_IMAGE_OVERRIDES = {
-        "hilton tashkent city": "hilton-tashkent-city-new.jpg",
-        "hyatt regency tashkent": "hyatt-regency-tashkent.jpg",
-        "hilton samarkand regency": "Hilton-Samarkand-Hotels.jpg",
-        "mercure bukhara old town": "Mercure-Bukhara-Hotel.jpg",
-        "atlantis the palm": "atlantis-the-palm.jpg",
-        "jumeirah beach hotel": "jumeirah-beach-hotel.jpg",
-        "pullman paris tour eiffel": "pullman-paris-tour-eiffel.jpg",
-        "novotel paris centre tour eiffel": "novotel-paris-centre-tour-eiffel.jpg"
+        "hilton tashkent city": "optimized/cards/hilton-tashkent-city-new.webp",
+        "hyatt regency tashkent": "optimized/cards/hyatt-regency-tashkent.webp",
+
+        "hotel uzbekistan": "optimized/performance/hotels/hotel-tashkent.webp",
+        "international hotel tashkent": "optimized/performance/hotels/international-hotel.webp",
+        "grand samarkand hotel": "optimized/performance/hotels/grand-samarkand.webp",
+        "hilton samarkand regency": "optimized/performance/hotels/hilton-samarkand.webp",
+        "mercure bukhara old town": "optimized/performance/hotels/mercure-bukhara.webp",
+        "hotel amir plaza": "optimized/performance/hotels/amir-plaza.webp",
+        "swissôtel the bosphorus": "optimized/performance/hotels/swissotel-bosphorus.webp",
+        "four seasons hotel istanbul": "optimized/performance/hotels/four-seasons-bosphorus.webp",
+        "atlantis the palm": "optimized/performance/hotels/atlantis-the-palm.webp",
+        "jumeirah beach hotel": "optimized/performance/hotels/jumeirah-beach-hotel.webp",
+        "pullman paris tour eiffel": "optimized/performance/hotels/pullman-paris.webp",
+        "novotel paris centre tour eiffel": "optimized/performance/hotels/novotel-paris.webp"
     };
 
     function formatPrice(price) {
@@ -778,6 +785,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         image.src = getHotelImagePath(hotel);
         image.alt = hotel.name || "Mehmonxona";
         image.loading = "lazy";
+        image.decoding = "async";
 
         image.onerror = () => {
             image.onerror = null;

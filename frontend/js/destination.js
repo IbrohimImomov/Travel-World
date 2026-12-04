@@ -3,12 +3,12 @@ const params = new URLSearchParams(window.location.search);
 const destinationId = params.get("id");
 
 const imageFallbacks = {
-  "Istanbul": "/images/hotel-istanbul.jpg",
-  "Dubai": "/images/hotel-dubai.jpg",
-  "Toshkent": "/images/city-tashkent.jpg",
-  "Samarqand": "/images/hotel-samarkand.jpg",
-  "Buxoro": "/images/bukhara.jpg",
-  "Paris": "/images/paris.jpg"
+  "Istanbul": "/images/optimized/cards/city-istanbul.webp",
+  "Dubai": "/images/optimized/cards/city-dubai.webp",
+  "Toshkent": "/images/optimized/cards/city-tashkent.webp",
+  "Samarqand": "/images/optimized/cards/city-samarkand.webp",
+  "Buxoro": "/images/optimized/cards/bukhara.webp",
+  "Paris": "/images/optimized/cards/paris.webp"
 };
 
 const destinationTranslations = {
@@ -82,11 +82,12 @@ function renderDestination() {
     travelTitle = `${cityName}ga sayohat`;
   }
 
-  const imageUrl = safeName === "Toshkent"
-    ? "/images/city-tashkent.jpg"
-    : (destination.imageUrl || "");
+  const imageUrl =
+    imageFallbacks[safeName] ||
+    destination.imageUrl ||
+    "/images/optimized/cards/destinations-page.webp";
 
-  const fallback = imageFallbacks[safeName] || "";
+  const fallback = "/images/optimized/cards/destinations-page.webp";
 
   container.innerHTML = `
     <div class="destination-detail-image">
@@ -95,6 +96,7 @@ function renderDestination() {
         src="${imageUrl}"
         alt="${cityName}"
         fetchpriority="high"
+        decoding="async"
       >
       <div class="destination-image-overlay">
         <span class="destination-image-label">TRAVEL WORLD</span>
