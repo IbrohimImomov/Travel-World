@@ -1504,3 +1504,20 @@ select:focus-visible {
         min-width: 120px;
     }
 }
+
+/* Mijoz yuborgan rasm preview */
+.customer-photo-preview {
+    display: block;
+    width: 110px;
+    height: 85px;
+    margin-top: 6px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #f1f4f2;
+    object-fit: contain;
+}
+
+.customer-photo-error {
+    color: var(--danger);
+    font-size: 12px;
+}

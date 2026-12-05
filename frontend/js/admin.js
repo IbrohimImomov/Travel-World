@@ -362,12 +362,32 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (booking.customerPhotoUrl) {
+      const photoImage = document.createElement("img");
+      photoImage.className = "customer-photo-preview";
+      photoImage.src = booking.customerPhotoUrl;
+      photoImage.alt = "Mijoz yuborgan rasm";
+      photoImage.loading = "lazy";
+
+      const photoError = document.createElement("span");
+      photoError.className = "customer-photo-error";
+      photoError.textContent = "Rasm faylini ochib bo‘lmadi.";
+      photoError.hidden = true;
+
       const photoLink = document.createElement("a");
       photoLink.href = booking.customerPhotoUrl;
       photoLink.target = "_blank";
       photoLink.rel = "noopener noreferrer";
       photoLink.textContent = adminText("viewPhoto");
+
+      photoImage.addEventListener("error", () => {
+        photoImage.hidden = true;
+        photoLink.hidden = true;
+        photoError.hidden = false;
+      });
+
+      customerInfo.appendChild(photoImage);
       customerInfo.appendChild(photoLink);
+      customerInfo.appendChild(photoError);
     }
 
     customerCell.appendChild(customerInfo);

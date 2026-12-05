@@ -25,7 +25,7 @@ const upload = multer({
 });
 
 function uploadCustomerPhoto(req, res, next) {
-  upload.single("customerPhoto")(req, res, (error) => {
+  upload.single("customerPhoto")(req, res, async (error) => {
     if (error) {
       const message =
         error.code === "LIMIT_FILE_SIZE"
@@ -35,13 +35,30 @@ function uploadCustomerPhoto(req, res, next) {
       return res.status(400).json({ message });
     }
 
-    if (req.file && !isValidImage(req.file.buffer, req.file.mimetype)) {
+    try {
+      if (req.file) {
+        console.log("Mijoz rasmi qabul qilindi:", {
+          sizeBytes: req.file.size,
+          mimeType: req.file.mimetype
+        });
+
+        const valid = await isValidImage(req.file.buffer, req.file.mimetype);
+
+        if (!valid) {
+          return res.status(400).json({
+            message: "Yuborilgan fayl haqiqiy rasm emas."
+          });
+        }
+      }
+
+      return next();
+    } catch (validationError) {
+      console.error("Mijoz rasmini tekshirish xatosi:", validationError);
+
       return res.status(400).json({
-        message: "Yuborilgan fayl haqiqiy rasm emas."
+        message: "Rasmni tekshirishda xatolik yuz berdi."
       });
     }
-
-    next();
   });
 }
 

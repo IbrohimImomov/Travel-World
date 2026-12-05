@@ -15,8 +15,8 @@ async function uploadCustomerPhoto(file) {
 
   const extension = fileExtensions[file.mimetype];
 
-  if (!extension || !isValidImage(file.buffer, file.mimetype)) {
-    throw new Error("Rasm formati haqiqiy emas.");
+  if (!extension || !(await isValidImage(file.buffer, file.mimetype))) {
+    throw new Error("Rasm buzilgan yoki formati haqiqiy emas.");
   }
 
   if (file.size > 5 * 1024 * 1024) {
@@ -33,6 +33,7 @@ async function uploadCustomerPhoto(file) {
     });
 
   if (error) {
+    console.error("Supabase mijoz rasmini yuklash xatosi:", error.message);
     throw new Error("Mijoz rasmini saqlashda xatolik yuz berdi.");
   }
 

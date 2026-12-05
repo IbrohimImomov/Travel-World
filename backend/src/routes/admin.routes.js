@@ -95,7 +95,12 @@ router.get(
               .from(bucketName)
               .createSignedUrl(customerPhotoPath, 3600);
 
-            if (!error) {
+            if (error) {
+              console.error("Supabase rasm havolasi xatosi:", {
+                bookingId: booking.id,
+                message: error.message
+              });
+            } else if (data && data.signedUrl) {
               customerPhotoUrl = data.signedUrl;
             }
           }
