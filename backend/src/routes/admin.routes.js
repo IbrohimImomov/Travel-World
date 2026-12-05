@@ -2,6 +2,7 @@ const express = require("express");
 const { PrismaClient } = require("@prisma/client");
 const { PrismaPg } = require("@prisma/adapter-pg");
 const authenticateToken = require("../middleware/auth.middleware");
+const { supabase, bucketName } = require("../service/supabase");
 
 const router = express.Router();
 
@@ -83,9 +84,32 @@ router.get(
         }
       });
 
+      const bookingsWithPhotoUrls = await Promise.all(
+        bookings.map(async (booking) => {
+          const { customerPhotoPath, ...safeBooking } = booking;
+
+          let customerPhotoUrl = null;
+
+          if (customerPhotoPath) {
+            const { data, error } = await supabase.storage
+              .from(bucketName)
+              .createSignedUrl(customerPhotoPath, 3600);
+
+            if (!error) {
+              customerPhotoUrl = data.signedUrl;
+            }
+          }
+
+          return {
+            ...safeBooking,
+            customerPhotoUrl
+          };
+        })
+      );
+
       return res.status(200).json({
-        count: bookings.length,
-        bookings
+        count: bookingsWithPhotoUrls.length,
+        bookings: bookingsWithPhotoUrls
       });
     } catch (error) {
       console.error("Bronlarni olish xatosi:", error);
@@ -113,9 +137,9 @@ router.patch(
       });
     }
 
-    if (!["CONFIRMED", "REJECTED"].includes(status)) {
+    if (!["CONFIRMED", "REJECTED", "RETRY_REQUESTED"].includes(status)) {
       return res.status(400).json({
-        message: "Holat CONFIRMED yoki REJECTED bo'lishi kerak."
+        message: "Bron holati noto'g'ri."
       });
     }
 
@@ -222,8 +246,14 @@ router.patch(
         message:
           status === "CONFIRMED"
             ? "Bron tasdiqlandi."
-            : "Bron rad etildi.",
-        booking
+            : status === "REJECTED"
+              ? "Bron rad etildi."
+              : "Mijozdan ma'lumotlarni qayta yuborish so'raldi.",
+        booking: (() => {
+          if (!booking) return booking;
+          const { customerPhotoPath, ...safeBooking } = booking;
+          return safeBooking;
+        })()
       });
     } catch (error) {
       if (error instanceof BookingError) {

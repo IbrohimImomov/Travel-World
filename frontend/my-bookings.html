@@ -268,6 +268,88 @@
             grid-template-columns: 1fr;
         }
     }
+
+
+    /* Mijoz ma'lumotlarini qayta yuborish formasi */
+    .booking-resubmit-form {
+        display: grid;
+        gap: 14px;
+        margin-top: 20px;
+        padding: 22px;
+        border: 1px solid #d9e5f2;
+        border-radius: 14px;
+        background: #f8fbff;
+    }
+
+    .booking-resubmit-title {
+        margin: 0 0 4px;
+        color: #163447;
+        font-size: 19px;
+    }
+
+    .booking-resubmit-form label {
+        display: grid;
+        gap: 7px;
+        color: #34465c;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    .booking-resubmit-form input {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 12px;
+        border: 1px solid #d5dfeb;
+        border-radius: 9px;
+        background: #fff;
+        color: #263238;
+        font: inherit;
+    }
+
+    .booking-resubmit-form input:focus {
+        outline: none;
+        border-color: #1688e8;
+        box-shadow: 0 0 0 3px rgba(22, 136, 232, .12);
+    }
+
+    .booking-resubmit-form input[type="file"] {
+        padding: 9px;
+        font-size: 13px;
+    }
+
+    .booking-resubmit-form button {
+        min-height: 45px;
+        padding: 11px 18px;
+        border: 0;
+        border-radius: 9px;
+        background: #1688e8;
+        color: #fff;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .booking-resubmit-form button:hover {
+        background: #086fc5;
+    }
+
+    .booking-resubmit-form button:disabled {
+        opacity: .6;
+        cursor: not-allowed;
+    }
+
+    .booking-resubmit-form small {
+        color: #718096;
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    @media (max-width: 650px) {
+        .booking-resubmit-form {
+            padding: 16px;
+        }
+    }
+
 </style>
 
 

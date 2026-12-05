@@ -9,6 +9,19 @@ const bookingTranslations = {
     pending: "Kutilmoqda",
     confirmed: "Tasdiqlangan",
     rejected: "Rad etilgan",
+    retryRequested: "Ma'lumotlarni qayta yuborish kerak",
+    retryTitle: "Ma'lumotlarni qayta yuboring",
+    firstName: "Ismingiz",
+    lastName: "Familiyangiz",
+    email: "Email manzilingiz",
+    photo: "Yangi surat",
+    photoHint: "JPG, PNG yoki WebP. Maksimal 5 MB.",
+    submitAgain: "Qayta yuborish",
+    submitting: "Yuborilmoqda...",
+    photoInvalid: "Surat JPG, PNG yoki WebP formatida bo'lishi kerak.",
+    photoTooLarge: "Surat hajmi 5 MB dan oshmasligi kerak.",
+    retrySuccess: "Ma'lumotlaringiz qayta yuborildi.",
+    retryError: "Ma'lumotlarni qayta yuborib bo'lmadi.",
     cancelled: "Bekor qilingan",
     completed: "Yakunlangan",
     unknown: "Noma’lum",
@@ -32,6 +45,19 @@ const bookingTranslations = {
     pending: "Ожидает подтверждения",
     confirmed: "Подтверждено",
     rejected: "Отклонено",
+    retryRequested: "Требуется повторная отправка данных",
+    retryTitle: "Отправьте данные повторно",
+    firstName: "Имя",
+    lastName: "Фамилия",
+    email: "Адрес электронной почты",
+    photo: "Новое фото",
+    photoHint: "JPG, PNG или WebP. Максимум 5 МБ.",
+    submitAgain: "Отправить повторно",
+    submitting: "Отправка...",
+    photoInvalid: "Фото должно быть в формате JPG, PNG или WebP.",
+    photoTooLarge: "Размер фото не должен превышать 5 МБ.",
+    retrySuccess: "Ваши данные отправлены повторно.",
+    retryError: "Не удалось отправить данные повторно.",
     cancelled: "Отменено",
     completed: "Завершено",
     unknown: "Неизвестно",
@@ -55,6 +81,19 @@ const bookingTranslations = {
     pending: "Pending",
     confirmed: "Confirmed",
     rejected: "Rejected",
+    retryRequested: "Resubmission required",
+    retryTitle: "Please resubmit your details",
+    firstName: "First name",
+    lastName: "Last name",
+    email: "Email address",
+    photo: "New photo",
+    photoHint: "JPG, PNG or WebP. Maximum 5 MB.",
+    submitAgain: "Resubmit",
+    submitting: "Submitting...",
+    photoInvalid: "Photo must be JPG, PNG or WebP.",
+    photoTooLarge: "Photo must not exceed 5 MB.",
+    retrySuccess: "Your details have been resubmitted.",
+    retryError: "Could not resubmit your details.",
     cancelled: "Cancelled",
     completed: "Completed",
     unknown: "Unknown",
@@ -184,6 +223,7 @@ document.addEventListener("DOMContentLoaded", () => {
       PENDING: "pending",
       CONFIRMED: "confirmed",
       REJECTED: "rejected",
+      RETRY_REQUESTED: "retryRequested",
       CANCELLED: "cancelled",
       CANCELED: "cancelled",
       COMPLETED: "completed"
@@ -196,6 +236,168 @@ document.addEventListener("DOMContentLoaded", () => {
     return keys[normalized]
       ? bookingText(keys[normalized])
       : status || bookingText("unknown");
+  }
+
+
+  async function resubmitBooking(bookingId, form, submitButton) {
+    const token = getToken();
+
+    if (!token) {
+      showLogin();
+      showMessage("Davom etish uchun tizimga kiring.", "error");
+      return;
+    }
+
+    const firstName = form.elements.customerFirstName.value.trim();
+    const lastName = form.elements.customerLastName.value.trim();
+    const email = form.elements.customerEmail.value.trim();
+    const photo = form.elements.customerPhoto.files[0];
+
+    if (!firstName || !lastName || !email || !photo) {
+      showMessage("Barcha maydonlarni to'ldiring va yangi surat tanlang.", "error");
+      return;
+    }
+
+    if (!["image/jpeg", "image/png", "image/webp"].includes(photo.type)) {
+      showMessage(bookingText("photoInvalid"), "error");
+      return;
+    }
+
+    if (photo.size > 5 * 1024 * 1024) {
+      showMessage(bookingText("photoTooLarge"), "error");
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append("customerFirstName", firstName);
+    formData.append("customerLastName", lastName);
+    formData.append("customerEmail", email);
+    formData.append("customerPhoto", photo);
+
+    submitButton.disabled = true;
+    submitButton.textContent = bookingText("submitting");
+
+    try {
+      const response = await fetch(
+        `${API_URL}/bookings/${encodeURIComponent(bookingId)}/resubmit`,
+        {
+          method: "PATCH",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: "application/json"
+          },
+          body: formData
+        }
+      );
+
+      const data = await response.json().catch(() => ({}));
+
+      if (response.status === 401 || response.status === 403) {
+        localStorage.removeItem("token");
+        localStorage.removeItem("authToken");
+        sessionStorage.removeItem("token");
+        sessionStorage.removeItem("authToken");
+        showLogin();
+        showMessage(
+          "Sessiya muddati tugagan. Qaytadan tizimga kiring.",
+          "error"
+        );
+        return;
+      }
+
+      if (!response.ok) {
+        throw new Error(data.message || bookingText("retryError"));
+      }
+
+      showMessage(data.message || bookingText("retrySuccess"), "success");
+      await loadBookings();
+    } catch (error) {
+      console.error("Bron ma'lumotlarini qayta yuborish xatosi:", error);
+      showMessage(error.message || bookingText("retryError"), "error");
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = bookingText("submitAgain");
+    }
+  }
+
+  function createResubmitForm(booking) {
+    const bookingId = booking.id ?? booking.bookingId;
+    const form = document.createElement("form");
+    form.className = "booking-resubmit-form";
+    form.noValidate = true;
+
+    const heading = createText("h4", "booking-resubmit-title", bookingText("retryTitle"));
+    form.appendChild(heading);
+
+    const fields = [
+      {
+        name: "customerFirstName",
+        label: "firstName",
+        value: booking.customerFirstName || "",
+        type: "text",
+        autocomplete: "given-name"
+      },
+      {
+        name: "customerLastName",
+        label: "lastName",
+        value: booking.customerLastName || "",
+        type: "text",
+        autocomplete: "family-name"
+      },
+      {
+        name: "customerEmail",
+        label: "email",
+        value: booking.customerEmail || "",
+        type: "email",
+        autocomplete: "email"
+      }
+    ];
+
+    fields.forEach((field) => {
+      const label = document.createElement("label");
+      label.textContent = bookingText(field.label);
+
+      const input = document.createElement("input");
+      input.type = field.type;
+      input.name = field.name;
+      input.value = field.value;
+      input.autocomplete = field.autocomplete;
+      input.required = true;
+
+      label.appendChild(input);
+      form.appendChild(label);
+    });
+
+    const photoLabel = document.createElement("label");
+    photoLabel.textContent = bookingText("photo");
+
+    const photoInput = document.createElement("input");
+    photoInput.type = "file";
+    photoInput.name = "customerPhoto";
+    photoInput.accept = "image/jpeg,image/png,image/webp";
+    photoInput.required = true;
+
+    photoLabel.appendChild(photoInput);
+    form.appendChild(photoLabel);
+
+    form.appendChild(
+      createText("small", "booking-photo-hint", bookingText("photoHint"))
+    );
+
+    const submitButton = createText(
+      "button",
+      "booking-resubmit-button",
+      bookingText("submitAgain")
+    );
+    submitButton.type = "submit";
+    form.appendChild(submitButton);
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      resubmitBooking(bookingId, form, submitButton);
+    });
+
+    return form;
   }
 
   function renderBooking(booking) {
@@ -371,6 +573,10 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
     card.appendChild(statusElement);
+
+    if (status === "RETRY_REQUESTED" && bookingId !== undefined && bookingId !== null) {
+      card.appendChild(createResubmitForm(booking));
+    }
 
     if (
       status === "PENDING" &&

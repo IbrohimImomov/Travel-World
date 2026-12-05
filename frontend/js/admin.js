@@ -9,6 +9,11 @@ const adminMessages = {
     pending: "Kutilmoqda",
     confirmed: "Tasdiqlangan",
     rejected: "Rad etilgan",
+    retryRequested: "Qayta yuborish so‘ralgan",
+    askRetry: "Qayta yuborishni so‘rash",
+    retryAction: "qayta yuborishni so‘rash",
+    customer: "Mijoz",
+    viewPhoto: "Rasmni ko‘rish",
     cancelled: "Bekor qilingan",
     completed: "Yakunlangan",
     unknown: "Noma’lum",
@@ -57,6 +62,11 @@ const adminMessages = {
     pending: "Ожидает подтверждения",
     confirmed: "Подтверждено",
     rejected: "Отклонено",
+    retryRequested: "Запрошена повторная отправка",
+    askRetry: "Запросить повторную отправку",
+    retryAction: "запросить повторную отправку",
+    customer: "Клиент",
+    viewPhoto: "Посмотреть фото",
     cancelled: "Отменено",
     completed: "Завершено",
     unknown: "Неизвестно",
@@ -105,6 +115,11 @@ const adminMessages = {
     pending: "Pending",
     confirmed: "Confirmed",
     rejected: "Rejected",
+    retryRequested: "Resubmission requested",
+    askRetry: "Request resubmission",
+    retryAction: "request resubmission",
+    customer: "Customer",
+    viewPhoto: "View photo",
     cancelled: "Cancelled",
     completed: "Completed",
     unknown: "Unknown",
@@ -294,6 +309,7 @@ document.addEventListener("DOMContentLoaded", () => {
       PENDING: adminText("pending"),
       CONFIRMED: adminText("confirmed"),
       REJECTED: adminText("rejected"),
+      RETRY_REQUESTED: adminText("retryRequested"),
       CANCELLED: adminText("cancelled"),
       CANCELED: adminText("cancelled"),
       COMPLETED: adminText("completed")
@@ -376,6 +392,38 @@ document.addEventListener("DOMContentLoaded", () => {
     row.appendChild(createCell(bookingId ?? adminText("notSpecified")));
     row.appendChild(createCell(getBookingTitle(booking)));
     row.appendChild(createCell(getCity(booking)));
+
+    const customerCell = document.createElement("td");
+    const customerInfo = document.createElement("div");
+    customerInfo.className = "booking-customer";
+
+    const customerName = [
+      booking.customerFirstName,
+      booking.customerLastName
+    ].filter(Boolean).join(" ");
+
+    const nameElement = document.createElement("strong");
+    nameElement.textContent = customerName || adminText("notSpecified");
+    customerInfo.appendChild(nameElement);
+
+    if (booking.customerEmail) {
+      const emailElement = document.createElement("div");
+      emailElement.textContent = booking.customerEmail;
+      customerInfo.appendChild(emailElement);
+    }
+
+    if (booking.customerPhotoUrl) {
+      const photoLink = document.createElement("a");
+      photoLink.href = booking.customerPhotoUrl;
+      photoLink.target = "_blank";
+      photoLink.rel = "noopener noreferrer";
+      photoLink.textContent = adminText("viewPhoto");
+      customerInfo.appendChild(photoLink);
+    }
+
+    customerCell.appendChild(customerInfo);
+    row.appendChild(customerCell);
+
     row.appendChild(createCell(dates));
     row.appendChild(createCell(guests));
     row.appendChild(createCell(formatPrice(price)));
@@ -418,6 +466,14 @@ document.addEventListener("DOMContentLoaded", () => {
           () => updateBookingStatus(bookingId, "REJECTED")
         )
       );
+
+      actions.appendChild(
+        createActionButton(
+          adminText("askRetry"),
+          "button-retry",
+          () => updateBookingStatus(bookingId, "RETRY_REQUESTED")
+        )
+      );
     } else {
       actions.textContent = adminText("noAction");
     }
@@ -441,9 +497,14 @@ document.addEventListener("DOMContentLoaded", () => {
       const bookingId = String(getBookingId(booking) ?? "");
       const title = getBookingTitle(booking);
       const city = getCity(booking);
+      const customerName = [
+        booking.customerFirstName,
+        booking.customerLastName,
+        booking.customerEmail
+      ].filter(Boolean).join(" ");
 
       const searchableText =
-        `${bookingId} ${title} ${city}`.toLocaleLowerCase("uz-UZ");
+        `${bookingId} ${title} ${city} ${customerName}`.toLocaleLowerCase("uz-UZ");
 
       const matchesSearch = searchableText.includes(searchTerm);
 
@@ -467,7 +528,7 @@ document.addEventListener("DOMContentLoaded", () => {
           : adminText("noSearchResults")
       );
 
-      cell.colSpan = 8;
+      cell.colSpan = 9;
       row.appendChild(cell);
       bookingList.replaceChildren(row);
       return;
@@ -500,7 +561,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (bookingList) {
       const row = document.createElement("tr");
       const cell = createCell(adminText("loading"));
-      cell.colSpan = 8;
+      cell.colSpan = 9;
       row.appendChild(cell);
       bookingList.replaceChildren(row);
     }
@@ -557,7 +618,7 @@ document.addEventListener("DOMContentLoaded", () => {
           adminText("loadError")
         );
 
-        cell.colSpan = 8;
+        cell.colSpan = 9;
         row.appendChild(cell);
         bookingList.replaceChildren(row);
       }
@@ -575,7 +636,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   async function updateBookingStatus(bookingId, status) {
     const action =
-      status === "CONFIRMED" ? adminText("confirmAction") : adminText("rejectAction");
+      status === "CONFIRMED"
+        ? adminText("confirmAction")
+        : status === "REJECTED"
+          ? adminText("rejectAction")
+          : adminText("retryAction");
 
     if (!window.confirm(adminFormat("confirmQuestion", { id: bookingId, action }))) {
       return;

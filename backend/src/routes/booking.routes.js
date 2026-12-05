@@ -2,6 +2,12 @@ const express = require("express");
 const { PrismaClient } = require("@prisma/client");
 const { PrismaPg } = require("@prisma/adapter-pg");
 const authenticateToken = require("../middleware/auth.middleware");
+const uploadCustomerPhoto = require("../middleware/upload.middleware");
+const { validateCustomerDetails } = require("../service/customer-validator");
+const {
+  uploadCustomerPhoto: saveCustomerPhoto,
+  deleteCustomerPhoto
+} = require("../service/storage.service");
 
 const router = express.Router();
 
@@ -37,6 +43,14 @@ function parseDate(dateString) {
   }
 
   return date;
+}
+
+// Mijozga maxfiy Supabase fayl yo'lini qaytarmaslik.
+function hideCustomerPhotoPath(booking) {
+  if (!booking) return booking;
+
+  const { customerPhotoPath, ...safeBooking } = booking;
+  return safeBooking;
 }
 
 // Tranzaksiyani serializable rejimida bajarish va
@@ -77,7 +91,7 @@ router.get("/my", authenticateToken, async (req, res) => {
 
     return res.status(200).json({
       count: bookings.length,
-      bookings
+      bookings: bookings.map(hideCustomerPhotoPath)
     });
   } catch (error) {
     console.error("Bronlarni olish xatosi:", error);
@@ -90,9 +104,27 @@ router.get("/my", authenticateToken, async (req, res) => {
 
 // POST /api/bookings
 // Yangi tur yoki mehmonxona broni yaratish
-router.post("/", authenticateToken, async (req, res) => {
+router.post("/", authenticateToken, uploadCustomerPhoto, async (req, res) => {
+  let uploadedPhotoPath = null;
+
   try {
     const { tourId, hotelId, roomId, people, startDate, endDate } = req.body;
+
+    const customerValidation = validateCustomerDetails(req.body);
+
+    if (!customerValidation.valid) {
+      return res.status(400).json({
+        message: customerValidation.message
+      });
+    }
+
+    if (!req.file) {
+      return res.status(400).json({
+        message: "Mijoz rasmini yuklash majburiy."
+      });
+    }
+
+    const customerDetails = customerValidation.data;
 
     const userId = req.user.userId;
     const parsedPeople = Number(people);
@@ -178,6 +210,9 @@ router.post("/", authenticateToken, async (req, res) => {
         });
       }
 
+      // Rasm barcha bron tekshiruvlaridan keyin saqlanadi.
+      uploadedPhotoPath = await saveCustomerPhoto(req.file);
+
       // Joylar PENDING vaqtida kamaytirilmaydi.
       // Joylar faqat administrator tasdiqlaganda band qilinadi.
       bookingData = {
@@ -186,7 +221,9 @@ router.post("/", authenticateToken, async (req, res) => {
         people: parsedPeople,
         totalPrice,
         startDate: start,
-        status: "PENDING"
+        status: "PENDING",
+        ...customerDetails,
+        customerPhotoPath: uploadedPhotoPath
       };
 
       const booking = await prisma.booking.create({
@@ -200,7 +237,7 @@ router.post("/", authenticateToken, async (req, res) => {
 
       return res.status(201).json({
         message: "Bron muvaffaqiyatli yaratildi.",
-        booking
+        booking: hideCustomerPhotoPath(booking)
       });
     }
 
@@ -282,6 +319,12 @@ router.post("/", authenticateToken, async (req, res) => {
       status: "PENDING"
     };
 
+    uploadedPhotoPath = await saveCustomerPhoto(req.file);
+
+    Object.assign(bookingData, customerDetails, {
+      customerPhotoPath: uploadedPhotoPath
+    });
+
     // Sanalar to'qnashuvini tekshirish va bron yaratish
     // bitta serializable tranzaksiyada bajariladi.
     const booking = await runSerializable(async (tx) => {
@@ -319,9 +362,13 @@ router.post("/", authenticateToken, async (req, res) => {
 
     return res.status(201).json({
       message: "Bron muvaffaqiyatli yaratildi.",
-      booking
+      booking: hideCustomerPhotoPath(booking)
     });
   } catch (error) {
+    if (uploadedPhotoPath) {
+      await deleteCustomerPhoto(uploadedPhotoPath).catch(() => {});
+    }
+
     if (error instanceof BookingError) {
       return res.status(error.status).json({
         message: error.message
@@ -417,7 +464,7 @@ router.patch("/:id/cancel", authenticateToken, async (req, res) => {
 
     return res.status(200).json({
       message: "Bron muvaffaqiyatli bekor qilindi.",
-      booking: updatedBooking
+      booking: hideCustomerPhotoPath(updatedBooking)
     });
   } catch (error) {
     if (error instanceof BookingError) {
@@ -433,6 +480,137 @@ router.patch("/:id/cancel", authenticateToken, async (req, res) => {
         error.code === "P2034"
           ? "Bron bir vaqtda boshqa so'rov bilan to'qnashdi. Qayta urinib ko'ring."
           : "Bronni bekor qilishda server xatoligi."
+    });
+  }
+});
+
+
+// Mijoz faqat qayta yuborish so'ralgan o'z bronini yangilashi mumkin.
+router.patch("/:id/resubmit", authenticateToken, uploadCustomerPhoto, async (req, res) => {
+  let uploadedPhotoPath = null;
+  let databaseUpdated = false;
+
+  try {
+    const bookingId = Number(req.params.id);
+
+    if (!Number.isInteger(bookingId) || bookingId < 1) {
+      return res.status(400).json({
+        message: "Bron ID raqami noto'g'ri."
+      });
+    }
+
+    const customerValidation = validateCustomerDetails(req.body);
+
+    if (!customerValidation.valid) {
+      return res.status(400).json({
+        message: customerValidation.message || "Mijoz ma'lumotlarini to'g'ri kiriting."
+      });
+    }
+
+    if (!req.file) {
+      return res.status(400).json({
+        message: "Yangi mijoz suratini yuklash majburiy."
+      });
+    }
+
+    uploadedPhotoPath = await saveCustomerPhoto(req.file);
+
+    const result = await runSerializable(async (tx) => {
+      const booking = await tx.booking.findUnique({
+        where: { id: bookingId }
+      });
+
+      if (!booking) {
+        throw new BookingError(404, "Bron topilmadi.");
+      }
+
+      if (booking.userId !== req.user.userId) {
+        throw new BookingError(
+          403,
+          "Faqat o'zingizning broningizni yangilashingiz mumkin."
+        );
+      }
+
+      if (booking.status !== "RETRY_REQUESTED") {
+        throw new BookingError(
+          409,
+          "Bu bron uchun qayta ma'lumot yuborish so'ralmagan."
+        );
+      }
+
+      const updated = await tx.booking.updateMany({
+        where: {
+          id: bookingId,
+          userId: req.user.userId,
+          status: "RETRY_REQUESTED"
+        },
+        data: {
+          customerFirstName: customerValidation.data.customerFirstName,
+          customerLastName: customerValidation.data.customerLastName,
+          customerEmail: customerValidation.data.customerEmail,
+          customerPhotoPath: uploadedPhotoPath,
+          status: "PENDING"
+        }
+      });
+
+      if (updated.count !== 1) {
+        throw new BookingError(
+          409,
+          "Bron holati o'zgargan. Sahifani yangilab qayta urinib ko'ring."
+        );
+      }
+
+      const updatedBooking = await tx.booking.findUnique({
+        where: { id: bookingId },
+        include: {
+          hotel: true,
+          room: true,
+          tour: true
+        }
+      });
+
+      return {
+        booking: updatedBooking,
+        oldPhotoPath: booking.customerPhotoPath
+      };
+    });
+
+    databaseUpdated = true;
+
+    if (result.oldPhotoPath) {
+      try {
+        await deleteCustomerPhoto(result.oldPhotoPath);
+      } catch (cleanupError) {
+        console.error("Eski mijoz suratini o'chirishda xatolik:", cleanupError);
+      }
+    }
+
+    return res.status(200).json({
+      message: "Ma'lumotlaringiz qayta yuborildi. Bron yana ko'rib chiqish uchun yuborildi.",
+      booking: hideCustomerPhotoPath(result.booking)
+    });
+  } catch (error) {
+    if (uploadedPhotoPath && !databaseUpdated) {
+      try {
+        await deleteCustomerPhoto(uploadedPhotoPath);
+      } catch (cleanupError) {
+        console.error("Yangi mijoz suratini tozalashda xatolik:", cleanupError);
+      }
+    }
+
+    if (error instanceof BookingError) {
+      return res.status(error.status).json({
+        message: error.message
+      });
+    }
+
+    console.error("Bron ma'lumotlarini qayta yuborish xatosi:", error);
+
+    return res.status(500).json({
+      message:
+        error.code === "P2034"
+          ? "Bron bir vaqtda boshqa so'rov bilan to'qnashdi. Qayta urinib ko'ring."
+          : "Ma'lumotlarni qayta yuborishda server xatoligi."
     });
   }
 });

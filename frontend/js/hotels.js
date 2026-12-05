@@ -202,6 +202,30 @@ document.addEventListener("DOMContentLoaded", async () => {
             margin-bottom: 12px;
         }
 
+        .tw-booking-modal form > input,
+        .tw-booking-modal form > select {
+            box-sizing: border-box;
+            width: 100%;
+            margin: 6px 0 14px;
+            padding: 11px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font: inherit;
+        }
+
+        .tw-booking-modal form > label {
+            display: block;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        .tw-booking-hint {
+            display: block;
+            margin: -7px 0 12px;
+            color: #64748b;
+            line-height: 1.4;
+        }
+
         .tw-booking-total {
             margin: 18px 0;
             padding: 14px;
@@ -279,6 +303,25 @@ document.addEventListener("DOMContentLoaded", async () => {
             <p class="tw-subtitle" id="tw-hotel-name"></p>
 
             <form id="tw-booking-form">
+                <label for="tw-customer-first-name" data-i18n="customerFirstName">Ism</label>
+                <input type="text" id="tw-customer-first-name"
+                       name="customerFirstName" autocomplete="given-name" required>
+
+                <label for="tw-customer-last-name" data-i18n="customerLastName">Familiya</label>
+                <input type="text" id="tw-customer-last-name"
+                       name="customerLastName" autocomplete="family-name" required>
+
+                <label for="tw-customer-email" data-i18n="customerEmail">Email manzili</label>
+                <input type="email" id="tw-customer-email"
+                       name="customerEmail" autocomplete="email" required>
+
+                <label for="tw-customer-photo" data-i18n="customerPhoto">Shaxsni tasdiqlovchi surat</label>
+                <input type="file" id="tw-customer-photo" name="customerPhoto"
+                       accept="image/jpeg,image/png,image/webp" required>
+                <small class="tw-booking-hint" data-i18n="customerPhotoHint">
+                    JPEG, PNG yoki WebP. Maksimal hajm: 5 MB.
+                </small>
+
                 <label for="tw-room" data-i18n="roomSelection">Xona turini tanlang</label>
                 <select id="tw-room" name="roomId" required>
                     <option value="">Xonani tanlang</option>
@@ -697,27 +740,61 @@ document.addEventListener("DOMContentLoaded", async () => {
             return;
         }
 
+        const firstName = bookingForm.elements.customerFirstName.value.trim();
+        const lastName = bookingForm.elements.customerLastName.value.trim();
+        const email = bookingForm.elements.customerEmail.value.trim();
+        const photo = bookingForm.elements.customerPhoto.files[0];
+
+        if (!firstName || !lastName || !email) {
+            message.textContent = t("customerDetailsRequired");
+            return;
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            message.textContent = t("customerEmailInvalid");
+            return;
+        }
+
+        if (!photo) {
+            message.textContent = t("customerPhotoRequired");
+            return;
+        }
+
+        if (!["image/jpeg", "image/png", "image/webp"].includes(photo.type)) {
+            message.textContent = t("customerPhotoInvalid");
+            return;
+        }
+
+        if (photo.size > 5 * 1024 * 1024) {
+            message.textContent = t("customerPhotoTooLarge");
+            return;
+        }
+
         submitButton.disabled = true;
         submitButton.textContent = t("saving");
         message.textContent = "";
 
         try {
+            const formData = new FormData();
+            formData.append("hotelId", String(selectedHotel.id));
+            formData.append("roomId", String(selectedRoom.id));
+            formData.append("people", String(people));
+            formData.append("startDate", startDate);
+            formData.append("endDate", endDate);
+            formData.append("customerFirstName", firstName);
+            formData.append("customerLastName", lastName);
+            formData.append("customerEmail", email);
+            formData.append("customerPhoto", photo);
+
             const response = await fetch(`${API_URL}/bookings`, {
                 method: "POST",
                 headers: {
-                    "Content-Type": "application/json",
                     "Authorization": `Bearer ${token}`
                 },
-                body: JSON.stringify({
-                    hotelId: selectedHotel.id,
-                    roomId: selectedRoom.id,
-                    people,
-                    startDate,
-                    endDate
-                })
+                body: formData
             });
 
-            const data = await response.json();
+            const data = await response.json().catch(() => ({}));
 
             if (response.status === 401) {
                 sessionStorage.removeItem("travelWorldToken");
